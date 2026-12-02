@@ -19,12 +19,15 @@
             margin: 0;
             padding: 0;
             font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            word-break: normal;
+            overflow-wrap: normal;
         }
 
         body {
             background-color: var(--bg-light);
             color: #1e293b;
             padding: 12px 16px 24px 16px;
+            font-size: 13px;
         }
 
         .nav-bar {
@@ -51,15 +54,16 @@
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
+            position: relative;
         }
 
         .nav-buttons button {
-            padding: 6px 13px;
+            padding: 7px 14px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 13.5px;
+            font-size: 14px;
             line-height: 1.3;
         }
 
@@ -73,15 +77,83 @@
             color: #fff;
         }
 
-        .submitted-count-badge {
+        .submitted-dropdown-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .submitted-count-btn {
             background: #eef2ff;
             color: var(--primary);
-            border: 1px solid #93c5fd;
-            padding: 5px 10px;
+            border: 1.5px solid #3b82f6 !important;
+            padding: 6px 12px !important;
             border-radius: 5px;
-            font-size: 12.5px;
+            font-size: 13.5px !important;
             font-weight: 700;
             white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .submitted-count-btn:hover {
+            background: #dbeafe;
+        }
+
+        .top-submitted-menu {
+            display: none;
+            position: fixed;
+            top: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(520px, 94vw);
+            max-height: 360px;
+            overflow-y: auto;
+            background: #ffffff;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(15, 41, 74, 0.24);
+            z-index: 900;
+            padding: 10px;
+        }
+
+        .top-submitted-menu.open {
+            display: block;
+        }
+
+        .top-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--primary);
+            padding-bottom: 7px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .submitted-form-pick-btn {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            gap: 10px;
+            color: #0f172a;
+        }
+
+        .submitted-form-pick-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .submitted-form-pick-btn:hover {
+            background: #e0f2fe;
+            border-color: var(--secondary);
         }
 
         .print-controls {
@@ -95,7 +167,7 @@
             padding: 6px 10px;
             border: 1px solid #94a3b8;
             border-radius: 5px;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 600;
             background: #f8fafc;
             color: #0f172a;
@@ -104,12 +176,12 @@
         .btn-print {
             background: #059669;
             color: #fff;
-            padding: 6px 14px;
+            padding: 7px 14px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 13.5px;
+            font-size: 14px;
             line-height: 1.3;
         }
 
@@ -152,7 +224,7 @@
 
         .company-name {
             display: inline-block;
-            font-size: 19px;
+            font-size: 21px;
             font-weight: 700;
             color: var(--primary);
             text-transform: uppercase;
@@ -177,7 +249,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 9px;
+            font-size: 9.5px;
             color: #475569;
             background: #f8fafc;
             overflow: hidden;
@@ -198,7 +270,7 @@
             align-items: center;
             background: #eef2ff;
             border: 1.5px solid var(--primary);
-            padding: 4px 9px;
+            padding: 5px 10px;
             border-radius: 5px;
             margin-bottom: 6px;
             gap: 10px;
@@ -212,16 +284,16 @@
         }
 
         .inline-num-group label {
-            font-size: 11.5px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--primary);
             white-space: nowrap;
         }
 
         .form-no-auto {
-            width: 64px;
-            padding: 2px 6px;
-            font-size: 12.5px;
+            width: 68px;
+            padding: 3px 6px;
+            font-size: 13.5px;
             font-weight: 700;
             text-align: center;
             background: #e2e8f0;
@@ -231,11 +303,11 @@
         }
 
         .shareholder-no-input {
-            min-width: 115px;
+            min-width: 125px;
             width: auto;
-            max-width: 180px;
-            padding: 2px 7px;
-            font-size: 12px;
+            max-width: 190px;
+            padding: 3px 8px;
+            font-size: 13px;
             font-weight: 600;
             background: #fff;
             border: 1px solid #64748b;
@@ -249,7 +321,7 @@
             gap: 7px;
             background: #f8fafc;
             border: 1.5px solid var(--primary);
-            padding: 5px 8px;
+            padding: 6px 8px;
             border-radius: 6px;
             margin-bottom: 6px;
             align-items: center;
@@ -270,11 +342,11 @@
             border-radius: 4px;
             padding: 3px 6px;
             gap: 3px;
-            min-height: 27px;
+            min-height: 29px;
         }
 
         .lot-prefix-fixed {
-            font-size: 11.5px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--primary);
             white-space: nowrap;
@@ -282,11 +354,11 @@
         }
 
         .lot-box-inner input.lot-field {
-            width: 34px;
+            width: 36px;
             min-width: 28px;
             border: none;
             background: transparent;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             color: #0f172a;
             outline: none;
@@ -294,7 +366,7 @@
         }
 
         .lot-inline-word {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--secondary);
             white-space: nowrap;
@@ -302,24 +374,24 @@
 
         .calc-box input.auto-field {
             width: 100%;
-            padding: 3px 6px;
-            font-size: 11.5px;
+            padding: 3px 7px;
+            font-size: 12.5px;
             font-weight: 700;
             border: 1px solid var(--border);
             border-radius: 4px;
             background: #e2e8f0;
             color: var(--primary);
-            min-height: 27px;
+            min-height: 29px;
         }
 
         .section-title {
             background: var(--primary);
             color: #fff;
-            padding: 3px 9px;
-            font-size: 12px;
+            padding: 4px 10px;
+            font-size: 13px;
             font-weight: 700;
             border-radius: 4px;
-            margin: 5px 0 4px 0;
+            margin: 6px 0 4px 0;
             line-height: 1.35;
         }
 
@@ -327,7 +399,7 @@
             border: 1px solid #cbd5e1;
             background: #f8fafc;
             border-radius: 5px;
-            padding: 4px 7px;
+            padding: 5px 8px;
             margin-bottom: 4px;
         }
 
@@ -336,13 +408,13 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 3px 9px;
             border-bottom: 1px solid #cbd5e1;
-            padding-bottom: 2px;
+            padding-bottom: 3px;
             margin-bottom: 4px;
             align-items: center;
         }
 
         .addr-col-head-left {
-            font-size: 11.5px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--primary);
             text-align: left;
@@ -350,7 +422,7 @@
         }
 
         .addr-col-head-right {
-            font-size: 11.5px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--primary);
             text-align: left;
@@ -376,7 +448,7 @@
 
         .same-addr-btn {
             padding: 3px 10px;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 700;
             border: 1.5px solid var(--secondary);
             background: #e0f2fe;
@@ -395,7 +467,7 @@
         .two-col-rows {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 3px 9px;
+            gap: 4px 10px;
             margin-bottom: 3px;
             align-items: start;
         }
@@ -404,7 +476,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 5px;
+            gap: 6px;
             min-width: 0;
         }
 
@@ -413,7 +485,7 @@
         }
 
         .inline-field label {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             color: #1e293b;
             flex: 0 0 38%;
@@ -426,25 +498,24 @@
         .inline-field textarea {
             flex: 1;
             min-width: 0;
-            padding: 2px 6px;
-            font-size: 11px;
-            line-height: 1.3;
+            padding: 3px 7px;
+            font-size: 12px;
+            line-height: 1.35;
             border: 1px solid var(--border);
             border-radius: 4px;
             background: #fff;
             color: #0f172a;
             outline: none;
-            overflow-wrap: break-word;
-            word-break: break-word;
+            word-break: normal;
+            overflow-wrap: normal;
         }
 
         .inline-field textarea {
             resize: none;
             overflow: hidden;
-            line-height: 1.3;
-            min-height: 28px;
+            line-height: 1.35;
+            min-height: 30px;
             white-space: pre-wrap;
-            word-break: break-word;
         }
 
         .inline-field input:focus,
@@ -455,9 +526,9 @@
         .upload-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 4px 10px;
+            gap: 5px 10px;
             background: #f1f5f9;
-            padding: 4px 7px;
+            padding: 5px 8px;
             border-radius: 5px;
             border: 1px dashed #94a3b8;
             margin: 5px 0;
@@ -472,7 +543,7 @@
         }
 
         .upload-inline label {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             flex: 0 0 38%;
             white-space: nowrap;
@@ -481,19 +552,19 @@
         .upload-inline input[type="file"] {
             flex: 1;
             min-width: 0;
-            font-size: 10px;
+            font-size: 11px;
         }
 
         .agreement-box {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             background: #fffbeb;
             border: 1px solid #fcd34d;
-            padding: 4px 8px;
+            padding: 5px 9px;
             border-radius: 5px;
-            font-size: 11px;
-            line-height: 1.3;
+            font-size: 12px;
+            line-height: 1.35;
             margin-top: 5px;
         }
 
@@ -501,7 +572,7 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-top: 10px;
+            margin-top: 12px;
             gap: 10px;
         }
 
@@ -510,7 +581,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            min-width: 105px;
+            min-width: 110px;
         }
 
         .sig-img-wrap {
@@ -530,11 +601,11 @@
 
         .sig-line-label {
             border-top: 1px solid #334155;
-            padding: 2px 6px 0 6px;
-            font-size: 10.5px;
+            padding: 2px 7px 0 7px;
+            font-size: 11.5px;
             font-weight: 600;
             color: #1e293b;
-            line-height: 1.2;
+            line-height: 1.25;
             text-align: center;
             white-space: nowrap;
         }
@@ -552,7 +623,7 @@
             padding: 9px;
             background: var(--primary);
             color: #fff;
-            font-size: 14.5px;
+            font-size: 15px;
             font-weight: 700;
             border: none;
             border-radius: 6px;
@@ -567,7 +638,7 @@
             padding: 9px 14px;
             background: #f59e0b;
             color: #fff;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 700;
             border: none;
             border-radius: 6px;
@@ -582,7 +653,7 @@
             padding: 9px 12px;
             background: #e2e8f0;
             color: #334155;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 700;
             border: 1px solid #94a3b8;
             border-radius: 6px;
@@ -591,95 +662,11 @@
 
         .draft-status-note {
             width: 100%;
-            font-size: 11.5px;
+            font-size: 12px;
             color: #047857;
             font-weight: 600;
             text-align: center;
             margin-top: 2px;
-        }
-
-        /* একটিমাত্র বক্সে সব সাবমিট ফরম জমা ও ক্লিক করলে খুলে যাওয়া */
-        .submitted-single-box {
-            width: 216mm;
-            max-width: 100%;
-            margin: 12px auto 0 auto;
-            background: #ffffff;
-            border: 1.5px solid var(--primary);
-            border-radius: 8px;
-            box-shadow: 0 4px 14px rgba(15, 41, 74, 0.1);
-            overflow: hidden;
-        }
-
-        .submitted-box-toggle-btn {
-            width: 100%;
-            background: #eef2ff;
-            color: var(--primary);
-            border: none;
-            padding: 10px 14px;
-            font-size: 13.5px;
-            font-weight: 700;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            text-align: left;
-        }
-
-        .submitted-box-toggle-btn:hover {
-            background: #dbeafe;
-        }
-
-        .submitted-box-body {
-            display: none;
-            padding: 10px 12px;
-            border-top: 1px solid #cbd5e1;
-            background: #f8fafc;
-            max-height: 260px;
-            overflow-y: auto;
-        }
-
-        .submitted-box-body.open {
-            display: block;
-        }
-
-        .submitted-serial-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 7px 10px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 5px;
-            margin-bottom: 6px;
-            cursor: pointer;
-            gap: 8px;
-            font-size: 12px;
-        }
-
-        .submitted-serial-row:last-child {
-            margin-bottom: 0;
-        }
-
-        .submitted-serial-row:hover {
-            background: #e0f2fe;
-            border-color: var(--secondary);
-        }
-
-        .submitted-row-main {
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .submitted-row-sub {
-            color: #334155;
-            font-size: 11.5px;
-        }
-
-        .submitted-row-sh {
-            font-weight: 700;
-            color: #047857;
-            white-space: nowrap;
-            font-size: 11.5px;
         }
 
         .quick-sh-box {
@@ -695,27 +682,27 @@
         }
 
         .quick-sh-box label {
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--primary);
         }
 
         .quick-sh-box input {
-            padding: 5px 8px;
+            padding: 6px 9px;
             border: 1px solid #64748b;
             border-radius: 4px;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 600;
             background: #fff;
         }
 
         .btn-quick-update {
-            padding: 6px 12px;
+            padding: 6px 13px;
             background: #0284c7;
             color: #fff;
             border: none;
             border-radius: 4px;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
         }
@@ -738,21 +725,22 @@
             padding: 6px 10px;
             border-radius: 5px;
             margin-bottom: 6px;
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--primary);
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .btn-back-edit {
-            padding: 3px 10px;
+            padding: 4px 10px;
             border: 1px solid var(--primary);
             background: #fff;
             color: var(--primary);
             border-radius: 4px;
             font-weight: 700;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 12.5px;
         }
 
         .btn-back-edit:hover {
@@ -763,7 +751,7 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 3px 10px;
-            font-size: 11.5px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--secondary);
             border-bottom: 1px solid #cbd5e1;
@@ -777,14 +765,14 @@
 
         .preview-dual-subhead span:last-child {
             text-align: left;
-            padding-left: 116px;
+            padding-left: 118px;
         }
 
         .preview-summary-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 2px 10px;
-            font-size: 11px;
+            gap: 3px 10px;
+            font-size: 12px;
             margin-bottom: 4px;
             align-items: start;
         }
@@ -793,7 +781,7 @@
             display: flex;
             align-items: flex-start;
             border-bottom: 1px dotted #cbd5e1;
-            padding: 1.5px 0;
+            padding: 2px 0;
             gap: 5px;
             min-width: 0;
         }
@@ -801,7 +789,7 @@
         .preview-key {
             font-weight: 700;
             color: #334155;
-            min-width: 110px;
+            min-width: 112px;
             flex-shrink: 0;
         }
 
@@ -810,9 +798,7 @@
             flex: 1;
             min-width: 0;
             white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            word-break: break-word;
-            line-height: 1.3;
+            line-height: 1.35;
         }
 
         .preview-full-row {
@@ -828,7 +814,7 @@
             padding: 10px;
             background: #059669;
             color: #fff;
-            font-size: 14.5px;
+            font-size: 15px;
             font-weight: 700;
             border: none;
             border-radius: 6px;
@@ -861,20 +847,22 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 12px;
+            font-size: 13px;
             white-space: nowrap;
         }
 
         td.addr-multiline {
             white-space: normal;
-            min-width: 190px;
-            max-width: 240px;
-            line-height: 1.35;
+            min-width: 210px;
+            max-width: 270px;
+            line-height: 1.4;
+            word-break: normal;
+            overflow-wrap: normal;
         }
 
         th, td {
             border: 1px solid #cbd5e1;
-            padding: 6px 8px;
+            padding: 7px 9px;
             text-align: left;
             vertical-align: middle;
         }
@@ -883,6 +871,7 @@
             background: var(--primary);
             color: #fff;
             font-weight: 600;
+            font-size: 13px;
         }
 
         tr:nth-child(even) {
@@ -891,13 +880,13 @@
 
         .doc-link {
             display: inline-block;
-            padding: 2px 6px;
+            padding: 2px 7px;
             background: #e0f2fe;
             color: #0369a1;
             border-radius: 3px;
             font-weight: 600;
             margin: 1px 2px;
-            font-size: 11px;
+            font-size: 11.5px;
             cursor: pointer;
             border: 1px solid #bae6fd;
         }
@@ -935,7 +924,7 @@
         }
 
         .detail-form-modal-box {
-            max-width: 720px;
+            max-width: 740px;
             width: 95%;
             max-height: 90vh;
             overflow-y: auto;
@@ -943,6 +932,7 @@
             background: #fff;
             padding: 18px 20px;
             border-radius: 8px;
+            font-size: 13px;
         }
 
         @page {
@@ -959,7 +949,7 @@
                 margin: 0 !important;
                 overflow: visible !important;
             }
-            .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .submitted-single-box, .quick-sh-box, .modal, .no-print {
+            .nav-bar, .top-submitted-menu, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .modal, .no-print {
                 display: none !important;
             }
 
@@ -1017,7 +1007,7 @@
                 margin-bottom: 7px !important;
             }
             .company-name {
-                font-size: 21px !important;
+                font-size: 22px !important;
                 padding-bottom: 2px !important;
             }
             .photo-slot {
@@ -1034,14 +1024,14 @@
                 gap: 7px !important;
             }
             .lot-box-inner, .calc-box input.auto-field {
-                min-height: 28px !important;
+                min-height: 29px !important;
                 padding: 3px 6px !important;
-                font-size: 12px !important;
+                font-size: 12.5px !important;
             }
             .section-title {
                 padding: 4px 10px !important;
                 margin: 7px 0 5px 0 !important;
-                font-size: 12px !important;
+                font-size: 13px !important;
             }
             .address-sub-box {
                 background: transparent !important;
@@ -1058,7 +1048,7 @@
                 margin-bottom: 5px !important;
             }
             .addr-col-head-left, .addr-col-head-right {
-                font-size: 11.5px !important;
+                font-size: 12px !important;
             }
             .two-col-rows {
                 gap: 5px 9px !important;
@@ -1067,7 +1057,7 @@
                 align-content: space-evenly !important;
             }
             .inline-field label {
-                font-size: 11px !important;
+                font-size: 11.5px !important;
                 line-height: 1.3 !important;
                 padding-top: 1px !important;
             }
@@ -1076,12 +1066,11 @@
                 border-bottom: 1px dotted #64748b !important;
                 border-radius: 0 !important;
                 padding: 2px 4px !important;
-                font-size: 11px !important;
+                font-size: 11.5px !important;
                 line-height: 1.35 !important;
                 background: transparent !important;
                 overflow: visible !important;
                 white-space: pre-wrap !important;
-                word-break: break-word !important;
             }
             .inline-field textarea {
                 min-height: 30px !important;
@@ -1105,12 +1094,12 @@
                 border: none !important;
                 border-bottom: 1px solid #334155 !important;
                 border-radius: 0 !important;
-                font-size: 12px !important;
+                font-size: 12.5px !important;
             }
             .agreement-box {
                 padding: 5px 9px !important;
                 margin-top: 8px !important;
-                font-size: 11px !important;
+                font-size: 11.5px !important;
             }
             .signature-row {
                 margin-top: 18px !important;
@@ -1120,17 +1109,17 @@
                 height: 22px !important;
             }
             .sig-line-label {
-                font-size: 11px !important;
+                font-size: 11.5px !important;
                 padding-top: 2px !important;
             }
             .preview-summary-grid {
-                font-size: 11px !important;
+                font-size: 11.5px !important;
                 gap: 4px 9px !important;
                 flex: 1 1 auto;
                 align-content: space-evenly !important;
             }
             .preview-dual-subhead {
-                font-size: 11.5px !important;
+                font-size: 12px !important;
                 margin: 5px 0 3px 0 !important;
             }
         }
@@ -1142,7 +1131,9 @@
         <div class="nav-buttons">
             <button type="button" class="btn-tab active" id="tabFormBtn">শেয়ার আবেদন ফরম</button>
             <button type="button" class="btn-tab" id="tabSheetBtn">শেয়ারহোল্ডার সিট</button>
-            <span id="submittedCountBadge" class="submitted-count-badge">Submitted Forms: 0</span>
+            <div class="submitted-dropdown-wrap">
+                <button type="button" id="submittedCountBadge" class="submitted-count-btn">Submitted Forms: 0 ▾</button>
+            </div>
         </div>
         <div class="print-controls">
             <select id="pageSizeSelect" class="page-size-select">
@@ -1150,6 +1141,17 @@
                 <option value="a4">A4 সাইজ</option>
             </select>
             <button type="button" class="btn-print" id="printFormBtn">প্রিন্ট করুন</button>
+        </div>
+    </div>
+
+    <!-- উপরের মেনুবারের বাটনে ক্লিক করলে খুলে যাওয়া ফর্ম লিস্ট -->
+    <div id="topSubmittedMenu" class="top-submitted-menu no-print">
+        <div class="top-menu-header">
+            <span>সাবমিটকৃত ফর্মের লিস্ট (ক্লিক করে ওপেন/প্রিন্ট করুন)</span>
+            <button type="button" id="closeTopMenuBtn" style="border:none; background:#e2e8f0; color:#0f294a; font-weight:700; padding:2px 8px; border-radius:4px; cursor:pointer;">✕</button>
+        </div>
+        <div id="topSubmittedListBody">
+            <div style="font-size:12.5px; color:#64748b;">এখনো কোনো ফর্ম সাবমিট করা হয়নি।</div>
         </div>
     </div>
 
@@ -1531,17 +1533,6 @@
         </form>
     </div>
 
-    <!-- একটিমাত্র বক্স: ক্লিক করলে ফরম লিস্ট খুলে যাবে এবং যেকোনো ফরমে ক্লিক করলে সেটি ওপেন হবে -->
-    <div id="submittedSerialSection" class="submitted-single-box no-print">
-        <button type="button" class="submitted-box-toggle-btn" id="toggleSubmittedBoxBtn">
-            <span id="submittedBoxHeaderTitle">সাবমিট ফরম লিস্ট (মোট জমা: 0) — ক্লিক করে দেখুন</span>
-            <span id="submittedBoxArrow">▼</span>
-        </button>
-        <div id="submittedSerialList" class="submitted-box-body">
-            <div style="font-size:12px; color:#64748b;">এখনো কোনো ফরম সাবমিট করা হয়নি।</div>
-        </div>
-    </div>
-
     <div id="preview-page-view" class="sheet-page-container">
         <div class="preview-top-bar no-print">
             <span>Preview Page — তথ্য ও ছবি/স্বাক্ষর যাচাই করে নিচে Submit দিন</span>
@@ -1571,22 +1562,22 @@
             </div>
             <div class="inline-num-group">
                 <label>শেয়ারহোল্ডার নাম্বার</label>
-                <span id="pvShareholderNo" style="font-weight:700; min-width:80px; border-bottom:1px dotted #334155; word-break:break-word;"></span>
+                <span id="pvShareholderNo" style="font-weight:700; min-width:80px; border-bottom:1px dotted #334155;"></span>
             </div>
         </div>
 
         <div class="share-calc-strip">
             <div class="calc-box">
-                <div id="pvLot" style="font-weight:700; font-size:11.5px; word-break:break-word;"></div>
+                <div id="pvLot" style="font-weight:700; font-size:12.5px;"></div>
             </div>
             <div class="calc-box">
-                <div id="pvShares" style="font-weight:700; font-size:11.5px; color:var(--primary); word-break:break-word;"></div>
+                <div id="pvShares" style="font-weight:700; font-size:12.5px; color:var(--primary);"></div>
             </div>
             <div class="calc-box">
-                <div id="pvPrice" style="font-weight:700; font-size:11.5px; word-break:break-word;"></div>
+                <div id="pvPrice" style="font-weight:700; font-size:12.5px;"></div>
             </div>
             <div class="calc-box">
-                <div id="pvTotal" style="font-weight:700; font-size:11.5px; color:var(--primary); word-break:break-word;"></div>
+                <div id="pvTotal" style="font-weight:700; font-size:12.5px; color:var(--primary);"></div>
             </div>
         </div>
 
@@ -1653,11 +1644,11 @@
 
         <div class="quick-sh-box no-print">
             <label for="quickFormNoInput">ফরম নাম্বার:</label>
-            <input type="text" id="quickFormNoInput" placeholder="যেমন: ০১ বা 1" style="width:110px;">
+            <input type="text" id="quickFormNoInput" placeholder="যেমন: ০১ বা 1" style="width:115px;">
             <label for="quickShNoInput">শেয়ারহোল্ডার নাম্বার:</label>
-            <input type="text" id="quickShNoInput" placeholder="শেয়ারহোল্ডার নাম্বার লিখুন" style="width:180px;">
+            <input type="text" id="quickShNoInput" placeholder="শেয়ারহোল্ডার নাম্বার লিখুন" style="width:185px;">
             <button type="button" class="btn-quick-update" id="quickUpdateShBtn">শেয়ারহোল্ডার নাম্বার বসান</button>
-            <span id="quickShStatus" style="font-size:12px; font-weight:700; color:#0369a1;"></span>
+            <span id="quickShStatus" style="font-size:12.5px; font-weight:700; color:#0369a1;"></span>
         </div>
 
         <table id="shareholderTable">
@@ -1717,25 +1708,28 @@
         </div>
     </div>
 
-    <!-- সাবমিট লিস্ট থেকে ক্লিক করলে ফর্মের বিস্তারিত ওপেন এবং শেয়ারহোল্ডার নাম্বার বসানোর মডাল -->
+    <!-- সাবমিট লিস্ট থেকে ক্লিক করলে ওপেন হওয়া ফর্ম, শেয়ারহোল্ডার নাম্বার আপডেট ও অফিশিয়ালি প্রিন্ট মডাল -->
     <div id="editShModal" class="modal">
         <div class="detail-form-modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:10px;">
-                <h3 style="color:var(--primary); font-size:15px;">সাবমিট ফরম ওপেন — শেয়ারহোল্ডার নাম্বার দিন</h3>
-                <button type="button" id="cancelShModalBtn" style="padding:4px 10px; border:1px solid #94a3b8; background:#e2e8f0; color:#1e293b; border-radius:4px; font-weight:700; cursor:pointer;">বন্ধ করুন</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+                <h3 style="color:var(--primary); font-size:15.5px;">সাবমিট ফরম বিস্তারিত ও প্রিন্ট</h3>
+                <div style="display:flex; gap:6px;">
+                    <button type="button" id="printSingleSubmittedFormBtn" class="btn-print" style="padding:5px 12px; font-size:12.5px;">অফিশিয়াল প্রিন্ট</button>
+                    <button type="button" id="cancelShModalBtn" style="padding:5px 10px; border:1px solid #94a3b8; background:#e2e8f0; color:#1e293b; border-radius:4px; font-weight:700; cursor:pointer; font-size:12.5px;">বন্ধ করুন</button>
+                </div>
             </div>
 
-            <div id="editShFormInfo" style="font-size:12.5px; color:#0f294a; margin-bottom:10px; font-weight:700; background:#eef2ff; padding:7px 10px; border-radius:5px;"></div>
+            <div id="editShFormInfo" style="font-size:13px; color:#0f294a; margin-bottom:10px; font-weight:700; background:#eef2ff; padding:8px 10px; border-radius:5px;"></div>
 
             <div style="background:#f0f9ff; border:1px solid #7dd3fc; padding:9px 10px; border-radius:6px; margin-bottom:12px;">
-                <label for="modalShNoInput" style="display:block; font-size:12px; font-weight:700; color:var(--primary); margin-bottom:5px;">শেয়ারহোল্ডার নাম্বার বসান / আপডেট করুন</label>
+                <label for="modalShNoInput" style="display:block; font-size:12.5px; font-weight:700; color:var(--primary); margin-bottom:5px;">শেয়ারহোল্ডার নাম্বার বসান / আপডেট করুন</label>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <input type="text" id="modalShNoInput" placeholder="শেয়ারহোল্ডার নাম্বার লিখুন" style="flex:1; min-width:160px; padding:6px 9px; border:1px solid #64748b; border-radius:4px; font-size:13px; background:#fff;">
                     <button type="button" id="saveShModalBtn" class="btn-print" style="padding:6px 14px;">সেভ করুন</button>
                 </div>
             </div>
 
-            <div id="openFormDetailsBody" style="font-size:12px; line-height:1.45; color:#1e293b;"></div>
+            <div id="openFormDetailsBody" style="font-size:12.5px; line-height:1.5; color:#1e293b;"></div>
         </div>
     </div>
 
@@ -1947,7 +1941,7 @@
         function autoResizeTextarea(el) {
             if (!el) return;
             el.style.height = "auto";
-            el.style.height = Math.max(28, el.scrollHeight) + "px";
+            el.style.height = Math.max(30, el.scrollHeight) + "px";
         }
 
         document.querySelectorAll("textarea.auto-grow").forEach(function (ta) {
@@ -2181,7 +2175,7 @@
         document.getElementById("clearDraftBtn").addEventListener("click", function () {
             document.getElementById("shareApplicationForm").reset();
             document.querySelectorAll("textarea.auto-grow").forEach(function (ta) {
-                ta.style.height = "28px";
+                ta.style.height = "30px";
             });
             sameAsPresentActive = false;
             sameBtn.classList.remove("active");
@@ -2254,24 +2248,13 @@
             var n = Number(count) || 0;
             var badge = document.getElementById("submittedCountBadge");
             if (badge) {
-                badge.innerText = "Submitted Forms: " + String(n);
-            }
-            var boxHeaderTitle = document.getElementById("submittedBoxHeaderTitle");
-            if (boxHeaderTitle) {
-                boxHeaderTitle.innerText = "সাবমিট ফরম লিস্ট (মোট জমা: " + String(n) + ") — ক্লিক করে দেখুন";
+                badge.innerText = "Submitted Forms: " + String(n) + " ▾";
             }
         }
 
-        document.getElementById("toggleSubmittedBoxBtn").addEventListener("click", function () {
-            var body = document.getElementById("submittedSerialList");
-            var arrow = document.getElementById("submittedBoxArrow");
-            var isOpen = body.classList.toggle("open");
-            if (arrow) arrow.innerText = isOpen ? "▲" : "▼";
-        });
-
-        function renderSubmittedSerialList(list) {
-            var container = document.getElementById("submittedSerialList");
-            if (!container) return;
+        function renderTopSubmittedMenu(list) {
+            var body = document.getElementById("topSubmittedListBody");
+            if (!body) return;
 
             var sorted = (list || []).slice().sort(function (a, b) {
                 var sa = Number(a.serialOrder || parseInt(toEn(a.formNo), 10) || 0);
@@ -2282,34 +2265,36 @@
             updateSubmittedCountBadge(sorted.length);
 
             if (sorted.length === 0) {
-                container.innerHTML = '<div style="font-size:12px; color:#64748b;">এখনো কোনো ফরম সাবমিট করা হয়নি।</div>';
+                body.innerHTML = '<div style="font-size:12.5px; color:#64748b;">এখনো কোনো ফর্ম সাবমিট করা হয়নি।</div>';
                 return;
             }
 
-            container.innerHTML = "";
+            body.innerHTML = "";
             sorted.forEach(function (item, idx) {
                 var serialBn = formatFormNoBn(idx + 1);
                 var formNoBn = toBn(item.formNo || serialBn);
-                var row = document.createElement("div");
-                row.className = "submitted-serial-row";
-                row.innerHTML =
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "submitted-form-pick-btn";
+                btn.innerHTML =
                     '<div>' +
-                        '<div class="submitted-row-main">সিরিয়াল: ' + escapeHtml(serialBn) + ' | ফরম নং: ' + escapeHtml(formNoBn) + '</div>' +
-                        '<div class="submitted-row-sub">' + escapeHtml(item.appNameBn || item.appNameEn || "-") + (item.appNameEn ? ' (' + escapeHtml(item.appNameEn) + ')' : '') + ' — ' + escapeHtml(item.totalAmount || "-") + '</div>' +
+                        '<div style="font-weight:700; color:#0f294a; font-size:13px;">ফরম নাম্বার: ' + escapeHtml(formNoBn) + ' (সিরিয়াল: ' + escapeHtml(serialBn) + ')</div>' +
+                        '<div style="font-size:12px; color:#334155;">' + escapeHtml(item.appNameBn || item.appNameEn || "-") + (item.appNameEn ? ' (' + escapeHtml(item.appNameEn) + ')' : '') + ' — ' + escapeHtml(item.totalAmount || "-") + '</div>' +
                     '</div>' +
-                    '<div class="submitted-row-sh">' + (item.shareholderNo ? 'SH: ' + escapeHtml(item.shareholderNo) : 'SH নং দিন') + ' ▸</div>';
+                    '<div style="font-weight:700; color:#059669; font-size:12px; white-space:nowrap;">ওপেন ও প্রিন্ট ▸</div>';
 
-                row.addEventListener("click", function () {
+                btn.addEventListener("click", function () {
+                    document.getElementById("topSubmittedMenu").classList.remove("open");
                     openShareholderNoModal(item, serialBn);
                 });
 
-                container.appendChild(row);
+                body.appendChild(btn);
             });
         }
 
         function refreshSubmittedSerialBox() {
             var localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            renderSubmittedSerialList(localList);
+            renderTopSubmittedMenu(localList);
 
             if (useFirebase && db) {
                 db.collection("shareholders").get().then(function (snap) {
@@ -2320,11 +2305,29 @@
                         cloudList.push(d);
                     });
                     if (cloudList.length > 0) {
-                        renderSubmittedSerialList(cloudList);
+                        renderTopSubmittedMenu(cloudList);
                     }
                 }).catch(function () {});
             }
         }
+
+        document.getElementById("submittedCountBadge").addEventListener("click", function (e) {
+            e.stopPropagation();
+            refreshSubmittedSerialBox();
+            document.getElementById("topSubmittedMenu").classList.toggle("open");
+        });
+
+        document.getElementById("closeTopMenuBtn").addEventListener("click", function () {
+            document.getElementById("topSubmittedMenu").classList.remove("open");
+        });
+
+        document.addEventListener("click", function (e) {
+            var menu = document.getElementById("topSubmittedMenu");
+            var badge = document.getElementById("submittedCountBadge");
+            if (menu && menu.classList.contains("open") && !menu.contains(e.target) && e.target !== badge) {
+                menu.classList.remove("open");
+            }
+        });
 
         function refreshNextFormNo(done) {
             var localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -2481,7 +2484,8 @@
             var nomEn = resolveNomAddrEn(item);
 
             document.getElementById("openFormDetailsBody").innerHTML =
-                '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:6px 12px; background:#f8fafc; padding:10px; border:1px solid #cbd5e1; border-radius:6px;">' +
+                '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:7px 12px; background:#f8fafc; padding:11px; border:1px solid #cbd5e1; border-radius:6px;">' +
+                    '<div><strong>শেয়ারহোল্ডার নাম্বার:</strong> ' + escapeHtml(item.shareholderNo || "-") + '</div>' +
                     '<div><strong>লট সংখ্যা:</strong> ' + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum)) : "-") + '</div>' +
                     '<div><strong>শেয়ার সংখ্যা:</strong> ' + (sharesVal > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + '</div>' +
                     '<div><strong>মোট টাকা:</strong> ' + escapeHtml(item.totalAmount || "-") + '</div>' +
@@ -2505,6 +2509,83 @@
             document.getElementById("editShModal").style.display = "flex";
             document.getElementById("modalShNoInput").focus();
         }
+
+        document.getElementById("printSingleSubmittedFormBtn").addEventListener("click", function () {
+            if (!activeEditItem) return;
+            var item = activeEditItem;
+            var lotNum = Number(item.lot || 0);
+            var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
+            var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
+            var totalVal = sharesVal * 100;
+            var sz = document.getElementById("pageSizeSelect").value === "a4" ? "A4" : "legal";
+
+            var presBn = resolvePresAddrBn(item);
+            var presEn = resolvePresAddrEn(item);
+            var permBn = resolvePermAddrBn(item);
+            var permEn = resolvePermAddrEn(item);
+            var nomBn = resolveNomAddrBn(item);
+            var nomEn = resolveNomAddrEn(item);
+
+            var appPhoto = (item.docs && item.docs.appPhotoImg) ? '<img src="' + item.docs.appPhotoImg + '" style="width:100%;height:100%;object-fit:cover;">' : 'Applicant Photo';
+            var nomPhoto = (item.docs && item.docs.nomPhotoImg) ? '<img src="' + item.docs.nomPhotoImg + '" style="width:100%;height:100%;object-fit:cover;">' : 'Nominee Photo';
+            var appSig = (item.docs && item.docs.appSigImg) ? '<img src="' + item.docs.appSigImg + '" style="max-height:24px;max-width:110px;">' : '';
+            var nomSig = (item.docs && item.docs.nomSigImg) ? '<img src="' + item.docs.nomSigImg + '" style="max-height:24px;max-width:110px;">' : '';
+
+            var win = window.open("", "_blank");
+            win.document.write(
+                "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>Form " + escapeHtml(item.formNo) + "</title>" +
+                "<style>@page{size:" + sz + " portrait;margin:8mm;}body{font-family:'Hind Siliguri','Inter',sans-serif;color:#0f172a;font-size:12.5px;line-height:1.4;}" +
+                ".head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f294a;padding-bottom:6px;margin-bottom:8px;}" +
+                ".co{font-size:20px;font-weight:700;color:#0f294a;text-align:center;flex:1;}" +
+                ".pbox{display:flex;gap:6px;}.pslot{width:62px;height:72px;border:1px solid #64748b;display:flex;align-items:center;justify-content:center;font-size:10px;overflow:hidden;}" +
+                ".bar{display:flex;justify-content:space-between;background:#f1f5f9;border:1px solid #94a3b8;padding:5px 8px;margin-bottom:8px;font-weight:700;}" +
+                ".sec{background:#0f294a;color:#fff;padding:4px 8px;font-weight:700;margin:8px 0 5px 0;font-size:13px;}" +
+                ".grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;}.full{grid-column:1/-1;}" +
+                ".sigs{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;}.sitem{text-align:center;min-width:130px;border-top:1px solid #334155;padding-top:3px;font-weight:600;}" +
+                "</style></head><body>" +
+                "<div class='head'><div style='width:130px;'></div><div class='co'>ELTRON PRIVATE LIMITED</div><div class='pbox'><div class='pslot'>" + appPhoto + "</div><div class='pslot'>" + nomPhoto + "</div></div></div>" +
+                "<div class='bar'><span>ফরম নাম্বার: " + escapeHtml(toBn(item.formNo)) + "</span><span>শেয়ারহোল্ডার নাম্বার: " + escapeHtml(item.shareholderNo || "-") + "</span></div>" +
+                "<div class='bar'><span>লট সংখ্যা: " + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum) + lotWord) : "-") + "</span><span>শেয়ার সংখ্যা: " + (lotNum > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + "</span><span>দর: ১০০/-</span><span>মোট টাকা: " + (lotNum > 0 ? escapeHtml("টাকা= " + formatBD(totalVal) + "/-") : "-") + "</span></div>" +
+                "<div class='sec'>আবেদনকারী ইনফরমেশন</div>" +
+                "<div class='grid'>" +
+                "<div><strong>আবেদনকারীর নাম:</strong> " + escapeHtml(item.appNameBn) + "</div>" +
+                "<div><strong>Applicant Name:</strong> " + escapeHtml(item.appNameEn) + "</div>" +
+                "<div><strong>পিতার নাম:</strong> " + escapeHtml(item.appFatherBn) + "</div>" +
+                "<div><strong>Father's Name:</strong> " + escapeHtml(item.appFatherEn) + "</div>" +
+                "<div><strong>মাতার নাম:</strong> " + escapeHtml(item.appMotherBn) + "</div>" +
+                "<div><strong>Mother's Name:</strong> " + escapeHtml(item.appMotherEn) + "</div>" +
+                "<div><strong>স্বামী বা স্ত্রীর নাম:</strong> " + escapeHtml(item.appSpouseBn || "-") + "</div>" +
+                "<div><strong>Spouse Name:</strong> " + escapeHtml(item.appSpouseEn || "-") + "</div>" +
+                "<div><strong>NID Number:</strong> " + escapeHtml(item.appNid) + "</div>" +
+                "<div><strong>Date of Birth:</strong> " + escapeHtml(item.appDob) + "</div>" +
+                "<div><strong>Mobile Number:</strong> " + escapeHtml(item.appMobile) + "</div>" +
+                "<div><strong>TIN Number:</strong> " + escapeHtml(item.appTin || "-") + "</div>" +
+                "<div class='full'><strong>Email:</strong> " + escapeHtml(item.appEmail || "-") + "</div>" +
+                "<div class='full'><strong>বর্তমান ঠিকানা:</strong> " + escapeHtml(presBn) + "</div>" +
+                "<div class='full'><strong>Present Address:</strong> " + escapeHtml(presEn) + "</div>" +
+                "<div class='full'><strong>স্থায়ী ঠিকানা:</strong> " + escapeHtml(permBn) + "</div>" +
+                "<div class='full'><strong>Permanent Address:</strong> " + escapeHtml(permEn) + "</div>" +
+                "</div>" +
+                "<div class='sec'>নমিনি ইনফরমেশন</div>" +
+                "<div class='grid'>" +
+                "<div><strong>নমিনির নাম:</strong> " + escapeHtml(item.nomNameBn) + "</div>" +
+                "<div><strong>Nominee Name:</strong> " + escapeHtml(item.nomNameEn) + "</div>" +
+                "<div><strong>পিতার নাম:</strong> " + escapeHtml(item.nomFatherBn) + "</div>" +
+                "<div><strong>Father's Name:</strong> " + escapeHtml(item.nomFatherEn || "-") + "</div>" +
+                "<div><strong>মাতার নাম:</strong> " + escapeHtml(item.nomMotherBn) + "</div>" +
+                "<div><strong>Mother's Name:</strong> " + escapeHtml(item.nomMotherEn || "-") + "</div>" +
+                "<div><strong>Relation:</strong> " + escapeHtml(item.nomRelation) + "</div>" +
+                "<div><strong>NID Number:</strong> " + escapeHtml(item.nomNid) + "</div>" +
+                "<div><strong>Mobile Number:</strong> " + escapeHtml(item.nomMobile || "-") + "</div>" +
+                "<div><strong>Email:</strong> " + escapeHtml(item.nomEmail || "-") + "</div>" +
+                "<div class='full'><strong>নমিনির ঠিকানা:</strong> " + escapeHtml(nomBn) + "</div>" +
+                "<div class='full'><strong>Nominee Address:</strong> " + escapeHtml(nomEn) + "</div>" +
+                "</div>" +
+                "<div class='sigs'><div class='sitem'><div style='height:26px;'>" + appSig + "</div>আবেদনকারীর স্বাক্ষর</div><div class='sitem'><div style='height:26px;'>" + nomSig + "</div>নমিনির স্বাক্ষর</div><div class='sitem'><div style='height:26px;'></div>কর্তৃপক্ষের স্বাক্ষর</div></div>" +
+                "<script>window.onload=function(){window.print();window.close();};<\/script></body></html>"
+            );
+            win.document.close();
+        });
 
         document.getElementById("cancelShModalBtn").addEventListener("click", function () {
             activeEditItem = null;
@@ -2552,7 +2633,6 @@
             document.getElementById("preview-page-view").style.display = "none";
             document.getElementById("sheet-view").style.display = "none";
             document.getElementById(targetId).style.display = "block";
-            document.getElementById("submittedSerialSection").style.display = (targetId === "entry-view") ? "block" : "none";
             window.scrollTo({ top: 0, behavior: "instant" });
         }
 
@@ -2902,7 +2982,7 @@
                 localStorage.removeItem(DRAFT_KEY);
                 document.getElementById("shareApplicationForm").reset();
                 document.querySelectorAll("textarea.auto-grow").forEach(function (ta) {
-                    ta.style.height = "28px";
+                    ta.style.height = "30px";
                 });
                 sameAsPresentActive = false;
                 sameBtn.classList.remove("active");
