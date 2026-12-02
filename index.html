@@ -786,15 +786,15 @@
 
     <div class="nav-bar no-print">
         <div class="nav-buttons">
-            <button type="button" class="btn-tab active" id="tabFormBtn" data-bn="\u09B6\u09C7\u09DF\u09BE\u09B0 \u0986\u09AC\u09C7\u09A6\u09A8 \u09AB\u09B0\u09AE"></button>
-            <button type="button" class="btn-tab" id="tabSheetBtn" data-bn="\u09B6\u09C7\u09DF\u09BE\u09B0\u09B9\u09CB\u09B2\u09CD\u09A1\u09BE\u09B0 \u09B8\u09BF\u099F"></button>
+            <button type="button" class="btn-tab active" id="tabFormBtn">শেয়ার আবেদন ফরম</button>
+            <button type="button" class="btn-tab" id="tabSheetBtn">শেয়ারহোল্ডার সিট</button>
         </div>
         <div class="print-controls">
             <select id="pageSizeSelect" class="page-size-select">
-                <option value="legal" selected data-bn="Legal \u09B8\u09BE\u0987\u099C (\u09A1\u09BF\u09AB\u09B2\u09CD\u099F)"></option>
-                <option value="a4" data-bn="A4 \u09B8\u09BE\u0987\u099C"></option>
+                <option value="legal" selected>Legal সাইজ (ডিফল্ট)</option>
+                <option value="a4">A4 সাইজ</option>
             </select>
-            <button type="button" class="btn-print" id="printFormBtn" data-bn="\u09AA\u09CD\u09B0\u09BF\u09A8\u09CD\u099F \u0995\u09B0\u09C1\u09A8"></button>
+            <button type="button" class="btn-print" id="printFormBtn">প্রিন্ট করুন</button>
         </div>
     </div>
 
@@ -818,11 +818,11 @@
         <form id="shareApplicationForm" onsubmit="return false;">
             <div class="num-serial-line">
                 <div class="inline-num-group">
-                    <label for="formNo" data-bn="\u09AB\u09B0\u09AE \u09A8\u09BE\u09AE\u09CD\u09AC\u09BE\u09B0"></label>
-                    <input type="text" id="formNo" readonly tabindex="-1" class="form-no-auto">
+                    <label for="formNo">ফরম নাম্বার</label>
+                    <input type="text" id="formNo" value="০১" readonly tabindex="-1" class="form-no-auto">
                 </div>
                 <div class="inline-num-group">
-                    <label for="shareholderNo" data-bn="\u09B6\u09C7\u09DF\u09BE\u09B0\u09B9\u09CB\u09B2\u09CD\u09A1\u09BE\u09B0 \u09A8\u09BE\u09AE\u09CD\u09AC\u09BE\u09B0"></label>
+                    <label for="shareholderNo">শেয়ারহোল্ডার নাম্বার</label>
                     <input type="text" id="shareholderNo" class="shareholder-no-input">
                 </div>
             </div>
@@ -830,28 +830,28 @@
             <div class="share-calc-strip">
                 <div class="calc-box">
                     <div class="lot-box-inner">
-                        <span class="lot-prefix-fixed" data-bn="\u09B2\u099F \u09B8\u0982\u0996\u09CD\u09AF\u09BE :"></span>
+                        <span class="lot-prefix-fixed">লট সংখ্যা :</span>
                         <input type="text" id="lotCount" inputmode="numeric" class="lot-field" required>
                         <span id="lotInWords" class="lot-inline-word"></span>
                     </div>
                 </div>
                 <div class="calc-box">
-                    <input type="text" id="shareCount" readonly tabindex="-1" class="auto-field">
+                    <input type="text" id="shareCount" value="শেয়ার সংখ্যা :" readonly tabindex="-1" class="auto-field">
                 </div>
                 <div class="calc-box">
-                    <input type="text" id="sharePrice" readonly tabindex="-1" class="auto-field">
+                    <input type="text" id="sharePrice" value="টাকা= ১০০/-" readonly tabindex="-1" class="auto-field">
                 </div>
                 <div class="calc-box">
-                    <input type="text" id="totalAmount" readonly tabindex="-1" class="auto-field">
+                    <input type="text" id="totalAmount" value="টাকা=" readonly tabindex="-1" class="auto-field">
                 </div>
             </div>
 
-            <div class="section-title" data-bn="\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0 \u0987\u09A8\u09AB\u09B0\u09AE\u09C7\u09B6\u09A8"></div>
+            <div class="section-title">আবেদনকারী ইনফরমেশন</div>
 
             <div class="two-col-rows">
                 <div class="inline-field">
-                    <label for="appNameBn" data-bn="\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0\u09B0 \u09A8\u09BE\u09AE"></label>
-                    <input type="text" id="appNameBn" data-ph="\u09AC\u09BE\u0982\u09B2\u09BE" required>
+                    <label for="appNameBn">আবেদনকারীর নাম</label>
+                    <input type="text" id="appNameBn" placeholder="বাংলা" required>
                 </div>
                 <div class="inline-field">
                     <label for="appNameEn">Applicant Name</label>
@@ -859,8 +859,8 @@
                 </div>
 
                 <div class="inline-field">
-                    <label for="appFatherBn" data-bn="\u09AA\u09BF\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE"></label>
-                    <input type="text" id="appFatherBn" data-ph="\u09AC\u09BE\u0982\u09B2\u09BE" required>
+                    <label for="appFatherBn">পিতার নাম</label>
+                    <input type="text" id="appFatherBn" placeholder="বাংলা" required>
                 </div>
                 <div class="inline-field">
                     <label for="appFatherEn">Father's Name</label>
@@ -868,8 +868,8 @@
                 </div>
 
                 <div class="inline-field">
-                    <label for="appMotherBn" data-bn="\u09AE\u09BE\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE"></label>
-                    <input type="text" id="appMotherBn" data-ph="\u09AC\u09BE\u0982\u09B2\u09BE" required>
+                    <label for="appMotherBn">মাতার নাম</label>
+                    <input type="text" id="appMotherBn" placeholder="বাংলা" required>
                 </div>
                 <div class="inline-field">
                     <label for="appMotherEn">Mother's Name</label>
@@ -877,8 +877,8 @@
                 </div>
 
                 <div class="inline-field">
-                    <label for="appSpouseBn" data-bn="\u09B8\u09CD\u09AC\u09BE\u09AE\u09C0 \u09AC\u09BE \u09B8\u09CD\u09A4\u09CD\u09B0\u09C0\u09B0 \u09A8\u09BE\u09AE"></label>
-                    <input type="text" id="appSpouseBn" data-ph="\u09AC\u09BE\u0982\u09B2\u09BE">
+                    <label for="appSpouseBn">স্বামী বা স্ত্রীর নাম</label>
+                    <input type="text" id="appSpouseBn" placeholder="বাংলা">
                 </div>
                 <div class="inline-field">
                     <label for="appSpouseEn">Spouse Name</label>
@@ -911,13 +911,13 @@
 
             <div class="address-sub-box">
                 <div class="address-dual-header">
-                    <div class="addr-col-head-left" data-bn="\u09AC\u09B0\u09CD\u09A4\u09AE\u09BE\u09A8 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE"></div>
+                    <div class="addr-col-head-left">বর্তমান ঠিকানা</div>
                     <div class="addr-col-head-right">Present Address</div>
                 </div>
                 <div class="two-col-rows">
                     <div class="inline-field">
-                        <label for="appPresDivBn" data-bn="\u09AC\u09BF\u09AD\u09BE\u0997"></label>
-                        <input type="text" id="appPresDivBn" data-ph="\u09AC\u09BF\u09AD\u09BE\u0997" required>
+                        <label for="appPresDivBn">বিভাগ</label>
+                        <input type="text" id="appPresDivBn" placeholder="বিভাগ" required>
                     </div>
                     <div class="inline-field">
                         <label for="appPresDivEn">Division</label>
@@ -925,8 +925,8 @@
                     </div>
 
                     <div class="inline-field">
-                        <label for="appPresDistBn" data-bn="\u099C\u09C7\u09B2\u09BE"></label>
-                        <input type="text" id="appPresDistBn" data-ph="\u099C\u09C7\u09B2\u09BE" required>
+                        <label for="appPresDistBn">জেলা</label>
+                        <input type="text" id="appPresDistBn" placeholder="জেলা" required>
                     </div>
                     <div class="inline-field">
                         <label for="appPresDistEn">District</label>
@@ -934,8 +934,8 @@
                     </div>
 
                     <div class="inline-field">
-                        <label for="appPresUpzBn" data-bn="\u0989\u09AA\u099C\u09C7\u09B2\u09BE / \u09B8\u09BF\u099F\u09BF \u0995\u09B0\u09CD\u09AA\u09CB\u09B0\u09C7\u09B6\u09A8"></label>
-                        <input type="text" id="appPresUpzBn" data-ph="\u0989\u09AA\u099C\u09C7\u09B2\u09BE / \u09B8\u09BF\u099F\u09BF \u0995\u09B0\u09CD\u09AA\u09CB\u09B0\u09C7\u09B6\u09A8" required>
+                        <label for="appPresUpzBn">উপজেলা / সিটি কর্পোরেশন</label>
+                        <input type="text" id="appPresUpzBn" placeholder="উপজেলা / সিটি কর্পোরেশন" required>
                     </div>
                     <div class="inline-field">
                         <label for="appPresUpzEn">Upazila / City Corp.</label>
@@ -943,8 +943,8 @@
                     </div>
 
                     <div class="inline-field align-top">
-                        <label for="appPresDetBn" data-bn="\u09AC\u09BF\u09B8\u09CD\u09A4\u09BE\u09B0\u09BF\u09A4 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE"></label>
-                        <textarea id="appPresDetBn" rows="2" class="auto-grow" data-ph="\u09AC\u09BE\u09B8\u09BE, \u09B9\u09CB\u09B2\u09CD\u09A1\u09BF\u0982, \u09B0\u09CB\u09A1 \u09A8\u0982, \u0997\u09CD\u09B0\u09BE\u09AE/\u098F\u09B2\u09BE\u0995\u09BE" required></textarea>
+                        <label for="appPresDetBn">বিস্তারিত ঠিকানা</label>
+                        <textarea id="appPresDetBn" rows="2" class="auto-grow" placeholder="বাসা, হোল্ডিং, রোড নং, গ্রাম/এলাকা" required></textarea>
                     </div>
                     <div class="inline-field align-top">
                         <label for="appPresDetEn">Detail Address</label>
@@ -959,13 +959,13 @@
 
             <div class="address-sub-box">
                 <div class="address-dual-header">
-                    <div class="addr-col-head-left" data-bn="\u09B8\u09CD\u09A5\u09BE\u09DF\u09C0 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE"></div>
+                    <div class="addr-col-head-left">স্থায়ী ঠিকানা</div>
                     <div class="addr-col-head-right">Permanent Address</div>
                 </div>
                 <div class="two-col-rows">
                     <div class="inline-field">
-                        <label for="appPermDivBn" data-bn="\u09AC\u09BF\u09AD\u09BE\u0997"></label>
-                        <input type="text" id="appPermDivBn" data-ph="\u09AC\u09BF\u09AD\u09BE\u0997" required>
+                        <label for="appPermDivBn">বিভাগ</label>
+                        <input type="text" id="appPermDivBn" placeholder="বিভাগ" required>
                     </div>
                     <div class="inline-field">
                         <label for="appPermDivEn">Division</label>
@@ -973,8 +973,8 @@
                     </div>
 
                     <div class="inline-field">
-                        <label for="appPermDistBn" data-bn="\u099C\u09C7\u09B2\u09BE"></label>
-                        <input type="text" id="appPermDistBn" data-ph="\u099C\u09C7\u09B2\u09BE" required>
+                        <label for="appPermDistBn">জেলা</label>
+                        <input type="text" id="appPermDistBn" placeholder="জেলা" required>
                     </div>
                     <div class="inline-field">
                         <label for="appPermDistEn">District</label>
@@ -982,8 +982,8 @@
                     </div>
 
                     <div class="inline-field">
-                        <label for="appPermUpzBn" data-bn="\u0989\u09AA\u099C\u09C7\u09B2\u09BE / \u09B8\u09BF\u099F\u09BF \u0995\u09B0\u09CD\u09AA\u09CB\u09B0\u09C7\u09B6\u09A8"></label>
-                        <input type="text" id="appPermUpzBn" data-ph="\u0989\u09AA\u099C\u09C7\u09B2\u09BE / \u09B8\u09BF\u099F\u09BF \u0995\u09B0\u09CD\u09AA\u09CB\u09B0\u09C7\u09B6\u09A8" required>
+                        <label for="appPermUpzBn">উপজেলা / সিটি কর্পোরেশন</label>
+                        <input type="text" id="appPermUpzBn" placeholder="উপজেলা / সিটি কর্পোরেশন" required>
                     </div>
                     <div class="inline-field">
                         <label for="appPermUpzEn">Upazila / City Corp.</label>
@@ -991,8 +991,8 @@
                     </div>
 
                     <div class="inline-field align-top">
-                        <label for="appPermDetBn" data-bn="\u09AC\u09BF\u09B8\u09CD\u09A4\u09BE\u09B0\u09BF\u09A4 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE"></label>
-                        <textarea id="appPermDetBn" rows="2" class="auto-grow" data-ph="\u09AC\u09BE\u09B8\u09BE, \u09B9\u09CB\u09B2\u09CD\u09A1\u09BF\u0982, \u09B0\u09CB\u09A1 \u09A8\u0982, \u0997\u09CD\u09B0\u09BE\u09AE/\u098F\u09B2\u09BE\u0995\u09BE" required></textarea>
+                        <label for="appPermDetBn">বিস্তারিত ঠিকানা</label>
+                        <textarea id="appPermDetBn" rows="2" class="auto-grow" placeholder="বাসা, হোল্ডিং, রোড নং, গ্রাম/এলাকা" required></textarea>
                     </div>
                     <div class="inline-field align-top">
                         <label for="appPermDetEn">Detail Address</label>
@@ -1003,7 +1003,7 @@
 
             <div class="upload-grid no-print">
                 <div class="upload-inline">
-                    <label for="appPhotoFile" data-bn="\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0\u09B0 \u099B\u09AC\u09BF"></label>
+                    <label for="appPhotoFile">আবেদনকারীর ছবি</label>
                     <input type="file" id="appPhotoFile" accept="image/*" required>
                 </div>
                 <div class="upload-inline">
@@ -1015,17 +1015,17 @@
                     <input type="file" id="appTinFile" accept="image/*">
                 </div>
                 <div class="upload-inline">
-                    <label for="appSigFile" data-bn="\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0"></label>
+                    <label for="appSigFile">আবেদনকারীর স্বাক্ষর</label>
                     <input type="file" id="appSigFile" accept="image/*" required>
                 </div>
             </div>
 
-            <div class="section-title" data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF \u0987\u09A8\u09AB\u09B0\u09AE\u09C7\u09B6\u09A8"></div>
+            <div class="section-title">নমিনি ইনফরমেশন</div>
 
             <div class="two-col-rows">
                 <div class="inline-field">
-                    <label for="nomNameBn" data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09A8\u09BE\u09AE"></label>
-                    <input type="text" id="nomNameBn" data-ph="\u09AC\u09BE\u0982\u09B2\u09BE" required>
+                    <label for="nomNameBn">নমিনির নাম</label>
+                    <input type="text" id="nomNameBn" placeholder="বাংলা" required>
                 </div>
                 <div class="inline-field">
                     <label for="nomNameEn">Nominee Name</label>
@@ -1033,8 +1033,8 @@
                 </div>
 
                 <div class="inline-field">
-                    <label for="nomFatherBn" data-bn="\u09AA\u09BF\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE"></label>
-                    <input type="text" id="nomFatherBn" data-ph="\u09AC\u09BE\u0982\u09B2\u09BE" required>
+                    <label for="nomFatherBn">পিতার নাম</label>
+                    <input type="text" id="nomFatherBn" placeholder="বাংলা" required>
                 </div>
                 <div class="inline-field">
                     <label for="nomFatherEn">Father's Name</label>
@@ -1042,8 +1042,8 @@
                 </div>
 
                 <div class="inline-field">
-                    <label for="nomMotherBn" data-bn="\u09AE\u09BE\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE"></label>
-                    <input type="text" id="nomMotherBn" data-ph="\u09AC\u09BE\u0982\u09B2\u09BE" required>
+                    <label for="nomMotherBn">মাতার নাম</label>
+                    <input type="text" id="nomMotherBn" placeholder="বাংলা" required>
                 </div>
                 <div class="inline-field">
                     <label for="nomMotherEn">Mother's Name</label>
@@ -1051,8 +1051,8 @@
                 </div>
 
                 <div class="inline-field">
-                    <label for="nomSpouseBn" data-bn="\u09B8\u09CD\u09AC\u09BE\u09AE\u09C0 \u09AC\u09BE \u09B8\u09CD\u09A4\u09CD\u09B0\u09C0\u09B0 \u09A8\u09BE\u09AE"></label>
-                    <input type="text" id="nomSpouseBn" data-ph="\u09AC\u09BE\u0982\u09B2\u09BE">
+                    <label for="nomSpouseBn">স্বামী বা স্ত্রীর নাম</label>
+                    <input type="text" id="nomSpouseBn" placeholder="বাংলা">
                 </div>
                 <div class="inline-field">
                     <label for="nomSpouseEn">Spouse Name</label>
@@ -1080,13 +1080,13 @@
 
             <div class="address-sub-box">
                 <div class="address-dual-header">
-                    <div class="addr-col-head-left" data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE"></div>
+                    <div class="addr-col-head-left">নমিনির ঠিকানা</div>
                     <div class="addr-col-head-right">Nominee Address</div>
                 </div>
                 <div class="two-col-rows">
                     <div class="inline-field">
-                        <label for="nomDivBn" data-bn="\u09AC\u09BF\u09AD\u09BE\u0997"></label>
-                        <input type="text" id="nomDivBn" data-ph="\u09AC\u09BF\u09AD\u09BE\u0997" required>
+                        <label for="nomDivBn">বিভাগ</label>
+                        <input type="text" id="nomDivBn" placeholder="বিভাগ" required>
                     </div>
                     <div class="inline-field">
                         <label for="nomDivEn">Division</label>
@@ -1094,8 +1094,8 @@
                     </div>
 
                     <div class="inline-field">
-                        <label for="nomDistBn" data-bn="\u099C\u09C7\u09B2\u09BE"></label>
-                        <input type="text" id="nomDistBn" data-ph="\u099C\u09C7\u09B2\u09BE" required>
+                        <label for="nomDistBn">জেলা</label>
+                        <input type="text" id="nomDistBn" placeholder="জেলা" required>
                     </div>
                     <div class="inline-field">
                         <label for="nomDistEn">District</label>
@@ -1103,8 +1103,8 @@
                     </div>
 
                     <div class="inline-field">
-                        <label for="nomUpzBn" data-bn="\u0989\u09AA\u099C\u09C7\u09B2\u09BE / \u09B8\u09BF\u099F\u09BF \u0995\u09B0\u09CD\u09AA\u09CB\u09B0\u09C7\u09B6\u09A8"></label>
-                        <input type="text" id="nomUpzBn" data-ph="\u0989\u09AA\u099C\u09C7\u09B2\u09BE / \u09B8\u09BF\u099F\u09BF \u0995\u09B0\u09CD\u09AA\u09CB\u09B0\u09C7\u09B6\u09A8" required>
+                        <label for="nomUpzBn">উপজেলা / সিটি কর্পোরেশন</label>
+                        <input type="text" id="nomUpzBn" placeholder="উপজেলা / সিটি কর্পোরেশন" required>
                     </div>
                     <div class="inline-field">
                         <label for="nomUpzEn">Upazila / City Corp.</label>
@@ -1112,8 +1112,8 @@
                     </div>
 
                     <div class="inline-field align-top">
-                        <label for="nomDetBn" data-bn="\u09AC\u09BF\u09B8\u09CD\u09A4\u09BE\u09B0\u09BF\u09A4 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE"></label>
-                        <textarea id="nomDetBn" rows="2" class="auto-grow" data-ph="\u09AC\u09BE\u09B8\u09BE, \u09B9\u09CB\u09B2\u09CD\u09A1\u09BF\u0982, \u09B0\u09CB\u09A1 \u09A8\u0982, \u0997\u09CD\u09B0\u09BE\u09AE/\u098F\u09B2\u09BE\u0995\u09BE" required></textarea>
+                        <label for="nomDetBn">বিস্তারিত ঠিকানা</label>
+                        <textarea id="nomDetBn" rows="2" class="auto-grow" placeholder="বাসা, হোল্ডিং, রোড নং, গ্রাম/এলাকা" required></textarea>
                     </div>
                     <div class="inline-field align-top">
                         <label for="nomDetEn">Detail Address</label>
@@ -1124,7 +1124,7 @@
 
             <div class="upload-grid no-print">
                 <div class="upload-inline">
-                    <label for="nomPhotoFile" data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u099B\u09AC\u09BF"></label>
+                    <label for="nomPhotoFile">নমিনির ছবি</label>
                     <input type="file" id="nomPhotoFile" accept="image/*" required>
                 </div>
                 <div class="upload-inline">
@@ -1132,14 +1132,16 @@
                     <input type="file" id="nomNidFile" accept="image/*" required>
                 </div>
                 <div class="upload-inline" style="grid-column: span 2;">
-                    <label for="nomSigFile" style="flex: 0 0 18.5%;" data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0 \u0986\u09AA\u09B2\u09CB\u09A1"></label>
+                    <label for="nomSigFile" style="flex: 0 0 18.5%;">নমিনির স্বাক্ষর আপলোড</label>
                     <input type="file" id="nomSigFile" accept="image/*" required>
                 </div>
             </div>
 
             <div class="agreement-box">
                 <input type="checkbox" id="agreeCheck" required>
-                <label for="agreeCheck" data-bn="\u0989\u09AA\u09B0\u09C7\u09B0 \u09A4\u09A5\u09CD\u09AF\u0997\u09C1\u09B2\u09CB \u09B8\u09AE\u09CD\u09AA\u09C2\u09B0\u09CD\u09A3 \u09B8\u09A0\u09BF\u0995 \u0993 \u09A8\u09BF\u09B0\u09CD\u09AD\u09C1\u09B2\u2014\u098F\u0987 \u09AE\u09B0\u09CD\u09AE\u09C7 \u0986\u09AE\u09BF \u09B8\u09AE\u09CD\u09AE\u09A4\u09BF \u09AA\u09CD\u09B0\u09A6\u09BE\u09A8 \u0995\u09B0\u099B\u09BF\u0964"></label>
+                <label for="agreeCheck">
+                    উপরের তথ্যগুলো সম্পূর্ণ সঠিক ও নির্ভুল—এই মর্মে আমি সম্মতি প্রদান করছি।
+                </label>
             </div>
 
             <div class="signature-row">
@@ -1147,17 +1149,17 @@
                     <div class="sig-img-wrap">
                         <img id="entryAppSigImg" alt="Applicant Signature">
                     </div>
-                    <div class="sig-line-label" data-bn="\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0"></div>
+                    <div class="sig-line-label">আবেদনকারীর স্বাক্ষর</div>
                 </div>
                 <div class="sig-item">
                     <div class="sig-img-wrap">
                         <img id="entryNomSigImg" alt="Nominee Signature">
                     </div>
-                    <div class="sig-line-label" data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0"></div>
+                    <div class="sig-line-label">নমিনির স্বাক্ষর</div>
                 </div>
                 <div class="sig-item">
                     <div class="sig-img-wrap"></div>
-                    <div class="sig-line-label" data-bn="\u0995\u09B0\u09CD\u09A4\u09C3\u09AA\u0995\u09CD\u09B7\u09C7\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0"></div>
+                    <div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div>
                 </div>
             </div>
 
@@ -1169,7 +1171,7 @@
 
     <div id="preview-page-view" class="sheet-page-container">
         <div class="preview-top-bar no-print">
-            <span data-bn="Preview Page \u2014 \u09A4\u09A5\u09CD\u09AF \u0993 \u099B\u09AC\u09BF/\u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0 \u09AF\u09BE\u099A\u09BE\u0987 \u0995\u09B0\u09C7 \u09A8\u09BF\u099A\u09C7 Submit \u09A6\u09BF\u09A8"></span>
+            <span>Preview Page — তথ্য ও ছবি/স্বাক্ষর যাচাই করে নিচে Submit দিন</span>
             <button type="button" class="btn-back-edit" id="backToEditBtn">Back</button>
         </div>
 
@@ -1191,11 +1193,11 @@
 
         <div class="num-serial-line">
             <div class="inline-num-group">
-                <label data-bn="\u09AB\u09B0\u09AE \u09A8\u09BE\u09AE\u09CD\u09AC\u09BE\u09B0"></label>
+                <label>ফরম নাম্বার</label>
                 <span id="pvFormNo" style="font-weight:700; color:var(--primary);"></span>
             </div>
             <div class="inline-num-group">
-                <label data-bn="\u09B6\u09C7\u09DF\u09BE\u09B0\u09B9\u09CB\u09B2\u09CD\u09A1\u09BE\u09B0 \u09A8\u09BE\u09AE\u09CD\u09AC\u09BE\u09B0"></label>
+                <label>শেয়ারহোল্ডার নাম্বার</label>
                 <span id="pvShareholderNo" style="font-weight:700; min-width:80px; border-bottom:1px dotted #334155;"></span>
             </div>
         </div>
@@ -1215,32 +1217,32 @@
             </div>
         </div>
 
-        <div class="section-title" data-bn="\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0 \u0987\u09A8\u09AB\u09B0\u09AE\u09C7\u09B6\u09A8"></div>
+        <div class="section-title">আবেদনকারী ইনফরমেশন</div>
         <div class="preview-summary-grid" id="pvApplicantGrid"></div>
 
         <div class="preview-dual-subhead">
-            <span data-bn="\u09AC\u09B0\u09CD\u09A4\u09AE\u09BE\u09A8 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE"></span>
+            <span>বর্তমান ঠিকানা</span>
             <span>Present Address</span>
         </div>
         <div class="preview-summary-grid" id="pvAppPresentGrid"></div>
 
         <div class="preview-dual-subhead">
-            <span data-bn="\u09B8\u09CD\u09A5\u09BE\u09DF\u09C0 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE"></span>
+            <span>স্থায়ী ঠিকানা</span>
             <span>Permanent Address</span>
         </div>
         <div class="preview-summary-grid" id="pvAppPermanentGrid"></div>
 
-        <div class="section-title" data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF \u0987\u09A8\u09AB\u09B0\u09AE\u09C7\u09B6\u09A8"></div>
+        <div class="section-title">নমিনি ইনফরমেশন</div>
         <div class="preview-summary-grid" id="pvNomineeGrid"></div>
 
         <div class="preview-dual-subhead">
-            <span data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE"></span>
+            <span>নমিনির ঠিকানা</span>
             <span>Nominee Address</span>
         </div>
         <div class="preview-summary-grid" id="pvNomineeAddrGrid"></div>
 
         <div class="agreement-box">
-            <span data-bn="\u2713 \u0989\u09AA\u09B0\u09C7\u09B0 \u09A4\u09A5\u09CD\u09AF\u0997\u09C1\u09B2\u09CB \u09B8\u09AE\u09CD\u09AA\u09C2\u09B0\u09CD\u09A3 \u09B8\u09A0\u09BF\u0995 \u0993 \u09A8\u09BF\u09B0\u09CD\u09AD\u09C1\u09B2\u2014\u098F\u0987 \u09AE\u09B0\u09CD\u09AE\u09C7 \u09B8\u09AE\u09CD\u09AE\u09A4\u09BF \u09AA\u09CD\u09B0\u09A6\u09BE\u09A8 \u0995\u09B0\u09BE \u09B9\u09DF\u09C7\u099B\u09C7\u0964"></span>
+            <span>✓ উপরের তথ্যগুলো সম্পূর্ণ সঠিক ও নির্ভুল—এই মর্মে সম্মতি প্রদান করা হয়েছে।</span>
         </div>
 
         <div class="signature-row">
@@ -1248,17 +1250,17 @@
                 <div class="sig-img-wrap">
                     <img id="prevPageAppSig" alt="Applicant Signature">
                 </div>
-                <div class="sig-line-label" data-bn="\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0"></div>
+                <div class="sig-line-label">আবেদনকারীর স্বাক্ষর</div>
             </div>
             <div class="sig-item">
                 <div class="sig-img-wrap">
                     <img id="prevPageNomSig" alt="Nominee Signature">
                 </div>
-                <div class="sig-line-label" data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0"></div>
+                <div class="sig-line-label">নমিনির স্বাক্ষর</div>
             </div>
             <div class="sig-item">
                 <div class="sig-img-wrap"></div>
-                <div class="sig-line-label" data-bn="\u0995\u09B0\u09CD\u09A4\u09C3\u09AA\u0995\u09CD\u09B7\u09C7\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0"></div>
+                <div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div>
             </div>
         </div>
 
@@ -1270,69 +1272,58 @@
     <div id="sheet-view" class="sheet-container">
         <div class="sheet-header">
             <div>
-                <h2 style="color: var(--primary);" data-bn="ELTRON PRIVATE LIMITED - \u09B6\u09C7\u09DF\u09BE\u09B0\u09B9\u09CB\u09B2\u09CD\u09A1\u09BE\u09B0 \u09B8\u09BF\u099F"></h2>
-                <p style="font-size: 13px; color: #64748b;" data-bn="\u09B8\u09BF\u09B0\u09BF\u09DF\u09BE\u09B2 \u0993 \u09AB\u09B0\u09AE \u09A8\u09BE\u09AE\u09CD\u09AC\u09BE\u09B0 \u0985\u09A8\u09C1\u09AF\u09BE\u09DF\u09C0 \u09B8\u0995\u09B2 \u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0\u09B0 \u09A4\u09A5\u09CD\u09AF \u0993 \u09A1\u0995\u09C1\u09AE\u09C7\u09A8\u09CD\u099F\u09B8">"></p>
+                <h2 style="color: var(--primary);">ELTRON PRIVATE LIMITED - শেয়ারহোল্ডার সিট</h2>
+                <p style="font-size: 13px; color: #64748b;">সিরিয়াল ও ফরম নাম্বার অনুযায়ী সকল আবেদনকারীর তথ্য ও ডকুমেন্টস</p>
             </div>
-            <button type="button" class="btn-print" id="exportCsvBtn" data-bn="Excel (CSV) \u09A1\u09BE\u0989\u09A8\u09B2\u09CB\u09A1"></button>
+            <button type="button" class="btn-print" id="exportCsvBtn">Excel (CSV) ডাউনলোড</button>
         </div>
 
         <table id="shareholderTable">
             <thead>
                 <tr>
-                    <th data-bn="\u09B8\u09BF\u09B0\u09BF\u09DF\u09BE\u09B2"></th>
-                    <th data-bn="\u09AB\u09B0\u09AE \u09A8\u09BE\u09AE\u09CD\u09AC\u09BE\u09B0"></th>
-                    <th data-bn="\u09B6\u09C7\u09DF\u09BE\u09B0\u09B9\u09CB\u09B2\u09CD\u09A1\u09BE\u09B0 \u09A8\u09BE\u09AE\u09CD\u09AC\u09BE\u09B0"></th>
-                    <th data-bn="\u09B2\u099F \u09B8\u0982\u0996\u09CD\u09AF\u09BE"></th>
-                    <th data-bn="\u09B6\u09C7\u09DF\u09BE\u09B0 \u09B8\u0982\u0996\u09CD\u09AF\u09BE"></th>
-                    <th data-bn="\u09B6\u09C7\u09DF\u09BE\u09B0 \u09AA\u09CD\u09B0\u09A4\u09BF \u09AE\u09C2\u09B2\u09CD\u09AF"></th>
-                    <th data-bn="\u09AE\u09CB\u099F \u099F\u09BE\u0995\u09BE"></th>
-                    <th data-bn="\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0\u09B0 \u09A8\u09BE\u09AE"></th>
+                    <th>সিরিয়াল</th>
+                    <th>ফরম নাম্বার</th>
+                    <th>শেয়ারহোল্ডার নাম্বার</th>
+                    <th>লট সংখ্যা</th>
+                    <th>শেয়ার সংখ্যা</th>
+                    <th>শেয়ার প্রতি মূল্য</th>
+                    <th>মোট টাকা</th>
+                    <th>আবেদনকারীর নাম</th>
                     <th>Applicant Name</th>
-                    <th data-bn="\u09AA\u09BF\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE / Father's Name"></th>
-                    <th data-bn="\u09AE\u09BE\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE / Mother's Name"></th>
-                    <th data-bn="\u09B8\u09CD\u09AC\u09BE\u09AE\u09C0 \u09AC\u09BE \u09B8\u09CD\u09A4\u09CD\u09B0\u09C0\u09B0 \u09A8\u09BE\u09AE / Spouse Name"></th>
+                    <th>পিতার নাম / Father's Name</th>
+                    <th>মাতার নাম / Mother's Name</th>
+                    <th>স্বামী বা স্ত্রীর নাম / Spouse Name</th>
                     <th>NID Number</th>
                     <th>Date of Birth</th>
                     <th>Mobile Number</th>
                     <th>TIN Number</th>
                     <th>Email</th>
-                    <th data-bn="\u09AC\u09B0\u09CD\u09A4\u09AE\u09BE\u09A8 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE / Present Address"></th>
-                    <th data-bn="\u09B8\u09CD\u09A5\u09BE\u09DF\u09C0 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE / Permanent Address"></th>
-                    <th data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09A8\u09BE\u09AE / Nominee Name"></th>
-                    <th data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09AA\u09BF\u09A4\u09BE / \u09AE\u09BE\u09A4\u09BE"></th>
+                    <th>বর্তমান ঠিকানা / Present Address</th>
+                    <th>স্থায়ী ঠিকানা / Permanent Address</th>
+                    <th>নমিনির নাম / Nominee Name</th>
+                    <th>নমিনির পিতা / মাতা</th>
                     <th>Relation</th>
                     <th>Nominee NID / Mobile / Email</th>
-                    <th data-bn="\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE / Nominee Address"></th>
-                    <th data-bn="\u09A1\u0995\u09C1\u09AE\u09C7\u09A8\u09CD\u099F\u09B8 (\u09A1\u09BE\u0989\u09A8\u09B2\u09CB\u09A1 \u0993 \u09AA\u09CD\u09B0\u09BF\u09A8\u09CD\u099F)"></th>
+                    <th>নমিনির ঠিকানা / Nominee Address</th>
+                    <th>ডকুমেন্টস (ডাউনলোড ও প্রিন্ট)</th>
                 </tr>
             </thead>
             <tbody id="sheetBody">
-                <tr><td colspan="25" style="text-align:center;" data-bn="\u09A1\u09BE\u099F\u09BE \u09B2\u09CB\u09A1 \u09B9\u099A\u09CD\u099B\u09C7..."></td></tr>
+                <tr><td colspan="25" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>
             </tbody>
         </table>
     </div>
 
     <div id="docModal" class="modal">
         <div class="modal-content">
-            <h3 id="modalTitle" style="margin-bottom: 10px; color: var(--primary);" data-bn="\u09A1\u0995\u09C1\u09AE\u09C7\u09A8\u09CD\u099F \u09AA\u09CD\u09B0\u09BF\u09AD\u09BF\u0989"></h3>
+            <h3 id="modalTitle" style="margin-bottom: 10px; color: var(--primary);">ডকুমেন্ট প্রিভিউ</h3>
             <img id="modalImg" src="" alt="Document">
             <br>
-            <a id="downloadDocBtn" href="" download="document.jpg" class="btn-print" style="text-decoration: none; margin-right: 8px;" data-bn="\u09A1\u09BE\u0989\u09A8\u09B2\u09CB\u09A1 \u0995\u09B0\u09C1\u09A8"></a>
-            <button type="button" id="printModalDocBtn" class="btn-tab active" style="padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer;" data-bn="\u09AA\u09CD\u09B0\u09BF\u09A8\u09CD\u099F \u0995\u09B0\u09C1\u09A8"></button>
-            <button type="button" id="closeModalBtn" style="padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; margin-left: 8px; background: #e2e8f0;" data-bn="\u09AC\u09A8\u09CD\u09A7 \u0995\u09B0\u09C1\u09A8"></button>
+            <a id="downloadDocBtn" href="" download="document.jpg" class="btn-print" style="text-decoration: none; margin-right: 8px;">ডাউনলোড করুন</a>
+            <button type="button" id="printModalDocBtn" class="btn-tab active" style="padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer;">প্রিন্ট করুন</button>
+            <button type="button" id="closeModalBtn" style="padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; margin-left: 8px; background: #e2e8f0;">বন্ধ করুন</button>
         </div>
     </div>
-
-    <script>
-        (function () {
-            document.querySelectorAll("[data-bn]").forEach(function (el) {
-                el.textContent = el.getAttribute("data-bn");
-            });
-            document.querySelectorAll("[data-ph]").forEach(function (el) {
-                el.setAttribute("placeholder", el.getAttribute("data-ph"));
-            });
-        })();
-    </script>
 
     <script>
         (function () {
@@ -1342,21 +1333,15 @@
             var priceInput = document.getElementById("sharePrice");
             var totalInput = document.getElementById("totalAmount");
 
-            var enToBnDigits = {
-                "0": "\u09E6", "1": "\u09E7", "2": "\u09E8", "3": "\u09E9", "4": "\u09EA",
-                "5": "\u09EB", "6": "\u09EC", "7": "\u09ED", "8": "\u09EE", "9": "\u09EF"
-            };
-            var bnToEnDigits = {
-                "\u09E6": "0", "\u09E7": "1", "\u09E8": "2", "\u09E9": "3", "\u09EA": "4",
-                "\u09EB": "5", "\u09EC": "6", "\u09ED": "7", "\u09EE": "8", "\u09EF": "9"
-            };
+            var enToBnDigits = { "0": "০", "1": "১", "2": "২", "3": "৩", "4": "৪", "5": "৫", "6": "৬", "7": "৭", "8": "৮", "9": "৯" };
+            var bnToEnDigits = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
 
             function toBanglaDigits(str) {
                 return String(str || "").replace(/[0-9]/g, function (d) { return enToBnDigits[d]; });
             }
 
             function toEnglishDigits(str) {
-                return String(str || "").replace(/[\u09E6-\u09EF]/g, function (d) { return bnToEnDigits[d]; });
+                return String(str || "").replace(/[০-৯]/g, function (d) { return bnToEnDigits[d]; });
             }
 
             function formatCommaBangla(n) {
@@ -1384,45 +1369,45 @@
                 if (num >= 10000000) {
                     var crore = Math.floor(num / 10000000);
                     var remCrore = num % 10000000;
-                    return (numberToBanglaWords(crore) + " \u0995\u09CB\u099F\u09BF " + numberToBanglaWords(remCrore)).trim();
+                    return (numberToBanglaWords(crore) + " কোটি " + numberToBanglaWords(remCrore)).trim();
                 }
                 if (num >= 100000) {
                     var lakh = Math.floor(num / 100000);
                     var remLakh = num % 100000;
-                    return (numberToBanglaWords(lakh) + " \u09B2\u09BE\u0996 " + numberToBanglaWords(remLakh)).trim();
+                    return (numberToBanglaWords(lakh) + " লাখ " + numberToBanglaWords(remLakh)).trim();
                 }
                 if (num >= 1000) {
                     var thousand = Math.floor(num / 1000);
                     var remThousand = num % 1000;
-                    return (numberToBanglaWords(thousand) + " \u09B9\u09BE\u099C\u09BE\u09B0 " + numberToBanglaWords(remThousand)).trim();
+                    return (numberToBanglaWords(thousand) + " হাজার " + numberToBanglaWords(remThousand)).trim();
                 }
                 if (num >= 100) {
                     var hundred = Math.floor(num / 100);
                     var remHundred = num % 100;
-                    return (numberToBanglaWords(hundred) + " \u09B6\u09A4 " + numberToBanglaWords(remHundred)).trim();
+                    return (numberToBanglaWords(hundred) + " শত " + numberToBanglaWords(remHundred)).trim();
                 }
 
                 var words0to99 = {
-                    1: "\u098F\u0995", 2: "\u09A6\u09C1\u0987", 3: "\u09A4\u09BF\u09A8", 4: "\u099A\u09BE\u09B0", 5: "\u09AA\u09BE\u0981\u099A",
-                    6: "\u099B\u09DF", 7: "\u09B8\u09BE\u09A4", 8: "\u0986\u099F", 9: "\u09A8\u09DF", 10: "\u09A6\u09B6",
-                    11: "\u098F\u0997\u09BE\u09B0\u09CB", 12: "\u09AC\u09BE\u09B0\u09CB", 13: "\u09A4\u09C7\u09B0\u09CB", 14: "\u099A\u09CC\u09A6\u09CD\u09A6", 15: "\u09AA\u09A8\u09C7\u09B0\u09CB",
-                    16: "\u09B7\u09CB\u09B2", 17: "\u09B8\u09A4\u09C7\u09B0\u09CB", 18: "\u0986\u09A0\u09BE\u09B0\u09CB", 19: "\u0989\u09A8\u09BF\u09B6", 20: "\u09AC\u09BF\u09B6",
-                    21: "\u098F\u0995\u09C1\u09B6", 22: "\u09AC\u09BE\u0987\u09B6", 23: "\u09A4\u09C7\u0987\u09B6", 24: "\u099A\u09AC\u09CD\u09AC\u09BF\u09B6", 25: "\u09AA\u0981\u099A\u09BF\u09B6",
-                    26: "\u099B\u09BE\u09AC\u09CD\u09AC\u09BF\u09B6", 27: "\u09B8\u09BE\u09A4\u09BE\u09B6", 28: "\u0986\u09A0\u09BE\u09B6", 29: "\u0989\u09A8\u09A4\u09CD\u09B0\u09BF\u09B6", 30: "\u09A4\u09CD\u09B0\u09BF\u09B6",
-                    31: "\u098F\u0995\u09A4\u09CD\u09B0\u09BF\u09B6", 32: "\u09AC\u09A4\u09CD\u09B0\u09BF\u09B6", 33: "\u09A4\u09C7\u09A4\u09CD\u09B0\u09BF\u09B6", 34: "\u099A\u09CC\u09A4\u09CD\u09B0\u09BF\u09B6", 35: "\u09AA\u0981\u09DF\u09A4\u09CD\u09B0\u09BF\u09B6",
-                    36: "\u099B\u09A4\u09CD\u09B0\u09BF\u09B6", 37: "\u09B8\u09BE\u0981\u0987\u09A4\u09CD\u09B0\u09BF\u09B6", 38: "\u0986\u09DC\u09A4\u09CD\u09B0\u09BF\u09B6", 39: "\u0989\u09A8\u099A\u09B2\u09CD\u09B2\u09BF\u09B6", 40: "\u099A\u09B2\u09CD\u09B2\u09BF\u09B6",
-                    41: "\u098F\u0995\u099A\u09B2\u09CD\u09B2\u09BF\u09B6", 42: "\u09AC\u09BF\u09DF\u09BE\u09B2\u09CD\u09B2\u09BF\u09B6", 43: "\u09A4\u09C7\u09A4\u09BE\u09B2\u09CD\u09B2\u09BF\u09B6", 44: "\u099A\u09C1\u09DF\u09BE\u09B2\u09CD\u09B2\u09BF\u09B6", 45: "\u09AA\u0981\u09DF\u09A4\u09BE\u09B2\u09CD\u09B2\u09BF\u09B6",
-                    46: "\u099B\u09C7\u099A\u09B2\u09CD\u09B2\u09BF\u09B6", 47: "\u09B8\u09BE\u09A4\u099A\u09B2\u09CD\u09B2\u09BF\u09B6", 48: "\u0986\u099F\u099A\u09B2\u09CD\u09B2\u09BF\u09B6", 49: "\u0989\u09A8\u09AA\u099E\u09CD\u099A\u09BE\u09B6", 50: "\u09AA\u099E\u09CD\u099A\u09BE\u09B6",
-                    51: "\u098F\u0995\u09BE\u09A8\u09CD\u09A8", 52: "\u09AC\u09BE\u09B9\u09BE\u09A8\u09CD\u09A8", 53: "\u09A4\u09BF\u09AA\u09CD\u09AA\u09BE\u09A8\u09CD\u09A8", 54: "\u099A\u09C1\u09DF\u09BE\u09A8\u09CD\u09A8", 55: "\u09AA\u099E\u09CD\u099A\u09BE\u09A8\u09CD\u09A8",
-                    56: "\u099B\u09BE\u09AA\u09CD\u09AA\u09BE\u09A8\u09CD\u09A8", 57: "\u09B8\u09BE\u09A4\u09BE\u09A8\u09CD\u09A8", 58: "\u0986\u099F\u09BE\u09A8\u09CD\u09A8", 59: "\u0989\u09A8\u09B7\u09BE\u099F", 60: "\u09B7\u09BE\u099F",
-                    61: "\u098F\u0995\u09B7\u099F\u09CD\u099F\u09BF", 62: "\u09AC\u09BE\u09B7\u099F\u09CD\u099F\u09BF", 63: "\u09A4\u09C7\u09B7\u099F\u09CD\u099F\u09BF", 64: "\u099A\u09CC\u09B7\u099F\u09CD\u099F\u09BF", 65: "\u09AA\u0981\u09DF\u09B7\u099F\u09CD\u099F\u09BF",
-                    66: "\u099B\u09C7\u09B7\u099F\u09CD\u099F\u09BF", 67: "\u09B8\u09BE\u09A4\u09B7\u099F\u09CD\u099F\u09BF", 68: "\u0986\u099F\u09B7\u099F\u09CD\u099F\u09BF", 69: "\u0989\u09A8\u09B8\u09A4\u09CD\u09A4\u09B0", 70: "\u09B8\u09A4\u09CD\u09A4\u09B0",
-                    71: "\u098F\u0995\u09BE\u09A4\u09CD\u09A4\u09B0", 72: "\u09AC\u09BE\u09B9\u09BE\u09A4\u09CD\u09A4\u09B0", 73: "\u09A4\u09BF\u09DF\u09BE\u09A4\u09CD\u09A4\u09B0", 74: "\u099A\u09C1\u09DF\u09BE\u09A4\u09CD\u09A4\u09B0", 75: "\u09AA\u0981\u099A\u09BE\u09A4\u09CD\u09A4\u09B0",
-                    76: "\u099B\u09BF\u09DF\u09BE\u09A4\u09CD\u09A4\u09B0", 77: "\u09B8\u09BE\u09A4\u09BE\u09A4\u09CD\u09A4\u09B0", 78: "\u0986\u099F\u09BE\u09A4\u09CD\u09A4\u09B0", 79: "\u0989\u09A8\u0986\u09B6\u09BF", 80: "\u0986\u09B6\u09BF",
-                    81: "\u098F\u0995\u09BE\u09B6\u09BF", 82: "\u09AC\u09BF\u09B0\u09BE\u09B6\u09BF", 83: "\u09A4\u09BF\u09B0\u09BE\u09B6\u09BF", 84: "\u099A\u09C1\u09B0\u09BE\u09B6\u09BF", 85: "\u09AA\u0981\u099A\u09BE\u09B6\u09BF",
-                    86: "\u099B\u09BF\u09DF\u09BE\u09B6\u09BF", 87: "\u09B8\u09BE\u09A4\u09BE\u09B6\u09BF", 88: "\u0986\u099F\u09BE\u09B6\u09BF", 89: "\u0989\u09A8\u09A8\u09AC\u09CD\u09AC\u0987", 90: "\u09A8\u09AC\u09CD\u09AC\u0987",
-                    91: "\u098F\u0995\u09BE\u09A8\u09AC\u09CD\u09AC\u0987", 92: "\u09AC\u09BF\u09B0\u09BE\u09A8\u09AC\u09CD\u09AC\u0987", 93: "\u09A4\u09BF\u09B0\u09BE\u09A8\u09AC\u09CD\u09AC\u0987", 94: "\u099A\u09C1\u09B0\u09BE\u09A8\u09AC\u09CD\u09AC\u0987", 95: "\u09AA\u0981\u099A\u09BE\u09A8\u09AC\u09CD\u09AC\u0987",
-                    96: "\u099B\u09BF\u09DF\u09BE\u09A8\u09AC\u09CD\u09AC\u0987", 97: "\u09B8\u09BE\u09A4\u09BE\u09A8\u09AC\u09CD\u09AC\u0987", 98: "\u0986\u099F\u09BE\u09A8\u09AC\u09CD\u09AC\u0987", 99: "\u09A8\u09BF\u09B0\u09BE\u09A8\u09AC\u09CD\u09AC\u0987"
+                    1: "এক", 2: "দুই", 3: "তিন", 4: "চার", 5: "পাঁচ",
+                    6: "ছয়", 7: "সাত", 8: "আট", 9: "নয়", 10: "দশ",
+                    11: "এগারো", 12: "বারো", 13: "তেরো", 14: "চৌদ্দ", 15: "পনেরো",
+                    16: "ষোল", 17: "সতেরো", 18: "আঠারো", 19: "উনিশ", 20: "বিশ",
+                    21: "একুশ", 22: "বাইশ", 23: "তেইশ", 24: "চব্বিশ", 25: "পঁচিশ",
+                    26: "ছাব্বিশ", 27: "সাতাশ", 28: "আঠাশ", 29: "উনত্রিশ", 30: "ত্রিশ",
+                    31: "একত্রিশ", 32: "বত্রিশ", 33: "তেত্রিশ", 34: "চৌত্রিশ", 35: "পঁয়ত্রিশ",
+                    36: "ছত্রিশ", 37: "সাঁইত্রিশ", 38: "আড়ত্রিশ", 39: "উনচল্লিশ", 40: "চল্লিশ",
+                    41: "একচল্লিশ", 42: "বিয়াল্লিশ", 43: "তেতাল্লিশ", 44: "চুয়াল্লিশ", 45: "পঁয়তাল্লিশ",
+                    46: "ছেচল্লিশ", 47: "সাতচল্লিশ", 48: "আটচল্লিশ", 49: "উনপঞ্চাশ", 50: "পঞ্চাশ",
+                    51: "একান্ন", 52: "বাহান্ন", 53: "তিপ্পান্ন", 54: "চুয়ান্ন", 55: "পঞ্চান্ন",
+                    56: "ছাপ্পান্ন", 57: "সাতান্ন", 58: "আটান্ন", 59: "উনষাট", 60: "ষাট",
+                    61: "একষট্টি", 62: "বাষট্টি", 63: "তেষট্টি", 64: "চৌষট্টি", 65: "পঁয়ষট্টি",
+                    66: "ছেষট্টি", 67: "সাতষট্টি", 68: "আটষট্টি", 69: "উনসত্তর", 70: "সত্তর",
+                    71: "একাত্তর", 72: "বাহাত্তর", 73: "তিয়াত্তর", 74: "চুয়াত্তর", 75: "পঁচাত্তর",
+                    76: "ছিয়াত্তর", 77: "সাতাত্তর", 78: "আটাত্তর", 79: "উনআশি", 80: "আশি",
+                    81: "একাশি", 82: "বিরাশি", 83: "তিরাশি", 84: "চুরাশি", 85: "পঁচাশি",
+                    86: "ছিয়াশি", 87: "সাতাশি", 88: "আটাশি", 89: "উননব্বই", 90: "নব্বই",
+                    91: "একানব্বই", 92: "বিরানব্বই", 93: "তিরানব্বই", 94: "চুরানব্বই", 95: "পঁচানব্বই",
+                    96: "ছিয়ানব্বই", 97: "সাতানব্বই", 98: "আটানব্বই", 99: "নিরানব্বই"
                 };
 
                 return words0to99[num] || String(num);
@@ -1430,13 +1415,13 @@
 
             function doCalc() {
                 var cleanEn = toEnglishDigits(lotInput.value || "").replace(/[^0-9]/g, "");
-                priceInput.value = "\u099F\u09BE\u0995\u09BE= \u09E7\u09E6\u09E6/-";
+                priceInput.value = "টাকা= ১০০/-";
 
                 if (!cleanEn) {
                     if (lotInput.value !== "") lotInput.value = "";
                     if (lotWordEl) lotWordEl.textContent = "";
-                    shareInput.value = "\u09B6\u09C7\u09DF\u09BE\u09B0 \u09B8\u0982\u0996\u09CD\u09AF\u09BE :";
-                    totalInput.value = "\u099F\u09BE\u0995\u09BE=";
+                    shareInput.value = "শেয়ার সংখ্যা :";
+                    totalInput.value = "টাকা=";
                     return;
                 }
 
@@ -1444,8 +1429,8 @@
                 if (lot <= 0) {
                     lotInput.value = "";
                     if (lotWordEl) lotWordEl.textContent = "";
-                    shareInput.value = "\u09B6\u09C7\u09DF\u09BE\u09B0 \u09B8\u0982\u0996\u09CD\u09AF\u09BE :";
-                    totalInput.value = "\u099F\u09BE\u0995\u09BE=";
+                    shareInput.value = "শেয়ার সংখ্যা :";
+                    totalInput.value = "টাকা=";
                     return;
                 }
 
@@ -1462,8 +1447,8 @@
                 var shares = lot * 500;
                 var total = shares * 100;
 
-                shareInput.value = "\u09B6\u09C7\u09DF\u09BE\u09B0 \u09B8\u0982\u0996\u09CD\u09AF\u09BE : " + formatCommaBangla(shares) + " \u099F\u09BF";
-                totalInput.value = "\u099F\u09BE\u0995\u09BE= " + formatCommaBangla(total) + "/-";
+                shareInput.value = "শেয়ার সংখ্যা : " + formatCommaBangla(shares) + " টি";
+                totalInput.value = "টাকা= " + formatCommaBangla(total) + "/-";
             }
 
             lotInput.addEventListener("input", doCalc);
@@ -1680,7 +1665,7 @@
         }
 
         function refreshNextFormNo(done) {
-            var localList = JSON.parse(localStorage.getItem("eltron_shareholders_v15") || "[]");
+            var localList = JSON.parse(localStorage.getItem("eltron_shareholders_v16") || "[]");
             var baseCount = localList.length;
             var formNoEl = document.getElementById("formNo");
 
@@ -1707,7 +1692,7 @@
         }
 
         function allocateNextFormNoAndSave(record, onComplete) {
-            var localList = JSON.parse(localStorage.getItem("eltron_shareholders_v15") || "[]");
+            var localList = JSON.parse(localStorage.getItem("eltron_shareholders_v16") || "[]");
 
             if (useFirebase && db) {
                 var counterRef = db.collection("meta").doc("shareholder_counter");
@@ -1730,7 +1715,7 @@
                 }).then(function (assignedFormNo) {
                     record.formNo = assignedFormNo;
                     localList.push(record);
-                    localStorage.setItem("eltron_shareholders_v15", JSON.stringify(localList));
+                    localStorage.setItem("eltron_shareholders_v16", JSON.stringify(localList));
                     onComplete(assignedFormNo);
                 }).catch(function () {
                     var fallbackSeq = localList.length + 1;
@@ -1738,7 +1723,7 @@
                     record.formNo = fallbackNo;
                     record.serialOrder = fallbackSeq;
                     localList.push(record);
-                    localStorage.setItem("eltron_shareholders_v15", JSON.stringify(localList));
+                    localStorage.setItem("eltron_shareholders_v16", JSON.stringify(localList));
                     onComplete(fallbackNo);
                 });
             } else {
@@ -1747,7 +1732,7 @@
                 record.formNo = assignedNo;
                 record.serialOrder = nextSeq;
                 localList.push(record);
-                localStorage.setItem("eltron_shareholders_v15", JSON.stringify(localList));
+                localStorage.setItem("eltron_shareholders_v16", JSON.stringify(localList));
                 onComplete(assignedNo);
             }
         }
@@ -1769,7 +1754,7 @@
         function drawSheetRows(list) {
             var tbody = document.getElementById("sheetBody");
             if (!list || list.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="25" style="text-align:center;">\u098F\u0996\u09A8\u09CB \u0995\u09CB\u09A8\u09CB \u0986\u09AC\u09C7\u09A6\u09A8 \u099C\u09AE\u09BE \u09AA\u09DC\u09C7\u09A8\u09BF\u0964</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="25" style="text-align:center;">এখনো কোনো আবেদন জমা পড়েনি।</td></tr>';
                 return;
             }
 
@@ -1785,7 +1770,7 @@
                 var serial = formatFormNoBn(index + 1);
                 var lotNum = Number(item.lot || 0);
                 var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
-                var lotDisplay = lotNum > 0 ? ("\u09B2\u099F \u09B8\u0982\u0996\u09CD\u09AF\u09BE : " + padTwoBn(lotNum) + lotWord) : "\u09B2\u099F \u09B8\u0982\u0996\u09CD\u09AF\u09BE :";
+                var lotDisplay = lotNum > 0 ? ("লট সংখ্যা : " + padTwoBn(lotNum) + lotWord) : "লট সংখ্যা :";
                 var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
                 var totalVal = sharesVal * 100;
 
@@ -1794,9 +1779,9 @@
                     "<td><strong>" + toBn(item.formNo) + "</strong></td>" +
                     "<td>" + (item.shareholderNo || "-") + "</td>" +
                     "<td><strong>" + lotDisplay + "</strong></td>" +
-                    "<td>\u09B6\u09C7\u09DF\u09BE\u09B0 \u09B8\u0982\u0996\u09CD\u09AF\u09BE : " + (lotNum > 0 ? (formatBD(sharesVal) + " \u099F\u09BF") : "") + "</td>" +
-                    "<td>\u099F\u09BE\u0995\u09BE= \u09E7\u09E6\u09E6/-</td>" +
-                    "<td><strong>\u099F\u09BE\u0995\u09BE= " + (lotNum > 0 ? (formatBD(totalVal) + "/-") : "") + "</strong></td>" +
+                    "<td>শেয়ার সংখ্যা : " + (lotNum > 0 ? (formatBD(sharesVal) + " টি") : "") + "</td>" +
+                    "<td>টাকা= ১০০/-</td>" +
+                    "<td><strong>টাকা= " + (lotNum > 0 ? (formatBD(totalVal) + "/-") : "") + "</strong></td>" +
                     "<td>" + item.appNameBn + "</td>" +
                     "<td>" + item.appNameEn + "</td>" +
                     "<td>" + item.appFatherBn + " / " + item.appFatherEn + "</td>" +
@@ -1810,7 +1795,7 @@
                     "<td>" + (item.appPresentAddress || "-") + "</td>" +
                     "<td>" + (item.appPermanentAddress || "-") + "</td>" +
                     "<td>" + item.nomNameBn + " / " + item.nomNameEn + "</td>" +
-                    "<td>\u09AA\u09BF\u09A4\u09BE: " + item.nomFatherBn + " / \u09AE\u09BE\u09A4\u09BE: " + item.nomMotherBn + "</td>" +
+                    "<td>পিতা: " + item.nomFatherBn + " / মাতা: " + item.nomMotherBn + "</td>" +
                     "<td>" + item.nomRelation + "</td>" +
                     "<td>NID: " + item.nomNid + "<br>Mobile: " + (item.nomMobile || "-") + "<br>Email: " + (item.nomEmail || "-") + "</td>" +
                     "<td>" + (item.nomAddress || "-") + "</td>" +
@@ -1818,13 +1803,13 @@
 
                 var docCell = tr.querySelector(".doc-cell");
                 var docDefs = [
-                    { label: "\u099B\u09AC\u09BF", key: "appPhotoImg", title: "\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0\u09B0 \u099B\u09AC\u09BF - \u09AB\u09B0\u09AE " + toBn(item.formNo) },
-                    { label: "NID", key: "appNidImg", title: "Applicant NID - \u09AB\u09B0\u09AE " + toBn(item.formNo) },
-                    { label: "TIN", key: "appTinImg", title: "Applicant TIN - \u09AB\u09B0\u09AE " + toBn(item.formNo) },
-                    { label: "\u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0", key: "appSigImg", title: "\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0 - \u09AB\u09B0\u09AE " + toBn(item.formNo) },
-                    { label: "\u09A8\u09AE\u09BF\u09A8\u09BF \u099B\u09AC\u09BF", key: "nomPhotoImg", title: "\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u099B\u09AC\u09BF - \u09AB\u09B0\u09AE " + toBn(item.formNo) },
-                    { label: "Nominee NID", key: "nomNidImg", title: "Nominee NID - \u09AB\u09B0\u09AE " + toBn(item.formNo) },
-                    { label: "\u09A8\u09AE\u09BF\u09A8\u09BF \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0", key: "nomSigImg", title: "\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0 - \u09AB\u09B0\u09AE " + toBn(item.formNo) }
+                    { label: "ছবি", key: "appPhotoImg", title: "আবেদনকারীর ছবি - ফরম " + toBn(item.formNo) },
+                    { label: "NID", key: "appNidImg", title: "Applicant NID - ফরম " + toBn(item.formNo) },
+                    { label: "TIN", key: "appTinImg", title: "Applicant TIN - ফরম " + toBn(item.formNo) },
+                    { label: "স্বাক্ষর", key: "appSigImg", title: "আবেদনকারীর স্বাক্ষর - ফরম " + toBn(item.formNo) },
+                    { label: "নমিনি ছবি", key: "nomPhotoImg", title: "নমিনির ছবি - ফরম " + toBn(item.formNo) },
+                    { label: "Nominee NID", key: "nomNidImg", title: "Nominee NID - ফরম " + toBn(item.formNo) },
+                    { label: "নমিনি স্বাক্ষর", key: "nomSigImg", title: "নমিনির স্বাক্ষর - ফরম " + toBn(item.formNo) }
                 ];
 
                 var hasDoc = false;
@@ -1848,9 +1833,9 @@
 
         function loadShareholdersSheet() {
             var tbody = document.getElementById("sheetBody");
-            tbody.innerHTML = '<tr><td colspan="25" style="text-align:center;">\u09A1\u09BE\u099F\u09BE \u09B2\u09CB\u09A1 \u09B9\u099A\u09CD\u099B\u09C7...</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="25" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>';
 
-            var localList = JSON.parse(localStorage.getItem("eltron_shareholders_v15") || "[]");
+            var localList = JSON.parse(localStorage.getItem("eltron_shareholders_v16") || "[]");
             drawSheetRows(localList);
 
             if (useFirebase && db) {
@@ -1885,7 +1870,7 @@
 
             var lotNum = cleanLotNumber(v("lotCount"));
             var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
-            var lotPvText = lotNum > 0 ? ("\u09B2\u099F \u09B8\u0982\u0996\u09CD\u09AF\u09BE : " + padTwoBn(lotNum) + lotWord) : "\u09B2\u099F \u09B8\u0982\u0996\u09CD\u09AF\u09BE :";
+            var lotPvText = lotNum > 0 ? ("লট সংখ্যা : " + padTwoBn(lotNum) + lotWord) : "লট সংখ্যা :";
 
             document.getElementById("pvFormNo").innerText = toBn(v("formNo"));
             document.getElementById("pvShareholderNo").innerText = v("shareholderNo") || " ";
@@ -1895,13 +1880,13 @@
             document.getElementById("pvTotal").innerText = v("totalAmount");
 
             document.getElementById("pvApplicantGrid").innerHTML =
-                buildRowHtml("\u0986\u09AC\u09C7\u09A6\u09A8\u0995\u09BE\u09B0\u09C0\u09B0 \u09A8\u09BE\u09AE", v("appNameBn"), false) +
+                buildRowHtml("আবেদনকারীর নাম", v("appNameBn"), false) +
                 buildRowHtml("Applicant Name", v("appNameEn"), false) +
-                buildRowHtml("\u09AA\u09BF\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE", v("appFatherBn"), false) +
+                buildRowHtml("পিতার নাম", v("appFatherBn"), false) +
                 buildRowHtml("Father's Name", v("appFatherEn"), false) +
-                buildRowHtml("\u09AE\u09BE\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE", v("appMotherBn"), false) +
+                buildRowHtml("মাতার নাম", v("appMotherBn"), false) +
                 buildRowHtml("Mother's Name", v("appMotherEn"), false) +
-                buildRowHtml("\u09B8\u09CD\u09AC\u09BE\u09AE\u09C0 \u09AC\u09BE \u09B8\u09CD\u09A4\u09CD\u09B0\u09C0\u09B0 \u09A8\u09BE\u09AE", v("appSpouseBn"), false) +
+                buildRowHtml("স্বামী বা স্ত্রীর নাম", v("appSpouseBn"), false) +
                 buildRowHtml("Spouse Name", v("appSpouseEn"), false) +
                 buildRowHtml("NID Number", v("appNid"), false) +
                 buildRowHtml("Date of Birth", v("appDob"), false) +
@@ -1910,33 +1895,33 @@
                 buildRowHtml("Email", v("appEmail"), true);
 
             document.getElementById("pvAppPresentGrid").innerHTML =
-                buildRowHtml("\u09AC\u09BF\u09AD\u09BE\u0997", v("appPresDivBn"), false) +
+                buildRowHtml("বিভাগ", v("appPresDivBn"), false) +
                 buildRowHtml("Division", v("appPresDivEn"), false) +
-                buildRowHtml("\u099C\u09C7\u09B2\u09BE", v("appPresDistBn"), false) +
+                buildRowHtml("জেলা", v("appPresDistBn"), false) +
                 buildRowHtml("District", v("appPresDistEn"), false) +
-                buildRowHtml("\u0989\u09AA\u099C\u09C7\u09B2\u09BE / \u09B8\u09BF\u099F\u09BF \u0995\u09B0\u09CD\u09AA\u09CB\u09B0\u09C7\u09B6\u09A8", v("appPresUpzBn"), false) +
+                buildRowHtml("উপজেলা / সিটি কর্পোরেশন", v("appPresUpzBn"), false) +
                 buildRowHtml("Upazila / City Corp.", v("appPresUpzEn"), false) +
-                buildRowHtml("\u09AC\u09BF\u09B8\u09CD\u09A4\u09BE\u09B0\u09BF\u09A4 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE", v("appPresDetBn"), false) +
+                buildRowHtml("বিস্তারিত ঠিকানা", v("appPresDetBn"), false) +
                 buildRowHtml("Detail Address", v("appPresDetEn"), false);
 
             document.getElementById("pvAppPermanentGrid").innerHTML =
-                buildRowHtml("\u09AC\u09BF\u09AD\u09BE\u0997", v("appPermDivBn"), false) +
+                buildRowHtml("বিভাগ", v("appPermDivBn"), false) +
                 buildRowHtml("Division", v("appPermDivEn"), false) +
-                buildRowHtml("\u099C\u09C7\u09B2\u09BE", v("appPermDistBn"), false) +
+                buildRowHtml("জেলা", v("appPermDistBn"), false) +
                 buildRowHtml("District", v("appPermDistEn"), false) +
-                buildRowHtml("\u0989\u09AA\u099C\u09C7\u09B2\u09BE / \u09B8\u09BF\u099F\u09BF \u0995\u09B0\u09CD\u09AA\u09CB\u09B0\u09C7\u09B6\u09A8", v("appPermUpzBn"), false) +
+                buildRowHtml("উপজেলা / সিটি কর্পোরেশন", v("appPermUpzBn"), false) +
                 buildRowHtml("Upazila / City Corp.", v("appPermUpzEn"), false) +
-                buildRowHtml("\u09AC\u09BF\u09B8\u09CD\u09A4\u09BE\u09B0\u09BF\u09A4 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE", v("appPermDetBn"), false) +
+                buildRowHtml("বিস্তারিত ঠিকানা", v("appPermDetBn"), false) +
                 buildRowHtml("Detail Address", v("appPermDetEn"), false);
 
             document.getElementById("pvNomineeGrid").innerHTML =
-                buildRowHtml("\u09A8\u09AE\u09BF\u09A8\u09BF\u09B0 \u09A8\u09BE\u09AE", v("nomNameBn"), false) +
+                buildRowHtml("নমিনির নাম", v("nomNameBn"), false) +
                 buildRowHtml("Nominee Name", v("nomNameEn"), false) +
-                buildRowHtml("\u09AA\u09BF\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE", v("nomFatherBn"), false) +
+                buildRowHtml("পিতার নাম", v("nomFatherBn"), false) +
                 buildRowHtml("Father's Name", v("nomFatherEn"), false) +
-                buildRowHtml("\u09AE\u09BE\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE", v("nomMotherBn"), false) +
+                buildRowHtml("মাতার নাম", v("nomMotherBn"), false) +
                 buildRowHtml("Mother's Name", v("nomMotherEn"), false) +
-                buildRowHtml("\u09B8\u09CD\u09AC\u09BE\u09AE\u09C0 \u09AC\u09BE \u09B8\u09CD\u09A4\u09CD\u09B0\u09C0\u09B0 \u09A8\u09BE\u09AE", v("nomSpouseBn"), false) +
+                buildRowHtml("স্বামী বা স্ত্রীর নাম", v("nomSpouseBn"), false) +
                 buildRowHtml("Spouse Name", v("nomSpouseEn"), false) +
                 buildRowHtml("Relation", v("nomRelation"), false) +
                 buildRowHtml("NID Number", v("nomNid"), false) +
@@ -1944,13 +1929,13 @@
                 buildRowHtml("Email", v("nomEmail"), false);
 
             document.getElementById("pvNomineeAddrGrid").innerHTML =
-                buildRowHtml("\u09AC\u09BF\u09AD\u09BE\u0997", v("nomDivBn"), false) +
+                buildRowHtml("বিভাগ", v("nomDivBn"), false) +
                 buildRowHtml("Division", v("nomDivEn"), false) +
-                buildRowHtml("\u099C\u09C7\u09B2\u09BE", v("nomDistBn"), false) +
+                buildRowHtml("জেলা", v("nomDistBn"), false) +
                 buildRowHtml("District", v("nomDistEn"), false) +
-                buildRowHtml("\u0989\u09AA\u099C\u09C7\u09B2\u09BE / \u09B8\u09BF\u099F\u09BF \u0995\u09B0\u09CD\u09AA\u09CB\u09B0\u09C7\u09B6\u09A8", v("nomUpzBn"), false) +
+                buildRowHtml("উপজেলা / সিটি কর্পোরেশন", v("nomUpzBn"), false) +
                 buildRowHtml("Upazila / City Corp.", v("nomUpzEn"), false) +
-                buildRowHtml("\u09AC\u09BF\u09B8\u09CD\u09A4\u09BE\u09B0\u09BF\u09A4 \u09A0\u09BF\u0995\u09BE\u09A8\u09BE", v("nomDetBn"), false) +
+                buildRowHtml("বিস্তারিত ঠিকানা", v("nomDetBn"), false) +
                 buildRowHtml("Detail Address", v("nomDetEn"), false);
 
             setImgDisplay("prevPageAppPhoto", "lblPrevAppPhoto", uploadedDocs.appPhotoImg);
@@ -2040,7 +2025,7 @@
             };
 
             allocateNextFormNoAndSave(record, function (assignedFormNo) {
-                alert("\u09AB\u09B0\u09AE \u09A8\u09BE\u09AE\u09CD\u09AC\u09BE\u09B0 " + assignedFormNo + " \u09B8\u09BE\u09AC\u09AE\u09BF\u099F \u09B8\u09BE\u0995\u09B8\u09C7\u09B8\u09AB\u09C1\u09B2 \u09B9\u09DF\u09C7\u099B\u09C7!");
+                alert("ফরম নাম্বার " + assignedFormNo + " সাবমিট সাকসেসফুল হয়েছে!");
                 document.getElementById("shareApplicationForm").reset();
                 document.querySelectorAll("textarea.auto-grow").forEach(function (ta) {
                     ta.style.height = "36px";
