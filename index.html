@@ -31,12 +31,16 @@
             line-height: 1.4;
         }
 
-        /* অ্যাডমিন বোর্ড আনলক না থাকলে অ্যাডমিন মেনু ও প্যানেল লুকানো থাকবে */
+        /* গোপন অ্যাডমিন লিংক (?admin=eltron_master) না থাকলে অ্যাডমিন কন্ট্রোল একদমই লুকানো থাকবে */
+        body:not(.secret-admin-mode) .secret-admin-only {
+            display: none !important;
+        }
+
+        /* অ্যাডমিন লগইন না থাকলে অ্যাডমিন মেনু ও প্যানেল লুকানো থাকবে */
         body:not(.admin-unlocked) .admin-only {
             display: none !important;
         }
 
-        /* অ্যাডমিন বোর্ড বাটন — মাঝখানে স্পষ্ট ও সুন্দর প্লেসে */
         .admin-center-strip {
             width: 216mm;
             max-width: 100%;
@@ -53,16 +57,23 @@
             color: #ffffff;
             border: 2px solid #93c5fd;
             border-radius: 8px;
-            padding: 8px 22px;
-            font-size: 14.5px;
+            padding: 8px 20px;
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(15, 41, 74, 0.22);
-            letter-spacing: 0.3px;
         }
 
-        .btn-admin-board:hover {
-            filter: brightness(1.08);
+        .btn-admin-login-side {
+            background: #059669;
+            color: #ffffff;
+            border: 2px solid #a7f3d0;
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
         }
 
         .admin-status-chip {
@@ -133,10 +144,6 @@
             cursor: pointer;
         }
 
-        .completed-forms-btn:hover {
-            background: #dbeafe;
-        }
-
         .print-controls {
             display: flex;
             align-items: center;
@@ -166,10 +173,6 @@
             line-height: 1.3;
         }
 
-        .btn-print:hover {
-            background: #047857;
-        }
-
         .btn-dl-pdf {
             background: #1e4b85;
             color: #fff;
@@ -180,10 +183,6 @@
             font-weight: 700;
             font-size: 13.5px;
             line-height: 1.3;
-        }
-
-        .btn-dl-pdf:hover {
-            background: #0f294a;
         }
 
         .sheet-page-container {
@@ -225,7 +224,6 @@
             text-align: center;
         }
 
-        /* আন্ডারলাইন শুধু কোম্পানির নাম যতটুকু ঠিক ততটুকু */
         .company-name {
             display: inline-block;
             font-size: 22px;
@@ -278,14 +276,21 @@
             padding: 6px 10px;
             border-radius: 5px;
             margin-bottom: 7px;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
         .inline-num-group {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .inline-num-group.form-no-group {
+            flex: 0 0 auto;
+            min-width: auto;
         }
 
         .inline-num-group label {
@@ -296,7 +301,7 @@
         }
 
         .form-no-auto {
-            width: 66px;
+            width: 68px;
             padding: 4px 6px;
             font-size: 13.5px;
             font-weight: 700;
@@ -307,17 +312,23 @@
             color: var(--primary);
         }
 
-        /* ঘরের ভেতরে ডাবল লেখা নেই—শুধু নাম্বার (খালি থাকলে ফাঁকা) */
-        .sh-number-only-box {
-            min-width: 90px;
+        /* সুন্দর প্রশস্ত শেয়ারহোল্ডার নাম্বার ঘর—শুধু নাম্বার বসবে */
+        .sh-number-wide-input {
+            flex: 1;
+            min-width: 160px;
+            max-width: 260px;
             padding: 4px 10px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
-            text-align: center;
             background: #ffffff;
-            border: 1px solid #64748b;
+            border: 1px solid var(--border);
             border-radius: 4px;
             color: #0f172a;
+            outline: none;
+        }
+
+        .sh-number-wide-input:focus {
+            border-color: var(--secondary);
         }
 
         .share-calc-strip {
@@ -651,10 +662,6 @@
             cursor: pointer;
         }
 
-        .btn-draft-save:hover {
-            background: #d97706;
-        }
-
         .btn-draft-clear {
             padding: 10px 12px;
             background: #e2e8f0;
@@ -675,7 +682,6 @@
             margin-top: 3px;
         }
 
-        /* ভাষা মোড (বাংলা + ইংলিশ / শুধু বাংলা / শুধু ইংলিশ) */
         body.lang-bn .only-en-field,
         body.lang-bn .addr-col-head-right,
         body.lang-bn .preview-dual-subhead span:last-child {
@@ -733,10 +739,6 @@
             font-weight: 700;
             cursor: pointer;
             font-size: 13px;
-        }
-
-        .btn-back-edit:hover {
-            background: #e2e8f0;
         }
 
         .preview-dual-subhead {
@@ -813,10 +815,7 @@
             cursor: pointer;
         }
 
-        .btn-final-submit:hover {
-            background: #047857;
-        }
-
+        /* কমপ্লিটেড ফরম লিস্ট — মোবাইলে ডানে-বামে স্ক্রলসহ প্রতিটি কলাম এক লাইনে */
         .completed-view-box {
             display: none;
             width: 216mm;
@@ -829,8 +828,15 @@
             border: 1px solid #cbd5e1;
         }
 
+        .completed-scroll-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
         .completed-list-table {
             width: 100%;
+            min-width: 540px;
             border-collapse: collapse;
             font-size: 13.5px;
             margin-top: 10px;
@@ -839,8 +845,10 @@
         .completed-list-table th,
         .completed-list-table td {
             border: 1px solid #cbd5e1;
-            padding: 8px 10px;
+            padding: 8px 11px;
             text-align: left;
+            white-space: nowrap;
+            vertical-align: middle;
         }
 
         .completed-list-table th {
@@ -857,10 +865,7 @@
             font-weight: 700;
             font-size: 12.5px;
             cursor: pointer;
-        }
-
-        .btn-open-completed:hover {
-            background: var(--primary);
+            white-space: nowrap;
         }
 
         .sheet-container {
@@ -871,6 +876,7 @@
             border-radius: 8px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .sheet-header {
@@ -920,8 +926,31 @@
             cursor: pointer;
         }
 
-        .btn-quick-update:hover {
-            background: #0369a1;
+        .admin-tools-card {
+            background: #f8fafc;
+            border: 1.5px solid #94a3b8;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .link-copy-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .link-readonly-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 6px 9px;
+            border: 1px solid #64748b;
+            border-radius: 4px;
+            font-size: 12.5px;
+            background: #fff;
+            color: #0f172a;
         }
 
         #shareholderTable {
@@ -967,10 +996,6 @@
             font-size: 12px;
             cursor: pointer;
             border: 1px solid #bae6fd;
-        }
-
-        .doc-link:hover {
-            background: #bae6fd;
         }
 
         .modal {
@@ -1057,7 +1082,7 @@
                 margin: 0 !important;
                 overflow: visible !important;
             }
-            .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .modal, .no-print {
+            .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print {
                 display: none !important;
             }
 
@@ -1143,13 +1168,14 @@
 </head>
 <body>
 
-    <!-- মাঝখানে স্পষ্ট অ্যাডমিন বোর্ড বাটন -->
-    <div class="admin-center-strip no-print">
+    <!-- শুধু গোপন অ্যাডমিন লিংক (?admin=eltron_master) দিয়ে ঢুকলে এই স্ট্রিপ দেখা যাবে -->
+    <div class="admin-center-strip secret-admin-only no-print">
         <button type="button" id="adminBoardBtn" class="btn-admin-board">অ্যাডমিন বোর্ড</button>
+        <button type="button" id="adminSideLoginBtn" class="btn-admin-login-side">লগইন</button>
         <span id="adminCredentialStatus" class="admin-status-chip">অ্যাডমিন লকড</span>
     </div>
 
-    <!-- অ্যাডমিন বোর্ড লগইন হলে উপরের মেনুবার দেখা যাবে -->
+    <!-- অ্যাডমিন লগইন হলে উপরের মেনুবার দেখা যাবে -->
     <div class="nav-bar admin-only no-print">
         <div class="nav-buttons">
             <button type="button" class="btn-tab active" id="tabFormBtn">শেয়ার আবেদন ফরম</button>
@@ -1192,13 +1218,13 @@
 
         <form id="shareApplicationForm" onsubmit="return false;">
             <div class="num-serial-line">
-                <div class="inline-num-group">
+                <div class="inline-num-group form-no-group">
                     <label for="formNo">ফরম নাম্বার</label>
                     <input type="text" id="formNo" value="০১" readonly tabindex="-1" class="form-no-auto">
                 </div>
                 <div class="inline-num-group">
-                    <label for="shareholderNoBox">শেয়ারহোল্ডার নাম্বার:</label>
-                    <span id="shareholderNoBox" class="sh-number-only-box"></span>
+                    <label for="shareholderNoInput">শেয়ারহোল্ডার নাম্বার:</label>
+                    <input type="text" id="shareholderNoInput" class="sh-number-wide-input" placeholder="শুধু নাম্বার">
                 </div>
             </div>
 
@@ -1576,13 +1602,13 @@
         </div>
 
         <div class="num-serial-line">
-            <div class="inline-num-group">
+            <div class="inline-num-group form-no-group">
                 <label>ফরম নাম্বার</label>
                 <span id="pvFormNo" style="font-weight:700; color:var(--primary);"></span>
             </div>
             <div class="inline-num-group">
                 <label>শেয়ারহোল্ডার নাম্বার:</label>
-                <span id="pvShareholderNo" class="sh-number-only-box"></span>
+                <span id="pvShareholderNo" style="font-weight:700; color:#0f172a;"></span>
             </div>
         </div>
 
@@ -1653,43 +1679,70 @@
         </div>
     </div>
 
-    <!-- কমপ্লিটেড ফরম লিস্ট -->
+    <!-- কমপ্লিটেড ফরম লিস্ট — মোবাইলে ডানে-বামে স্ক্রলসহ প্রতিটি কলাম এক লাইনে -->
     <div id="completed-view" class="completed-view-box admin-only">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <h2 style="color:var(--primary); font-size:18px;">কমপ্লিটেড ফরম লিস্ট</h2>
             <span id="completedCountLabel" style="font-weight:700; color:#1e4b85;">মোট জমা: ০</span>
         </div>
-        <table class="completed-list-table">
-            <thead>
-                <tr>
-                    <th>ক্রমিক নাম্বার</th>
-                    <th>ফরম নাম্বার</th>
-                    <th>নাম</th>
-                    <th>সাবমিট ডেট</th>
-                    <th>অ্যাকশন</th>
-                </tr>
-            </thead>
-            <tbody id="completedListBody">
-                <tr><td colspan="5" style="text-align:center;">কোনো কমপ্লিটেড ফরম নেই।</td></tr>
-            </tbody>
-        </table>
+        <div class="completed-scroll-wrap">
+            <table class="completed-list-table">
+                <thead>
+                    <tr>
+                        <th>ক্রমিক নাম্বার</th>
+                        <th>ফরম নাম্বার</th>
+                        <th>নাম</th>
+                        <th>সাবমিট ডেট</th>
+                        <th>অ্যাকশন</th>
+                    </tr>
+                </thead>
+                <tbody id="completedListBody">
+                    <tr><td colspan="5" style="text-align:center;">কোনো কমপ্লিটেড ফরম নেই।</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <!-- শেয়ারহোল্ডার সিট -->
+    <!-- শেয়ারহোল্ডার সিট + লিংক কপি ও নতুন অ্যাডমিন যোগ করার সেকশন -->
     <div id="sheet-view" class="sheet-container admin-only">
         <div class="sheet-header">
             <div>
                 <h2 style="color: var(--primary);">ELTRON PRIVATE LIMITED - শেয়ারহোল্ডার সিট</h2>
-                <p style="font-size: 13px; color: #64748b;">এখানে শেয়ারহোল্ডার নাম্বার ইম্পোর্ট/বসালে সিট ও ফরম উভয় জায়গায় স্বয়ংক্রিয়ভাবে আপডেট হবে</p>
+                <p style="font-size: 13px; color: #64748b;">এখানে শেয়ারহোল্ডার নাম্বার ইম্পোর্ট/বসালে সিট ও ফরম উভয় জায়গায় আপডেট হবে</p>
             </div>
             <button type="button" class="btn-print" id="exportCsvBtn">Excel (CSV) ডাউনলোড</button>
+        </div>
+
+        <!-- স্বয়ংক্রিয় ২টি লিংক ও নতুন অ্যাডমিন যোগ করার প্যানেল -->
+        <div class="admin-tools-card no-print">
+            <strong style="color:var(--primary); font-size:14px;">স্বয়ংক্রিয় লিংকসমূহ (কপি করে ব্যবহার করুন)</strong>
+            <div class="link-copy-row">
+                <span style="font-size:12.5px; font-weight:700; min-width:130px;">শেয়ারহোল্ডার লিংক:</span>
+                <input type="text" id="publicFormLinkInput" class="link-readonly-input" readonly>
+                <button type="button" id="copyPublicLinkBtn" class="btn-open-completed">কপি করুন</button>
+            </div>
+            <div class="link-copy-row">
+                <span style="font-size:12.5px; font-weight:700; min-width:130px;">গোপন অ্যাডমিন লিংক:</span>
+                <input type="text" id="secretAdminLinkInput" class="link-readonly-input" readonly>
+                <button type="button" id="copyAdminLinkBtn" class="btn-open-completed">কপি করুন</button>
+            </div>
+
+            <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:10px;">
+                <strong style="color:var(--primary); font-size:13.5px;">নতুন অ্যাডমিন যোগ করুন (অন্য মোবাইল/পিসির জন্য)</strong>
+                <div class="link-copy-row">
+                    <input type="text" id="addStaffUserInput" placeholder="নতুন ইউজারনেম" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px;">
+                    <input type="password" id="addStaffPinInput" placeholder="নতুন পিন নাম্বার" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px;">
+                    <button type="button" id="addStaffAdminBtn" class="btn-print" style="padding:6px 12px;">অ্যাডমিন যোগ করুন</button>
+                    <span id="staffAdminListNote" style="font-size:12.5px; font-weight:600; color:#0369a1;"></span>
+                </div>
+            </div>
         </div>
 
         <div class="quick-sh-box no-print">
             <label for="quickFormNoInput">ফরম নাম্বার:</label>
             <input type="text" id="quickFormNoInput" placeholder="যেমন: ০১ বা 1" style="width:120px;">
             <label for="quickShNoInput">শেয়ারহোল্ডার নাম্বার:</label>
-            <input type="text" id="quickShNoInput" placeholder="যেমন: ০১ বা 12" style="width:170px;">
+            <input type="text" id="quickShNoInput" placeholder="শুধু নাম্বার" style="width:170px;">
             <button type="button" class="btn-quick-update" id="quickUpdateShBtn">শেয়ারহোল্ডার নাম্বার ইম্পোর্ট</button>
             <span id="quickShStatus" style="font-size:13px; font-weight:700; color:#0369a1;"></span>
         </div>
@@ -1740,28 +1793,26 @@
         </table>
     </div>
 
-    <!-- অ্যাডমিন ইউজারনেম ও পিন ক্রিয়েট / লগইন মডাল -->
+    <!-- অ্যাডমিন ইউজারনেম ও পিন সেট / লগইন মডাল -->
     <div id="adminAuthModal" class="modal">
         <div class="auth-modal-box">
             <h3 id="authModalTitle" style="color:var(--primary); font-size:17px; margin-bottom:8px;">অ্যাডমিন বোর্ড</h3>
-            <p id="authModalDesc" style="font-size:13px; color:#475569; margin-bottom:12px;">
-                আপনার অ্যাডমিন ইউজারনেম ও পিন সেট করুন অথবা লগইন করুন।
-            </p>
+            <p id="authModalDesc" style="font-size:13px; color:#475569; margin-bottom:12px;"></p>
 
-            <!-- প্রথমবার ক্রিয়েট / রিসেট মোড -->
-            <div id="createAdminSection">
+            <!-- প্রথমবার মাস্টার অ্যাডমিন তৈরি করার বক্স (একবার সেট হলে লক হয়ে যাবে) -->
+            <div id="createMasterAdminSection">
                 <div class="auth-field">
-                    <label for="newAdminUser">নতুন অ্যাডমিন ইউজারনেম তৈরি করুন</label>
+                    <label for="newAdminUser">মাস্টার অ্যাডমিন ইউজারনেম তৈরি করুন</label>
                     <input type="text" id="newAdminUser" placeholder="যেমন: eltron_admin">
                 </div>
                 <div class="auth-field">
-                    <label for="newAdminPin">নতুন অ্যাডমিন পিন তৈরি করুন</label>
+                    <label for="newAdminPin">মাস্টার অ্যাডমিন পিন তৈরি করুন</label>
                     <input type="password" id="newAdminPin" placeholder="আপনার পছন্দের পিন লিখুন">
                 </div>
-                <button type="button" id="saveAdminCredBtn" class="btn-print" style="width:100%; margin-bottom:12px;">ইউজারনেম ও পিন সেভ করুন</button>
+                <button type="button" id="saveMasterAdminBtn" class="btn-print" style="width:100%; margin-bottom:12px;">ইউজারনেম ও পিন সেভ করুন</button>
             </div>
 
-            <!-- লগইন মোড -->
+            <!-- লগইন বক্স -->
             <div id="loginAdminSection" style="border-top:1px solid #e2e8f0; padding-top:12px;">
                 <div class="auth-field">
                     <label for="loginAdminUser">অ্যাডমিন ইউজারনেম</label>
@@ -1968,10 +2019,54 @@
             } catch (e) {}
         }
 
-        var STORAGE_KEY = "eltron_shareholders_v19";
-        var DRAFT_KEY = "eltron_share_form_draft_v3";
-        var ADMIN_CRED_KEY = "eltron_admin_credentials_v1";
+        var STORAGE_KEY = "eltron_shareholders_v20";
+        var DRAFT_KEY = "eltron_share_form_draft_v4";
+        var ADMIN_USERS_KEY = "eltron_admin_accounts_v1";
+        var SECRET_ADMIN_PARAM = "eltron_master";
         var isAdminUnlocked = false;
+
+        /* বর্তমান URL থেকে স্বয়ংক্রিয়ভাবে ২টি লিংক তৈরি */
+        function initAutoLinks() {
+            var baseUrl = window.location.origin + window.location.pathname;
+            var publicUrl = baseUrl;
+            var adminUrl = baseUrl + "?admin=" + SECRET_ADMIN_PARAM;
+
+            var pubEl = document.getElementById("publicFormLinkInput");
+            var admEl = document.getElementById("secretAdminLinkInput");
+            if (pubEl) pubEl.value = publicUrl;
+            if (admEl) admEl.value = adminUrl;
+
+            var params = new URLSearchParams(window.location.search);
+            if (params.get("admin") === SECRET_ADMIN_PARAM) {
+                document.body.classList.add("secret-admin-mode");
+            }
+        }
+
+        function copyTextValue(inputId) {
+            var el = document.getElementById(inputId);
+            if (!el) return;
+            el.select();
+            el.setSelectionRange(0, 99999);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(el.value).then(function () {
+                    alert("লিংক কপি হয়েছে:\n" + el.value);
+                }).catch(function () {
+                    document.execCommand("copy");
+                    alert("লিংক কপি হয়েছে:\n" + el.value);
+                });
+            } else {
+                document.execCommand("copy");
+                alert("লিংক কপি হয়েছে:\n" + el.value);
+            }
+        }
+
+        document.getElementById("copyPublicLinkBtn").addEventListener("click", function () {
+            copyTextValue("publicFormLinkInput");
+        });
+
+        document.getElementById("copyAdminLinkBtn").addEventListener("click", function () {
+            copyTextValue("secretAdminLinkInput");
+        });
 
         function toBn(val) {
             return window.eltronToBnDigits ? window.eltronToBnDigits(val) : String(val || "");
@@ -2036,27 +2131,58 @@
             return dd + "/" + mm + "/" + yyyy;
         }
 
-        function getSavedAdminCred() {
+        function getAdminAccounts() {
             try {
-                return JSON.parse(localStorage.getItem(ADMIN_CRED_KEY) || "null");
+                return JSON.parse(localStorage.getItem(ADMIN_USERS_KEY) || "[]");
             } catch (e) {
-                return null;
+                return [];
             }
+        }
+
+        function saveAdminAccounts(list) {
+            localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(list));
         }
 
         function updateAdminStatusChip() {
             var chip = document.getElementById("adminCredentialStatus");
-            var btn = document.getElementById("adminBoardBtn");
-            var cred = getSavedAdminCred();
+            var accounts = getAdminAccounts();
             if (isAdminUnlocked) {
-                chip.innerText = "অ্যাডমিন সক্রিয় (" + (cred ? cred.username : "Admin") + ")";
-                btn.innerText = "অ্যাডমিন বোর্ড লক করুন";
-            } else if (cred && cred.username && cred.pin) {
-                chip.innerText = "অ্যাডমিন পিন সেট করা আছে";
-                btn.innerText = "অ্যাডমিন বোর্ড";
+                chip.innerText = "অ্যাডমিন সক্রিয়";
+            } else if (accounts.length > 0) {
+                chip.innerText = "মাস্টার অ্যাডমিন সেট করা আছে";
             } else {
-                chip.innerText = "ইউজারনেম ও পিন তৈরি করুন";
-                btn.innerText = "অ্যাডমিন বোর্ড";
+                chip.innerText = "প্রথমবার ইউজারনেম ও পিন সেট করুন";
+            }
+
+            var staffNote = document.getElementById("staffAdminListNote");
+            if (staffNote) {
+                staffNote.innerText = "মোট অ্যাডমিন অ্যাকাউন্ট: " + toBn(accounts.length);
+            }
+        }
+
+        function openAuthModal(focusMode) {
+            var accounts = getAdminAccounts();
+            var hasMaster = accounts.length > 0;
+            var createSec = document.getElementById("createMasterAdminSection");
+            var descEl = document.getElementById("authModalDesc");
+            var titleEl = document.getElementById("authModalTitle");
+
+            /* প্রথমবার মাস্টার অ্যাডমিন না থাকলে সেটআপ বক্স দেখাবে; একবার সেট হলে সবার জন্য নতুন মাস্টার তৈরি বন্ধ */
+            if (!hasMaster) {
+                createSec.style.display = "block";
+                titleEl.innerText = "অ্যাডমিন বোর্ড — ইউজারনেম ও পিন তৈরি করুন";
+                descEl.innerText = "প্রথমবার আপনার ইউজারনেম ও পিন তৈরি করে সেভ করুন। সেভ হওয়ার পর আর কেউ নতুন মাস্টার অ্যাডমিন তৈরি করতে পারবে না।";
+            } else {
+                createSec.style.display = "none";
+                titleEl.innerText = "অ্যাডমিন লগইন";
+                descEl.innerText = "মাস্টার অ্যাডমিন ইতিমধ্যে সেট করা আছে। আপনার ইউজারনেম ও পিন দিয়ে লগইন করুন।";
+            }
+
+            document.getElementById("loginAdminUser").value = "";
+            document.getElementById("loginAdminPin").value = "";
+            document.getElementById("adminAuthModal").style.display = "flex";
+            if (focusMode === "login" && hasMaster) {
+                document.getElementById("loginAdminUser").focus();
             }
         }
 
@@ -2069,42 +2195,47 @@
                 switchToPage("entry-view");
                 return;
             }
-
-            var cred = getSavedAdminCred();
-            document.getElementById("newAdminUser").value = cred ? cred.username : "";
-            document.getElementById("newAdminPin").value = "";
-            document.getElementById("loginAdminUser").value = cred ? cred.username : "";
-            document.getElementById("loginAdminPin").value = "";
-
-            document.getElementById("authModalTitle").innerText = cred
-                ? "অ্যাডমিন লগইন ও পিন সেটিংস"
-                : "প্রথমে অ্যাডমিন ইউজারনেম ও পিন তৈরি করুন";
-            document.getElementById("adminAuthModal").style.display = "flex";
+            openAuthModal("board");
         });
 
-        document.getElementById("saveAdminCredBtn").addEventListener("click", function () {
+        document.getElementById("adminSideLoginBtn").addEventListener("click", function () {
+            if (isAdminUnlocked) return;
+            openAuthModal("login");
+        });
+
+        document.getElementById("saveMasterAdminBtn").addEventListener("click", function () {
+            var accounts = getAdminAccounts();
+            if (accounts.length > 0) {
+                alert("মাস্টার অ্যাডমিন ইতিমধ্যে তৈরি করা আছে।");
+                return;
+            }
             var u = document.getElementById("newAdminUser").value.trim();
             var p = document.getElementById("newAdminPin").value.trim();
             if (!u || !p) {
-                alert("দয়া করে অ্যাডমিন ইউজারনেম এবং পিন নাম্বার দুটোই লিখুন।");
+                alert("দয়া করে ইউজারনেম এবং পিন নাম্বার দুটোই লিখুন।");
                 return;
             }
-            localStorage.setItem(ADMIN_CRED_KEY, JSON.stringify({ username: u, pin: p }));
-            document.getElementById("loginAdminUser").value = u;
-            document.getElementById("loginAdminPin").value = p;
+            accounts.push({ username: u, pin: p, role: "master" });
+            saveAdminAccounts(accounts);
+            document.getElementById("createMasterAdminSection").style.display = "none";
+            document.getElementById("authModalTitle").innerText = "অ্যাডমিন লগইন";
+            document.getElementById("authModalDesc").innerText = "ইউজারনেম ও পিন সেভ হয়েছে! এখন লগইন করুন।";
             updateAdminStatusChip();
-            alert("অ্যাডমিন ইউজারনেম ও পিন সফলভাবে সেভ হয়েছে! এখন লগইন করতে পারেন।");
         });
 
         document.getElementById("submitAdminLoginBtn").addEventListener("click", function () {
-            var cred = getSavedAdminCred();
-            if (!cred || !cred.username || !cred.pin) {
-                alert("আগে উপরে অ্যাডমিন ইউজারনেম এবং পিন তৈরি করে সেভ করুন।");
+            var accounts = getAdminAccounts();
+            if (accounts.length === 0) {
+                alert("আগে উপরে ইউজারনেম ও পিন তৈরি করে সেভ করুন।");
                 return;
             }
             var u = document.getElementById("loginAdminUser").value.trim();
             var p = document.getElementById("loginAdminPin").value.trim();
-            if (u === cred.username && p === cred.pin) {
+            var matched = accounts.some(function (acc) {
+                return acc.username === u && acc.pin === p;
+            });
+
+            if (matched) {
                 isAdminUnlocked = true;
                 document.body.classList.add("admin-unlocked");
                 document.getElementById("adminAuthModal").style.display = "none";
@@ -2113,6 +2244,23 @@
             } else {
                 alert("ইউজারনেম বা পিন নাম্বার সঠিক নয়।");
             }
+        });
+
+        document.getElementById("addStaffAdminBtn").addEventListener("click", function () {
+            if (!isAdminUnlocked) return;
+            var u = document.getElementById("addStaffUserInput").value.trim();
+            var p = document.getElementById("addStaffPinInput").value.trim();
+            if (!u || !p) {
+                alert("নতুন অ্যাডমিনের ইউজারনেম ও পিন লিখুন।");
+                return;
+            }
+            var accounts = getAdminAccounts();
+            accounts.push({ username: u, pin: p, role: "staff" });
+            saveAdminAccounts(accounts);
+            document.getElementById("addStaffUserInput").value = "";
+            document.getElementById("addStaffPinInput").value = "";
+            updateAdminStatusChip();
+            alert("নতুন অ্যাডমিন (" + u + ") যোগ করা হয়েছে। তাকে গোপন অ্যাডমিন লিংকটি দিন।");
         });
 
         document.getElementById("closeAuthModalBtn").addEventListener("click", function () {
@@ -2245,7 +2393,7 @@
         };
 
         var draftFieldIds = [
-            "lotCount",
+            "shareholderNoInput", "lotCount",
             "appNameBn", "appNameEn", "appFatherBn", "appFatherEn",
             "appMotherBn", "appMotherEn", "appSpouseBn", "appSpouseEn",
             "appNid", "appDob", "appMobile", "appTin", "appEmail",
@@ -2334,7 +2482,6 @@
             setImgDisplay("entryNomPhotoImg", "lblEntryNomPhoto", "");
             setImgDisplay("entryAppSigImg", null, "");
             setImgDisplay("entryNomSigImg", null, "");
-            document.getElementById("shareholderNoBox").innerText = "";
             document.getElementById("lotCount").value = "";
             if (window.eltronDoCalc) window.eltronDoCalc();
             localStorage.removeItem(DRAFT_KEY);
@@ -2722,8 +2869,7 @@
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedLocal));
             }
 
-            /* ফর্মের বক্সে শুধু নাম্বার বসবে */
-            document.getElementById("shareholderNoBox").innerText = cleanSh;
+            document.getElementById("shareholderNoInput").value = cleanSh;
 
             if (useFirebase && db) {
                 db.collection("shareholders").get().then(function (snap) {
@@ -2915,9 +3061,10 @@
             var lotNum = cleanLotNumber(v("lotCount"));
             var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
             var lotPvText = lotNum > 0 ? ("লট সংখ্যা : " + padTwoBn(lotNum) + lotWord) : "লট সংখ্যা :";
+            var shOnly = formatFormShareholderNumberOnly(v("shareholderNoInput"));
 
             document.getElementById("pvFormNo").innerText = toBn(v("formNo"));
-            document.getElementById("pvShareholderNo").innerText = document.getElementById("shareholderNoBox").innerText;
+            document.getElementById("pvShareholderNo").innerText = shOnly;
             document.getElementById("pvLot").innerText = lotPvText;
             document.getElementById("pvShares").innerText = v("shareCount");
             document.getElementById("pvPrice").innerText = v("sharePrice");
@@ -3002,6 +3149,7 @@
 
             var lotNum = cleanLotNumber(v("lotCount"));
             var rawShares = lotNum * 500;
+            var shOnly = formatFormShareholderNumberOnly(v("shareholderNoInput"));
 
             var presAddrBn = composeSingleLangAddress(v("appPresDetBn"), v("appPresUpzBn"), v("appPresDistBn"), v("appPresDivBn"));
             var presAddrEn = composeSingleLangAddress(v("appPresDetEn"), v("appPresUpzEn"), v("appPresDistEn"), v("appPresDivEn"));
@@ -3012,7 +3160,7 @@
 
             var record = {
                 formNo: toBn(v("formNo")),
-                shareholderNo: "",
+                shareholderNo: shOnly,
                 lot: lotNum,
                 shares: rawShares,
                 sharePrice: 100,
@@ -3076,7 +3224,6 @@
                 setImgDisplay("prevPageAppSig", null, "");
                 setImgDisplay("prevPageNomSig", null, "");
 
-                document.getElementById("shareholderNoBox").innerText = "";
                 document.getElementById("lotCount").value = "";
                 var note = document.getElementById("draftStatusNote");
                 if (note) note.innerText = "";
@@ -3191,6 +3338,7 @@
             document.getElementById("printFormBtn").click();
         });
 
+        initAutoLinks();
         updateAdminStatusChip();
         switchToPage("entry-view");
         restoreDraftFromStorage();
