@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELTRON PRIVATE LIMITED - Share Application</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f294a;
+            --secondary: #1e4b85;
+            --bg-light: #e2e8f0;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: #1e293b;
+            padding: 16px;
+        }
+
+        /* Top Navigation aligned to Legal Page Width */
+        .nav-bar {
+            width: 216mm;
+            margin: 0 auto 14px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-buttons button {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            margin-right: 6px;
+        }
+
+        .btn-tab {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-tab.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .print-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .page-size-select {
+            padding: 6px 10px;
+            border: 1px solid #94a3b8;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .btn-print {
+            background: #059669;
+            color: #fff;
+            padding: 7px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-print:hover {
+            background: #047857;
+        }
+
+        /* Fixed Legal Page Container (216mm x 356mm) - Scrollable horizontally on mobile */
+        .sheet-page-container {
+            width: 216mm;
+            min-height: 356mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 8mm 11mm;
+            box-shadow: 0 6px 24px rgba(15, 41, 74, 0.14);
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .sheet-page-container.size-a4 {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 7mm 10mm;
+        }
+
+        /* Header with Top-Right Photos aligned to exact top of headline */
+        .form-top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 6px;
+            margin-bottom: 7px;
+            gap: 10px;
+        }
+
+        .header-center {
+            flex: 1;
+            text-align: center;
+            padding-top: 0;
+        }
+
+        .company-name {
+            display: inline-block;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            line-height: 1.2;
+            padding-bottom: 3px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .header-photos-box {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            align-items: flex-start;
+        }
+
+        .photo-slot {
+            width: 64px;
+            height: 76px;
+            border: 1px solid #64748b;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: #475569;
+            background: #f8fafc;
+            overflow: hidden;
+            text-align: center;
+            padding: 2px;
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        /* Single Line: Form Number & Shareholder Number */
+        .num-serial-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #eef2ff;
+            border: 1.5px solid var(--primary);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-bottom: 7px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .inline-num-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .inline-num-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .form-no-auto {
+            width: 68px;
+            padding: 3px 6px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            background: #e2e8f0;
+            border: 1px solid #94a3b8;
+            border-radius: 4px;
+            color: var(--primary);
+        }
+
+        .shareholder-no-input {
+            width: 115px;
+            padding: 3px 7px;
+            font-size: 12.5px;
+            font-weight: 600;
+            background: #fff;
+            border: 1px solid #64748b;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+
+        /* Share Calculation Line */
+        .share-calc-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            background: #f8fafc;
+            border: 1.5px solid var(--primary);
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .calc-box {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .lot-box-inner {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            background: #fff;
+            border: 1.5px solid var(--secondary);
+            border-radius: 4px;
+            padding: 4px 6px;
+            gap: 3px;
+            min-height: 29px;
+        }
+
+        .lot-prefix-fixed {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .lot-box-inner input.lot-field {
+            width: 34px;
+            min-width: 28px;
+            border: none;
+            background: transparent;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #0f172a;
+            outline: none;
+            padding: 0;
+        }
+
+        .lot-inline-word {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .calc-box input.auto-field {
+            width: 100%;
+            padding: 4px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: #e2e8f0;
+            color: var(--primary);
+            min-height: 29px;
+        }
+
+        /* Section Title */
+        .section-title {
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 4px;
+            margin: 7px 0 5px 0;
+        }
+
+        /* Address Sub-block */
+        .address-sub-box {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 5px;
+            padding: 6px 8px;
+            margin-bottom: 6px;
+        }
+
+        .address-dual-header {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px 10px;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 4px;
+            margin-bottom: 5px;
+            align-items: center;
+        }
+
+        .addr-col-head-left {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        /* Aligned with the start margin of right-column input boxes */
+        .addr-col-head-right {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: left;
+            padding-left: 39.5%;
+            white-space: nowrap;
+        }
+
+        /* Middle Divider Row between Present and Permanent Address */
+        .addr-middle-divider {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            padding: 4px 2px;
+            margin: 4px 0 6px 0;
+        }
+
+        .addr-middle-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            border-top: 1px dashed #94a3b8;
+        }
+
+        .same-addr-btn {
+            padding: 4px 12px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1.5px solid var(--secondary);
+            background: #e0f2fe;
+            color: var(--primary);
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .same-addr-btn:hover,
+        .same-addr-btn.active {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        /* Side-by-side label and input rows */
+        .two-col-rows {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px 10px;
+            margin-bottom: 4px;
+            align-items: start;
+        }
+
+        .inline-field {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+        }
+
+        .inline-field.align-top {
+            align-items: flex-start;
+        }
+
+        .inline-field label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1e293b;
+            flex: 0 0 38%;
+            padding-top: 2px;
+            white-space: nowrap;
+        }
+
+        .inline-field input,
+        .inline-field textarea {
+            flex: 1;
+            min-width: 0;
+            padding: 3px 6px;
+            font-size: 11.5px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: #fff;
+            color: #0f172a;
+            outline: none;
+        }
+
+        .inline-field textarea {
+            resize: none;
+            overflow: hidden;
+            line-height: 1.35;
+            min-height: 36px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .inline-field input:focus,
+        .inline-field textarea:focus {
+            border-color: var(--secondary);
+        }
+
+        /* Upload Section */
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px 12px;
+            background: #f1f5f9;
+            padding: 6px 8px;
+            border-radius: 5px;
+            border: 1px dashed #94a3b8;
+            margin: 6px 0 7px 0;
+        }
+
+        .upload-inline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .upload-inline label {
+            font-size: 11.5px;
+            font-weight: 600;
+            flex: 0 0 38%;
+            white-space: nowrap;
+        }
+
+        .upload-inline input[type="file"] {
+            flex: 1;
+            min-width: 0;
+            font-size: 10.5px;
+        }
+
+        /* Agreement */
+        .agreement-box {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            margin-top: 6px;
+        }
+
+        /* Signatures Area */
+        .signature-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 14px;
+            gap: 10px;
+        }
+
+        .sig-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            min-width: 110px;
+        }
+
+        .sig-img-wrap {
+            height: 26px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin-bottom: 2px;
+        }
+
+        .sig-img-wrap img {
+            max-height: 24px;
+            max-width: 105px;
+            object-fit: contain;
+            display: none;
+        }
+
+        .sig-line-label {
+            border-top: 1px solid #334155;
+            padding: 2px 6px 0 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.2;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* "Preview" button on Entry View */
+        .entry-ok-wrap {
+            margin-top: 12px;
+        }
+
+        .btn-ok {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-ok:hover {
+            background: var(--secondary);
+        }
+
+        /* Separate Print-Style Preview Page View */
+        #preview-page-view {
+            display: none;
+            border: 2px solid var(--secondary);
+        }
+
+        .preview-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #dbeafe;
+            border: 1px solid #3b82f6;
+            padding: 7px 12px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary);
+            gap: 8px;
+        }
+
+        .btn-back-edit {
+            padding: 4px 12px;
+            border: 1px solid var(--primary);
+            background: #fff;
+            color: var(--primary);
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 12.5px;
+        }
+
+        .btn-back-edit:hover {
+            background: #e2e8f0;
+        }
+
+        .preview-dual-subhead {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--secondary);
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 2px;
+            margin: 6px 0 4px 0;
+        }
+
+        .preview-dual-subhead span:first-child {
+            text-align: left;
+        }
+
+        .preview-dual-subhead span:last-child {
+            text-align: left;
+            padding-left: 124px;
+        }
+
+        .preview-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3px 12px;
+            font-size: 11.5px;
+            margin-bottom: 5px;
+            align-items: start;
+        }
+
+        .preview-row {
+            display: flex;
+            align-items: flex-start;
+            border-bottom: 1px dotted #cbd5e1;
+            padding: 2px 0;
+            gap: 6px;
+        }
+
+        .preview-key {
+            font-weight: 700;
+            color: #334155;
+            min-width: 118px;
+            flex-shrink: 0;
+        }
+
+        .preview-val {
+            color: #0f172a;
+            flex: 1;
+            min-width: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.35;
+        }
+
+        .preview-full-row {
+            grid-column: span 2;
+        }
+
+        .preview-submit-wrap {
+            margin-top: 12px;
+        }
+
+        .btn-final-submit {
+            width: 100%;
+            padding: 11px;
+            background: #059669;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-final-submit:hover {
+            background: #047857;
+        }
+
+        /* Shareholder Sheet */
+        .sheet-container {
+            display: none;
+            max-width: 100%;
+            background: #fff;
+            padding: 18px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        .sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .doc-link {
+            display: inline-block;
+            padding: 2px 6px;
+            background: #e0f2fe;
+            color: #0369a1;
+            border-radius: 3px;
+            font-weight: 600;
+            margin: 1px 2px;
+            font-size: 11px;
+            cursor: pointer;
+            border: 1px solid #bae6fd;
+        }
+
+        .doc-link:hover {
+            background: #bae6fd;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.72);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 90%;
+            max-height: 90%;
+            text-align: center;
+            overflow: auto;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 68vh;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 14px;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .no-print {
+                display: none !important;
+            }
+            .sheet-page-container, .sheet-page-container.size-a4 {
+                width: 100%;
+                min-height: auto;
+                box-shadow: none;
+                border: none;
+                padding: 3mm 4mm;
+                margin: 0;
+            }
+            .address-sub-box {
+                background: transparent !important;
+                border: 1px solid #94a3b8;
+                padding: 4px 6px;
+            }
+            .inline-field input, .inline-field textarea, .shareholder-no-input {
+                border: none;
+                border-bottom: 1px dotted #64748b;
+                border-radius: 0;
+                padding: 1px 3px;
+                background: transparent !important;
+            }
+            .lot-box-inner {
+                border: none;
+                border-bottom: 1px dotted #64748b;
+                border-radius: 0;
+                padding: 1px 2px;
+                background: transparent !important;
+            }
+            .calc-box input.auto-field {
+                border: none;
+                border-bottom: 1px dotted #64748b;
+                border-radius: 0;
+                padding: 1px 3px;
+                background: transparent !important;
+            }
+            .form-no-auto {
+                background: transparent !important;
+                border: none;
+                border-bottom: 1px solid #334155;
+                border-radius: 0;
+            }
+            @page {
+                size: legal portrait;
+                margin: 3mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar no-print">
+        <div class="nav-buttons">
+            <button type="button" class="btn-tab active" id="tabFormBtn">????? ????? ???</button>
+            <button type="button" class="btn-tab" id="tabSheetBtn">???????????? ???</button>
+        </div>
+        <div class="print-controls">
+            <select id="pageSizeSelect" class="page-size-select" title="??? ???? ???????? ????">
+                <option value="legal" selected>Legal ???? (??????)</option>
+                <option value="a4">A4 ????</option>
+            </select>
+            <button type="button" class="btn-print" id="printFormBtn">??????? ????</button>
+        </div>
+    </div>
+
+    <!-- STEP 1: ENTRY FORM VIEW -->
+    <div id="entry-view" class="sheet-page-container">
+        <div class="form-top-header">
+            <div class="header-center">
+                <div class="company-name">ELTRON PRIVATE LIMITED</div>
+            </div>
+            <div class="header-photos-box">
+                <div class="photo-slot">
+                    <span id="lblEntryAppPhoto">Applicant Photo</span>
+                    <img id="entryAppPhotoImg" alt="Applicant Photo">
+                </div>
+                <div class="photo-slot">
+                    <span id="lblEntryNomPhoto">Nominee Photo</span>
+                    <img id="entryNomPhotoImg" alt="Nominee Photo">
+                </div>
+            </div>
+        </div>
+
+        <form id="shareApplicationForm" onsubmit="return false;">
+            <!-- Form Number (Auto Bangla) & Shareholder Number (Hand/Manual) -->
+            <div class="num-serial-line">
+                <div class="inline-num-group">
+                    <label for="formNo">??? ???????</label>
+                    <input type="text" id="formNo" value="??" readonly tabindex="-1" class="form-no-auto">
+                </div>
+                <div class="inline-num-group">
+                    <label for="shareholderNo">???????????? ???????</label>
+                    <input type="text" id="shareholderNo" class="shareholder-no-input">
+                </div>
+            </div>
+
+            <!-- Live Calculation Strip -->
+            <div class="share-calc-strip">
+                <div class="calc-box">
+                    <div class="lot-box-inner">
+                        <span class="lot-prefix-fixed">?? ?????? :</span>
+                        <input type="text" id="lotCount" inputmode="numeric" class="lot-field" aria-label="?? ??????" required>
+                        <span id="lotInWords" class="lot-inline-word"></span>
+                    </div>
+                </div>
+                <div class="calc-box">
+                    <input type="text" id="shareCount" value="????? ?????? :" readonly tabindex="-1" class="auto-field" aria-label="????? ??????">
+                </div>
+                <div class="calc-box">
+                    <input type="text" id="sharePrice" value="????= ???/-" readonly tabindex="-1" class="auto-field" aria-label="????? ????? ?????">
+                </div>
+                <div class="calc-box">
+                    <input type="text" id="totalAmount" value="????=" readonly tabindex="-1" class="auto-field" aria-label="??? ????">
+                </div>
+            </div>
+
+            <!-- ??????? ????? ??????, ?? ???? ? ??????? ????????? -->
+            <script>
+                (function () {
+                    var lotInput = document.getElementById("lotCount");
+                    var lotWordEl = document.getElementById("lotInWords");
+                    var shareInput = document.getElementById("shareCount");
+                    var priceInput = document.getElementById("sharePrice");
+                    var totalInput = document.getElementById("totalAmount");
+
+                    var enToBnDigits = { "0": "?", "1": "?", "2": "?", "3": "?", "4": "?", "5": "?", "6": "?", "7": "?", "8": "?", "9": "?" };
+                    var bnToEnDigits = { "?": "0", "?": "1", "?": "2", "?": "3", "?": "4", "?": "5", "?": "6", "?": "7", "?": "8", "?": "9" };
+
+                    function toBanglaDigits(str) {
+                        return String(str || "").replace(/[0-9]/g, function (d) { return enToBnDigits[d]; });
+                    }
+
+                    function toEnglishDigits(str) {
+                        return String(str || "").replace(/[?-?]/g, function (d) { return bnToEnDigits[d]; });
+                    }
+
+                    function formatCommaBangla(n) {
+                        var s = String(Math.round(Number(n) || 0));
+                        var formatted = "";
+                        if (s.length <= 3) {
+                            formatted = s;
+                        } else {
+                            var last3 = s.slice(-3);
+                            var rest = s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+                            formatted = rest + "," + last3;
+                        }
+                        return toBanglaDigits(formatted);
+                    }
+
+                    function padTwoBn(num) {
+                        var n = Math.floor(Number(num) || 0);
+                        var padded = n < 10 ? ("0" + n) : String(n);
+                        return toBanglaDigits(padded);
+                    }
+
+                    function numberToBanglaWords(num) {
+                        num = Math.floor(Number(num) || 0);
+                        if (num === 0) return "";
+                        if (num >= 10000000) {
+                            var crore = Math.floor(num / 10000000);
+                            var remCrore = num % 10000000;
+                            return (numberToBanglaWords(crore) + " ???? " + numberToBanglaWords(remCrore)).trim();
+                        }
+                        if (num >= 100000) {
+                            var lakh = Math.floor(num / 100000);
+                            var remLakh = num % 100000;
+                            return (numberToBanglaWords(lakh) + " ??? " + numberToBanglaWords(remLakh)).trim();
+                        }
+                        if (num >= 1000) {
+                            var thousand = Math.floor(num / 1000);
+                            var remThousand = num % 1000;
+                            return (numberToBanglaWords(thousand) + " ????? " + numberToBanglaWords(remThousand)).trim();
+                        }
+                        if (num >= 100) {
+                            var hundred = Math.floor(num / 100);
+                            var remHundred = num % 100;
+                            return (numberToBanglaWords(hundred) + " ?? " + numberToBanglaWords(remHundred)).trim();
+                        }
+
+                        var words0to99 = {
+                            1: "??", 2: "???", 3: "???", 4: "???", 5: "????",
+                            6: "??", 7: "???", 8: "??", 9: "??", 10: "??",
+                            11: "?????", 12: "????", 13: "????", 14: "?????", 15: "?????",
+                            16: "???", 17: "?????", 18: "?????", 19: "????", 20: "???",
+                            21: "????", 22: "????", 23: "????", 24: "??????", 25: "?????",
+                            26: "???????", 27: "?????", 28: "????", 29: "???????", 30: "?????",
+                            31: "???????", 32: "??????", 33: "???????", 34: "???????", 35: "????????",
+                            36: "??????", 37: "?????????", 38: "???????", 39: "????????", 40: "??????",
+                            41: "????????", 42: "?????????", 43: "?????????", 44: "?????????", 45: "??????????",
+                            46: "????????", 47: "?????????", 48: "????????", 49: "????????", 50: "??????",
+                            51: "??????", 52: "???????", 53: "?????????", 54: "???????", 55: "????????",
+                            56: "?????????", 57: "???????", 58: "??????", 59: "?????", 60: "???",
+                            61: "???????", 62: "???????", 63: "???????", 64: "???????", 65: "????????",
+                            66: "???????", 67: "????????", 68: "???????", 69: "???????", 70: "?????",
+                            71: "???????", 72: "????????", 73: "????????", 74: "????????", 75: "????????",
+                            76: "????????", 77: "????????", 78: "???????", 79: "?????", 80: "???",
+                            81: "?????", 82: "??????", 83: "??????", 84: "??????", 85: "??????",
+                            86: "??????", 87: "??????", 88: "?????", 89: "???????", 90: "?????",
+                            91: "????????", 92: "?????????", 93: "?????????", 94: "?????????", 95: "?????????",
+                            96: "?????????", 97: "?????????", 98: "????????", 99: "?????????"
+                        };
+
+                        return words0to99[num] || String(num);
+                    }
+
+                    function doCalc() {
+                        var cleanEn = toEnglishDigits(lotInput.value || "").replace(/[^0-9]/g, "");
+                        priceInput.value = "????= ???/-";
+
+                        if (!cleanEn) {
+                            if (lotInput.value !== "") lotInput.value = "";
+                            if (lotWordEl) lotWordEl.textContent = "";
+                            shareInput.value = "????? ?????? :";
+                            totalInput.value = "????=";
+                            return;
+                        }
+
+                        var lot = parseInt(cleanEn, 10) || 0;
+                        if (lot <= 0) {
+                            lotInput.value = "";
+                            if (lotWordEl) lotWordEl.textContent = "";
+                            shareInput.value = "????? ?????? :";
+                            totalInput.value = "????=";
+                            return;
+                        }
+
+                        var bnLotStr = padTwoBn(lot);
+                        if (lotInput.value !== bnLotStr) {
+                            lotInput.value = bnLotStr;
+                        }
+
+                        var lotWords = numberToBanglaWords(lot);
+                        if (lotWordEl) {
+                            lotWordEl.textContent = lotWords ? "(" + lotWords + ")" : "";
+                        }
+
+                        var shares = lot * 500;
+                        var total = shares * 100;
+
+                        shareInput.value = "????? ?????? : " + formatCommaBangla(shares) + " ??";
+                        totalInput.value = "????= " + formatCommaBangla(total) + "/-";
+                    }
+
+                    lotInput.addEventListener("input", doCalc);
+                    lotInput.addEventListener("keyup", doCalc);
+                    lotInput.addEventListener("change", doCalc);
+
+                    window.eltronDoCalc = doCalc;
+                    window.eltronToBnDigits = toBanglaDigits;
+                    window.eltronToEnDigits = toEnglishDigits;
+                    window.eltronFormatCommaBangla = formatCommaBangla;
+                    window.eltronPadTwoBn = padTwoBn;
+                    window.eltronLotWords = numberToBanglaWords;
+                })();
+            </script>
+
+            <!-- APPLICANT INFORMATION -->
+            <div class="section-title">????????? ????????</div>
+
+            <div class="two-col-rows">
+                <div class="inline-field">
+                    <label for="appNameBn">?????????? ???</label>
+                    <input type="text" id="appNameBn" placeholder="?????" required>
+                </div>
+                <div class="inline-field">
+                    <label for="appNameEn">Applicant Name</label>
+                    <input type="text" id="appNameEn" placeholder="English" required>
+                </div>
+
+                <div class="inline-field">
+                    <label for="appFatherBn">????? ???</label>
+                    <input type="text" id="appFatherBn" placeholder="?????" required>
+                </div>
+                <div class="inline-field">
+                    <label for="appFatherEn">Father's Name</label>
+                    <input type="text" id="appFatherEn" placeholder="English" required>
+                </div>
+
+                <div class="inline-field">
+                    <label for="appMotherBn">????? ???</label>
+                    <input type="text" id="appMotherBn" placeholder="?????" required>
+                </div>
+                <div class="inline-field">
+                    <label for="appMotherEn">Mother's Name</label>
+                    <input type="text" id="appMotherEn" placeholder="English" required>
+                </div>
+
+                <div class="inline-field">
+                    <label for="appSpouseBn">?????? ?? ??????? ???</label>
+                    <input type="text" id="appSpouseBn" placeholder="?????">
+                </div>
+                <div class="inline-field">
+                    <label for="appSpouseEn">Spouse Name</label>
+                    <input type="text" id="appSpouseEn" placeholder="English">
+                </div>
+
+                <div class="inline-field">
+                    <label for="appNid">NID Number</label>
+                    <input type="text" id="appNid" placeholder="NID Number" required>
+                </div>
+                <div class="inline-field">
+                    <label for="appDob">Date of Birth</label>
+                    <input type="text" id="appDob" placeholder="DD/MM/YYYY" required>
+                </div>
+
+                <div class="inline-field">
+                    <label for="appMobile">Mobile Number</label>
+                    <input type="tel" id="appMobile" placeholder="Mobile Number" required>
+                </div>
+                <div class="inline-field">
+                    <label for="appTin">TIN Number</label>
+                    <input type="text" id="appTin" placeholder="Optional">
+                </div>
+
+                <div class="inline-field" style="grid-column: span 2;">
+                    <label for="appEmail" style="flex: 0 0 18.7%;">Email</label>
+                    <input type="email" id="appEmail" placeholder="Optional">
+                </div>
+            </div>
+
+            <!-- APPLICANT PRESENT ADDRESS -->
+            <div class="address-sub-box">
+                <div class="address-dual-header">
+                    <div class="addr-col-head-left">??????? ??????</div>
+                    <div class="addr-col-head-right">Present Address</div>
+                </div>
+                <div class="two-col-rows">
+                    <div class="inline-field">
+                        <label for="appPresDivBn">?????</label>
+                        <input type="text" id="appPresDivBn" placeholder="?????" required>
+                    </div>
+                    <div class="inline-field">
+                        <label for="appPresDivEn">Division</label>
+                        <input type="text" id="appPresDivEn" placeholder="Division" required>
+                    </div>
+
+                    <div class="inline-field">
+                        <label for="appPresDistBn">????</label>
+                        <input type="text" id="appPresDistBn" placeholder="????" required>
+                    </div>
+                    <div class="inline-field">
+                        <label for="appPresDistEn">District</label>
+                        <input type="text" id="appPresDistEn" placeholder="District" required>
+                    </div>
+
+                    <div class="inline-field">
+                        <label for="appPresUpzBn">?????? / ???? ?????????</label>
+                        <input type="text" id="appPresUpzBn" placeholder="?????? / ???? ?????????" required>
+                    </div>
+                    <div class="inline-field">
+                        <label for="appPresUpzEn">Upazila / City Corp.</label>
+                        <input type="text" id="appPresUpzEn" placeholder="Upazila / City Corp." required>
+                    </div>
+
+                    <div class="inline-field align-top">
+                        <label for="appPresDetBn">????????? ??????</label>
+                        <textarea id="appPresDetBn" rows="2" class="auto-grow" placeholder="????, ???????, ??? ??, ?????/?????" required></textarea>
+                    </div>
+                    <div class="inline-field align-top">
+                        <label for="appPresDetEn">Detail Address</label>
+                        <textarea id="appPresDetEn" rows="2" class="auto-grow" placeholder="House, Holding, Road No., Village/Area" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEPARATE DIVIDER LINE WITH LEFT-ALIGNED BUTTON -->
+            <div class="addr-middle-divider no-print">
+                <button type="button" class="same-addr-btn" id="sameAsPresentBtn">Same as Present Address</button>
+            </div>
+
+            <!-- APPLICANT PERMANENT ADDRESS -->
+            <div class="address-sub-box">
+                <div class="address-dual-header">
+                    <div class="addr-col-head-left">??????? ??????</div>
+                    <div class="addr-col-head-right">Permanent Address</div>
+                </div>
+                <div class="two-col-rows">
+                    <div class="inline-field">
+                        <label for="appPermDivBn">?????</label>
+                        <input type="text" id="appPermDivBn" placeholder="?????" required>
+                    </div>
+                    <div class="inline-field">
+                        <label for="appPermDivEn">Division</label>
+                        <input type="text" id="appPermDivEn" placeholder="Division" required>
+                    </div>
+
+                    <div class="inline-field">
+                        <label for="appPermDistBn">????</label>
+                        <input type="text" id="appPermDistBn" placeholder="????" required>
+                    </div>
+                    <div class="inline-field">
+                        <label for="appPermDistEn">District</label>
+                        <input type="text" id="appPermDistEn" placeholder="District" required>
+                    </div>
+
+                    <div class="inline-field">
+                        <label for="appPermUpzBn">?????? / ???? ?????????</label>
+                        <input type="text" id="appPermUpzBn" placeholder="?????? / ???? ?????????" required>
+                    </div>
+                    <div class="inline-field">
+                        <label for="appPermUpzEn">Upazila / City Corp.</label>
+                        <input type="text" id="appPermUpzEn" placeholder="Upazila / City Corp." required>
+                    </div>
+
+                    <div class="inline-field align-top">
+                        <label for="appPermDetBn">????????? ??????</label>
+                        <textarea id="appPermDetBn" rows="2" class="auto-grow" placeholder="????, ???????, ??? ??, ?????/?????" required></textarea>
+                    </div>
+                    <div class="inline-field align-top">
+                        <label for="appPermDetEn">Detail Address</label>
+                        <textarea id="appPermDetEn" rows="2" class="auto-grow" placeholder="House, Holding, Road No., Village/Area" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applicant Uploads -->
+            <div class="upload-grid no-print">
+                <div class="upload-inline">
+                    <label for="appPhotoFile">?????????? ???</label>
+                    <input type="file" id="appPhotoFile" accept="image/*" required>
+                </div>
+                <div class="upload-inline">
+                    <label for="appNidFile">NID Upload</label>
+                    <input type="file" id="appNidFile" accept="image/*" required>
+                </div>
+                <div class="upload-inline">
+                    <label for="appTinFile">TIN Upload</label>
+                    <input type="file" id="appTinFile" accept="image/*">
+                </div>
+                <div class="upload-inline">
+                    <label for="appSigFile">?????????? ????????</label>
+                    <input type="file" id="appSigFile" accept="image/*" required>
+                </div>
+            </div>
+
+            <!-- NOMINEE INFORMATION -->
+            <div class="section-title">????? ????????</div>
+
+            <div class="two-col-rows">
+                <div class="inline-field">
+                    <label for="nomNameBn">?????? ???</label>
+                    <input type="text" id="nomNameBn" placeholder="?????" required>
+                </div>
+                <div class="inline-field">
+                    <label for="nomNameEn">Nominee Name</label>
+                    <input type="text" id="nomNameEn" placeholder="English" required>
+                </div>
+
+                <div class="inline-field">
+                    <label for="nomFatherBn">????? ???</label>
+                    <input type="text" id="nomFatherBn" placeholder="?????" required>
+                </div>
+                <div class="inline-field">
+                    <label for="nomFatherEn">Father's Name</label>
+                    <input type="text" id="nomFatherEn" placeholder="English" required>
+                </div>
+
+                <div class="inline-field">
+                    <label for="nomMotherBn">????? ???</label>
+                    <input type="text" id="nomMotherBn" placeholder="?????" required>
+                </div>
+                <div class="inline-field">
+                    <label for="nomMotherEn">Mother's Name</label>
+                    <input type="text" id="nomMotherEn" placeholder="English" required>
+                </div>
+
+                <div class="inline-field">
+                    <label for="nomSpouseBn">?????? ?? ??????? ???</label>
+                    <input type="text" id="nomSpouseBn" placeholder="?????">
+                </div>
+                <div class="inline-field">
+                    <label for="nomSpouseEn">Spouse Name</label>
+                    <input type="text" id="nomSpouseEn" placeholder="English">
+                </div>
+
+                <div class="inline-field">
+                    <label for="nomRelation">Relation</label>
+                    <input type="text" id="nomRelation" placeholder="Relation with Applicant" required>
+                </div>
+                <div class="inline-field">
+                    <label for="nomNid">NID Number</label>
+                    <input type="text" id="nomNid" placeholder="NID Number" required>
+                </div>
+
+                <div class="inline-field">
+                    <label for="nomMobile">Mobile Number</label>
+                    <input type="tel" id="nomMobile" placeholder="Optional">
+                </div>
+                <div class="inline-field">
+                    <label for="nomEmail">Email</label>
+                    <input type="email" id="nomEmail" placeholder="Optional">
+                </div>
+            </div>
+
+            <!-- NOMINEE ADDRESS -->
+            <div class="address-sub-box">
+                <div class="address-dual-header">
+                    <div class="addr-col-head-left">?????? ??????</div>
+                    <div class="addr-col-head-right">Nominee Address</div>
+                </div>
+                <div class="two-col-rows">
+                    <div class="inline-field">
+                        <label for="nomDivBn">?????</label>
+                        <input type="text" id="nomDivBn" placeholder="?????" required>
+                    </div>
+                    <div class="inline-field">
+                        <label for="nomDivEn">Division</label>
+                        <input type="text" id="nomDivEn" placeholder="Division" required>
+                    </div>
+
+                    <div class="inline-field">
+                        <label for="nomDistBn">????</label>
+                        <input type="text" id="nomDistBn" placeholder="????" required>
+                    </div>
+                    <div class="inline-field">
+                        <label for="nomDistEn">District</label>
+                        <input type="text" id="nomDistEn" placeholder="District" required>
+                    </div>
+
+                    <div class="inline-field">
+                        <label for="nomUpzBn">?????? / ???? ?????????</label>
+                        <input type="text" id="nomUpzBn" placeholder="?????? / ???? ?????????" required>
+                    </div>
+                    <div class="inline-field">
+                        <label for="nomUpzEn">Upazila / City Corp.</label>
+                        <input type="text" id="nomUpzEn" placeholder="Upazila / City Corp." required>
+                    </div>
+
+                    <div class="inline-field align-top">
+                        <label for="nomDetBn">????????? ??????</label>
+                        <textarea id="nomDetBn" rows="2" class="auto-grow" placeholder="????, ???????, ??? ??, ?????/?????" required></textarea>
+                    </div>
+                    <div class="inline-field align-top">
+                        <label for="nomDetEn">Detail Address</label>
+                        <textarea id="nomDetEn" rows="2" class="auto-grow" placeholder="House, Holding, Road No., Village/Area" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nominee Uploads -->
+            <div class="upload-grid no-print">
+                <div class="upload-inline">
+                    <label for="nomPhotoFile">?????? ???</label>
+                    <input type="file" id="nomPhotoFile" accept="image/*" required>
+                </div>
+                <div class="upload-inline">
+                    <label for="nomNidFile">Nominee NID Upload</label>
+                    <input type="file" id="nomNidFile" accept="image/*" required>
+                </div>
+                <div class="upload-inline" style="grid-column: span 2;">
+                    <label for="nomSigFile" style="flex: 0 0 18.5%;">?????? ???????? ?????</label>
+                    <input type="file" id="nomSigFile" accept="image/*" required>
+                </div>
+            </div>
+
+            <!-- Agreement -->
+            <div class="agreement-box">
+                <input type="checkbox" id="agreeCheck" required>
+                <label for="agreeCheck">
+                    ????? ???????? ???????? ???? ? ???????—?? ????? ??? ?????? ?????? ?????
+                </label>
+            </div>
+
+            <!-- Signatures -->
+            <div class="signature-row">
+                <div class="sig-item">
+                    <div class="sig-img-wrap">
+                        <img id="entryAppSigImg" alt="Applicant Signature">
+                    </div>
+                    <div class="sig-line-label">?????????? ????????</div>
+                </div>
+                <div class="sig-item">
+                    <div class="sig-img-wrap">
+                        <img id="entryNomSigImg" alt="Nominee Signature">
+                    </div>
+                    <div class="sig-line-label">?????? ????????</div>
+                </div>
+                <div class="sig-item">
+                    <div class="sig-img-wrap"></div>
+                    <div class="sig-line-label">??????????? ????????</div>
+                </div>
+            </div>
+
+            <!-- "Preview" Button -->
+            <div class="entry-ok-wrap no-print">
+                <button type="button" class="btn-ok" id="okBtn">Preview</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- STEP 2: SEPARATE PRINT-STYLE PREVIEW PAGE WITH SUBMIT AT BOTTOM -->
+    <div id="preview-page-view" class="sheet-page-container">
+        <div class="preview-top-bar no-print">
+            <span>Preview Page — ???? ? ???/???????? ????? ??? ???? Submit ???</span>
+            <button type="button" class="btn-back-edit" id="backToEditBtn">Back</button>
+        </div>
+
+        <div class="form-top-header">
+            <div class="header-center">
+                <div class="company-name">ELTRON PRIVATE LIMITED</div>
+            </div>
+            <div class="header-photos-box">
+                <div class="photo-slot">
+                    <span id="lblPrevAppPhoto">Applicant Photo</span>
+                    <img id="prevPageAppPhoto" alt="Applicant Photo">
+                </div>
+                <div class="photo-slot">
+                    <span id="lblPrevNomPhoto">Nominee Photo</span>
+                    <img id="prevPageNomPhoto" alt="Nominee Photo">
+                </div>
+            </div>
+        </div>
+
+        <div class="num-serial-line">
+            <div class="inline-num-group">
+                <label>??? ???????</label>
+                <span id="pvFormNo" style="font-weight:700; color:var(--primary);"></span>
+            </div>
+            <div class="inline-num-group">
+                <label>???????????? ???????</label>
+                <span id="pvShareholderNo" style="font-weight:700; min-width:80px; border-bottom:1px dotted #334155;"></span>
+            </div>
+        </div>
+
+        <div class="share-calc-strip">
+            <div class="calc-box">
+                <div id="pvLot" style="font-weight:700; font-size:12px;"></div>
+            </div>
+            <div class="calc-box">
+                <div id="pvShares" style="font-weight:700; font-size:12px; color:var(--primary);"></div>
+            </div>
+            <div class="calc-box">
+                <div id="pvPrice" style="font-weight:700; font-size:12px;"></div>
+            </div>
+            <div class="calc-box">
+                <div id="pvTotal" style="font-weight:700; font-size:12px; color:var(--primary);"></div>
+            </div>
+        </div>
+
+        <div class="section-title">????????? ????????</div>
+        <div class="preview-summary-grid" id="pvApplicantGrid"></div>
+
+        <div class="preview-dual-subhead">
+            <span>??????? ??????</span>
+            <span>Present Address</span>
+        </div>
+        <div class="preview-summary-grid" id="pvAppPresentGrid"></div>
+
+        <div class="preview-dual-subhead">
+            <span>??????? ??????</span>
+            <span>Permanent Address</span>
+        </div>
+        <div class="preview-summary-grid" id="pvAppPermanentGrid"></div>
+
+        <div class="section-title">????? ????????</div>
+        <div class="preview-summary-grid" id="pvNomineeGrid"></div>
+
+        <div class="preview-dual-subhead">
+            <span>?????? ??????</span>
+            <span>Nominee Address</span>
+        </div>
+        <div class="preview-summary-grid" id="pvNomineeAddrGrid"></div>
+
+        <div class="agreement-box">
+            <span>? ????? ???????? ???????? ???? ? ???????—?? ????? ?????? ?????? ??? ??????</span>
+        </div>
+
+        <div class="signature-row">
+            <div class="sig-item">
+                <div class="sig-img-wrap">
+                    <img id="prevPageAppSig" alt="Applicant Signature">
+                </div>
+                <div class="sig-line-label">?????????? ????????</div>
+            </div>
+            <div class="sig-item">
+                <div class="sig-img-wrap">
+                    <img id="prevPageNomSig" alt="Nominee Signature">
+                </div>
+                <div class="sig-line-label">?????? ????????</div>
+            </div>
+            <div class="sig-item">
+                <div class="sig-img-wrap"></div>
+                <div class="sig-line-label">??????????? ????????</div>
+            </div>
+        </div>
+
+        <!-- Submit Button at the Bottom of Preview Page -->
+        <div class="preview-submit-wrap no-print">
+            <button type="button" class="btn-final-submit" id="finalSubmitBtn">Submit</button>
+        </div>
+    </div>
+
+    <!-- UNIFIED SHAREHOLDER SHEET -->
+    <div id="sheet-view" class="sheet-container">
+        <div class="sheet-header">
+            <div>
+                <h2 style="color: var(--primary);">ELTRON PRIVATE LIMITED - ???????????? ???</h2>
+                <p style="font-size: 13px; color: #64748b;">??????? ? ??? ??????? ??????? ??? ?????????? ???? ? ?????????</p>
+            </div>
+            <button type="button" class="btn-print" id="exportCsvBtn">Excel (CSV) ???????</button>
+        </div>
+
+        <table id="shareholderTable">
+            <thead>
+                <tr>
+                    <th>???????</th>
+                    <th>??? ???????</th>
+                    <th>???????????? ???????</th>
+                    <th>?? ??????</th>
+                    <th>????? ??????</th>
+                    <th>????? ????? ?????</th>
+                    <th>??? ????</th>
+                    <th>?????????? ???</th>
+                    <th>Applicant Name</th>
+                    <th>????? ??? / Father's Name</th>
+                    <th>????? ??? / Mother's Name</th>
+                    <th>?????? ?? ??????? ??? / Spouse Name</th>
+                    <th>NID Number</th>
+                    <th>Date of Birth</th>
+                    <th>Mobile Number</th>
+                    <th>TIN Number</th>
+                    <th>Email</th>
+                    <th>??????? ?????? / Present Address</th>
+                    <th>??????? ?????? / Permanent Address</th>
+                    <th>?????? ??? / Nominee Name</th>
+                    <th>?????? ???? / ????</th>
+                    <th>Relation</th>
+                    <th>Nominee NID / Mobile / Email</th>
+                    <th>?????? ?????? / Nominee Address</th>
+                    <th>????????? (??????? ? ???????)</th>
+                </tr>
+            </thead>
+            <tbody id="sheetBody">
+                <tr><td colspan="25" style="text-align:center;">???? ??? ?????...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- DOCUMENT PREVIEW, DOWNLOAD & PRINT MODAL -->
+    <div id="docModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle" style="margin-bottom: 10px; color: var(--primary);">???????? ???????</h3>
+            <img id="modalImg" src="" alt="Document">
+            <br>
+            <a id="downloadDocBtn" href="" download="document.jpg" class="btn-print" style="text-decoration: none; margin-right: 8px;">??????? ????</a>
+            <button type="button" id="printModalDocBtn" class="btn-tab active" style="padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer;">??????? ????</button>
+            <button type="button" id="closeModalBtn" style="padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; margin-left: 8px; background: #e2e8f0;">???? ????</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        var firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        var db = null;
+        var useFirebase = firebaseConfig.apiKey !== "YOUR_API_KEY";
+        if (useFirebase && typeof firebase !== "undefined") {
+            try {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+            } catch (e) {}
+        }
+
+        function toBn(val) {
+            return window.eltronToBnDigits ? window.eltronToBnDigits(val) : String(val || "");
+        }
+
+        function toEn(val) {
+            return window.eltronToEnDigits ? window.eltronToEnDigits(val) : String(val || "");
+        }
+
+        function formatBD(num) {
+            return window.eltronFormatCommaBangla ? window.eltronFormatCommaBangla(num) : String(num || "");
+        }
+
+        function padTwoBn(num) {
+            return window.eltronPadTwoBn ? window.eltronPadTwoBn(num) : toBn(num);
+        }
+
+        function formatFormNoBn(seq) {
+            var n = Math.max(1, Number(seq) || 1);
+            return padTwoBn(n);
+        }
+
+        function cleanLotNumber(val) {
+            var en = toEn(val || "").replace(/[^0-9]/g, "");
+            if (en === "") return 0;
+            var n = parseInt(en, 10);
+            return isNaN(n) ? 0 : n;
+        }
+
+        function v(id) {
+            var el = document.getElementById(id);
+            return el ? el.value.trim() : "";
+        }
+
+        function escapeHtml(str) {
+            return String(str || "-")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function autoResizeTextarea(el) {
+            if (!el) return;
+            el.style.height = "auto";
+            el.style.height = Math.max(36, el.scrollHeight) + "px";
+        }
+
+        document.querySelectorAll("textarea.auto-grow").forEach(function (ta) {
+            ta.addEventListener("input", function () {
+                autoResizeTextarea(this);
+            });
+        });
+
+        function composeBilingualAddress(detBn, upzBn, distBn, divBn, detEn, upzEn, distEn, divEn) {
+            var bnPart = [detBn, upzBn, distBn, divBn].filter(Boolean).join(", ");
+            var enPart = [detEn, upzEn, distEn, divEn].filter(Boolean).join(", ");
+            if (bnPart && enPart) return bnPart + " | " + enPart;
+            return bnPart || enPart || "-";
+        }
+
+        function copyPresentToPermanent() {
+            var pairs = [
+                ["appPresDivBn", "appPermDivBn"],
+                ["appPresDivEn", "appPermDivEn"],
+                ["appPresDistBn", "appPermDistBn"],
+                ["appPresDistEn", "appPermDistEn"],
+                ["appPresUpzBn", "appPermUpzBn"],
+                ["appPresUpzEn", "appPermUpzEn"],
+                ["appPresDetBn", "appPermDetBn"],
+                ["appPresDetEn", "appPermDetEn"]
+            ];
+            pairs.forEach(function (pair) {
+                var src = document.getElementById(pair[0]);
+                var dst = document.getElementById(pair[1]);
+                if (src && dst) {
+                    dst.value = src.value;
+                    if (dst.tagName === "TEXTAREA") {
+                        autoResizeTextarea(dst);
+                    }
+                }
+            });
+        }
+
+        var sameAsPresentActive = false;
+        var sameBtn = document.getElementById("sameAsPresentBtn");
+        sameBtn.addEventListener("click", function () {
+            sameAsPresentActive = !sameAsPresentActive;
+            this.classList.toggle("active", sameAsPresentActive);
+            copyPresentToPermanent();
+        });
+
+        ["appPresDivBn", "appPresDivEn", "appPresDistBn", "appPresDistEn", "appPresUpzBn", "appPresUpzEn", "appPresDetBn", "appPresDetEn"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.addEventListener("input", function () {
+                    if (sameAsPresentActive) {
+                        copyPresentToPermanent();
+                    }
+                });
+            }
+        });
+
+        function applyPageSize(sizeVal) {
+            var pages = document.querySelectorAll(".sheet-page-container");
+            pages.forEach(function (pg) {
+                if (sizeVal === "a4") {
+                    pg.classList.add("size-a4");
+                } else {
+                    pg.classList.remove("size-a4");
+                }
+            });
+        }
+
+        document.getElementById("pageSizeSelect").addEventListener("change", function () {
+            applyPageSize(this.value);
+        });
+
+        var uploadedDocs = {
+            appPhotoImg: "",
+            appNidImg: "",
+            appTinImg: "",
+            appSigImg: "",
+            nomPhotoImg: "",
+            nomNidImg: "",
+            nomSigImg: ""
+        };
+
+        function compressFile(file, maxWidth, quality, cb) {
+            if (!file) { cb(""); return; }
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+                var img = new Image();
+                img.onload = function () {
+                    var canvas = document.createElement("canvas");
+                    var scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    var ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    cb(canvas.toDataURL("image/jpeg", quality));
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setImgDisplay(imgId, lblId, dataUrl) {
+            var img = document.getElementById(imgId);
+            var lbl = lblId ? document.getElementById(lblId) : null;
+            if (!img) return;
+            if (dataUrl) {
+                img.src = dataUrl;
+                img.style.display = "block";
+                if (lbl) lbl.style.display = "none";
+            } else {
+                img.src = "";
+                img.style.display = "none";
+                if (lbl) lbl.style.display = "block";
+            }
+        }
+
+        function bindUpload(fileId, docKey, entryImgId, entryLblId) {
+            var el = document.getElementById(fileId);
+            if (!el) return;
+            el.addEventListener("change", function () {
+                var file = this.files[0];
+                if (!file) {
+                    uploadedDocs[docKey] = "";
+                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
+                    return;
+                }
+                compressFile(file, 650, 0.72, function (dataUrl) {
+                    uploadedDocs[docKey] = dataUrl;
+                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, dataUrl);
+                });
+            });
+        }
+
+        function refreshNextFormNo(done) {
+            var localList = JSON.parse(localStorage.getItem("eltron_shareholders_v14") || "[]");
+            var baseCount = localList.length;
+            var formNoEl = document.getElementById("formNo");
+
+            if (useFirebase && db) {
+                db.collection("meta").doc("shareholder_counter").get().then(function (counterDoc) {
+                    var lastSeq = counterDoc.exists && counterDoc.data().lastSeq ? Number(counterDoc.data().lastSeq) : 0;
+                    db.collection("shareholders").get().then(function (snap) {
+                        var total = Math.max(lastSeq, snap.size, baseCount);
+                        if (formNoEl) formNoEl.value = formatFormNoBn(total + 1);
+                        if (done) done();
+                    }).catch(function () {
+                        var total = Math.max(lastSeq, baseCount);
+                        if (formNoEl) formNoEl.value = formatFormNoBn(total + 1);
+                        if (done) done();
+                    });
+                }).catch(function () {
+                    if (formNoEl) formNoEl.value = formatFormNoBn(baseCount + 1);
+                    if (done) done();
+                });
+            } else {
+                if (formNoEl) formNoEl.value = formatFormNoBn(baseCount + 1);
+                if (done) done();
+            }
+        }
+
+        function allocateNextFormNoAndSave(record, onComplete) {
+            var localList = JSON.parse(localStorage.getItem("eltron_shareholders_v14") || "[]");
+
+            if (useFirebase && db) {
+                var counterRef = db.collection("meta").doc("shareholder_counter");
+                var newDocRef = db.collection("shareholders").doc();
+
+                db.runTransaction(function (transaction) {
+                    return transaction.get(counterRef).then(function (doc) {
+                        var currentSeq = doc.exists && doc.data().lastSeq ? Number(doc.data().lastSeq) : localList.length;
+                        var nextSeq = currentSeq + 1;
+                        var assignedFormNo = formatFormNoBn(nextSeq);
+
+                        record.formNo = assignedFormNo;
+                        record.serialOrder = nextSeq;
+                        record.createdAtServer = firebase.firestore.FieldValue.serverTimestamp();
+
+                        transaction.set(counterRef, { lastSeq: nextSeq }, { merge: true });
+                        transaction.set(newDocRef, record);
+                        return assignedFormNo;
+                    });
+                }).then(function (assignedFormNo) {
+                    record.formNo = assignedFormNo;
+                    localList.push(record);
+                    localStorage.setItem("eltron_shareholders_v14", JSON.stringify(localList));
+                    onComplete(assignedFormNo);
+                }).catch(function () {
+                    var fallbackSeq = localList.length + 1;
+                    var fallbackNo = formatFormNoBn(fallbackSeq);
+                    record.formNo = fallbackNo;
+                    record.serialOrder = fallbackSeq;
+                    localList.push(record);
+                    localStorage.setItem("eltron_shareholders_v14", JSON.stringify(localList));
+                    onComplete(fallbackNo);
+                });
+            } else {
+                var nextSeq = localList.length + 1;
+                var assignedNo = formatFormNoBn(nextSeq);
+                record.formNo = assignedNo;
+                record.serialOrder = nextSeq;
+                localList.push(record);
+                localStorage.setItem("eltron_shareholders_v14", JSON.stringify(localList));
+                onComplete(assignedNo);
+            }
+        }
+
+        function buildRowHtml(label, val, fullWidth) {
+            var cls = fullWidth ? "preview-row preview-full-row" : "preview-row";
+            var safeVal = val ? escapeHtml(val) : "-";
+            return '<div class="' + cls + '"><span class="preview-key">' + label + ':</span><span class="preview-val">' + safeVal + '</span></div>';
+        }
+
+        function switchToPage(targetId) {
+            document.getElementById("entry-view").style.display = "none";
+            document.getElementById("preview-page-view").style.display = "none";
+            document.getElementById("sheet-view").style.display = "none";
+            document.getElementById(targetId).style.display = "block";
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
+
+        function drawSheetRows(list) {
+            var tbody = document.getElementById("sheetBody");
+            if (!list || list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="25" style="text-align:center;">???? ???? ????? ??? ??????</td></tr>';
+                return;
+            }
+
+            var sorted = list.slice().sort(function (a, b) {
+                var sa = Number(a.serialOrder || parseInt(toEn(a.formNo), 10) || 0);
+                var sb = Number(b.serialOrder || parseInt(toEn(b.formNo), 10) || 0);
+                return sa - sb;
+            });
+
+            tbody.innerHTML = "";
+            sorted.forEach(function (item, index) {
+                var tr = document.createElement("tr");
+                var serial = formatFormNoBn(index + 1);
+                var lotNum = Number(item.lot || 0);
+                var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
+                var lotDisplay = lotNum > 0 ? ("?? ?????? : " + padTwoBn(lotNum) + lotWord) : "?? ?????? :";
+                var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
+                var totalVal = sharesVal * 100;
+
+                tr.innerHTML =
+                    "<td><strong>" + serial + "</strong></td>" +
+                    "<td><strong>" + toBn(item.formNo) + "</strong></td>" +
+                    "<td>" + (item.shareholderNo || "-") + "</td>" +
+                    "<td><strong>" + lotDisplay + "</strong></td>" +
+                    "<td>????? ?????? : " + (lotNum > 0 ? (formatBD(sharesVal) + " ??") : "") + "</td>" +
+                    "<td>????= ???/-</td>" +
+                    "<td><strong>????= " + (lotNum > 0 ? (formatBD(totalVal) + "/-") : "") + "</strong></td>" +
+                    "<td>" + item.appNameBn + "</td>" +
+                    "<td>" + item.appNameEn + "</td>" +
+                    "<td>" + item.appFatherBn + " / " + item.appFatherEn + "</td>" +
+                    "<td>" + item.appMotherBn + " / " + item.appMotherEn + "</td>" +
+                    "<td>" + (item.appSpouseBn || "-") + (item.appSpouseEn ? " / " + item.appSpouseEn : "") + "</td>" +
+                    "<td>" + item.appNid + "</td>" +
+                    "<td>" + item.appDob + "</td>" +
+                    "<td>" + item.appMobile + "</td>" +
+                    "<td>" + (item.appTin || "-") + "</td>" +
+                    "<td>" + (item.appEmail || "-") + "</td>" +
+                    "<td>" + (item.appPresentAddress || "-") + "</td>" +
+                    "<td>" + (item.appPermanentAddress || "-") + "</td>" +
+                    "<td>" + item.nomNameBn + " / " + item.nomNameEn + "</td>" +
+                    "<td>????: " + item.nomFatherBn + " / ????: " + item.nomMotherBn + "</td>" +
+                    "<td>" + item.nomRelation + "</td>" +
+                    "<td>NID: " + item.nomNid + "<br>Mobile: " + (item.nomMobile || "-") + "<br>Email: " + (item.nomEmail || "-") + "</td>" +
+                    "<td>" + (item.nomAddress || "-") + "</td>" +
+                    '<td class="doc-cell"></td>';
+
+                var docCell = tr.querySelector(".doc-cell");
+                var docDefs = [
+                    { label: "???", key: "appPhotoImg", title: "?????????? ??? - ??? " + toBn(item.formNo) },
+                    { label: "NID", key: "appNidImg", title: "Applicant NID - ??? " + toBn(item.formNo) },
+                    { label: "TIN", key: "appTinImg", title: "Applicant TIN - ??? " + toBn(item.formNo) },
+                    { label: "????????", key: "appSigImg", title: "?????????? ???????? - ??? " + toBn(item.formNo) },
+                    { label: "????? ???", key: "nomPhotoImg", title: "?????? ??? - ??? " + toBn(item.formNo) },
+                    { label: "Nominee NID", key: "nomNidImg", title: "Nominee NID - ??? " + toBn(item.formNo) },
+                    { label: "????? ????????", key: "nomSigImg", title: "?????? ???????? - ??? " + toBn(item.formNo) }
+                ];
+
+                var hasDoc = false;
+                docDefs.forEach(function (d) {
+                    if (item.docs && item.docs[d.key]) {
+                        hasDoc = true;
+                        var btn = document.createElement("span");
+                        btn.className = "doc-link";
+                        btn.innerText = d.label;
+                        btn.addEventListener("click", function () {
+                            openDocModal(d.title, item.docs[d.key]);
+                        });
+                        docCell.appendChild(btn);
+                    }
+                });
+
+                if (!hasDoc) { docCell.innerText = "-"; }
+                tbody.appendChild(tr);
+            });
+        }
+
+        function loadShareholdersSheet() {
+            var tbody = document.getElementById("sheetBody");
+            tbody.innerHTML = '<tr><td colspan="25" style="text-align:center;">???? ??? ?????...</td></tr>';
+
+            var localList = JSON.parse(localStorage.getItem("eltron_shareholders_v14") || "[]");
+            drawSheetRows(localList);
+
+            if (useFirebase && db) {
+                db.collection("shareholders").get().then(function (snap) {
+                    var cloudList = [];
+                    snap.forEach(function (doc) { cloudList.push(doc.data()); });
+                    if (cloudList.length > 0) { drawSheetRows(cloudList); }
+                }).catch(function () {});
+            }
+        }
+
+        function openDocModal(title, dataUrl) {
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("modalImg").src = dataUrl;
+            var dlBtn = document.getElementById("downloadDocBtn");
+            dlBtn.href = dataUrl;
+            dlBtn.download = title.replace(/\s+/g, "_") + ".jpg";
+            document.getElementById("docModal").style.display = "flex";
+        }
+
+        bindUpload("appPhotoFile", "appPhotoImg", "entryAppPhotoImg", "lblEntryAppPhoto");
+        bindUpload("nomPhotoFile", "nomPhotoImg", "entryNomPhotoImg", "lblEntryNomPhoto");
+        bindUpload("appNidFile", "appNidImg", null, null);
+        bindUpload("appTinFile", "appTinImg", null, null);
+        bindUpload("nomNidFile", "nomNidImg", null, null);
+        bindUpload("appSigFile", "appSigImg", "entryAppSigImg", null);
+        bindUpload("nomSigFile", "nomSigImg", "entryNomSigImg", null);
+
+        document.getElementById("okBtn").addEventListener("click", function () {
+            if (sameAsPresentActive) copyPresentToPermanent();
+            if (window.eltronDoCalc) window.eltronDoCalc();
+
+            var lotNum = cleanLotNumber(v("lotCount"));
+            var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
+            var lotPvText = lotNum > 0 ? ("?? ?????? : " + padTwoBn(lotNum) + lotWord) : "?? ?????? :";
+
+            document.getElementById("pvFormNo").innerText = toBn(v("formNo"));
+            document.getElementById("pvShareholderNo").innerText = v("shareholderNo") || " ";
+            document.getElementById("pvLot").innerText = lotPvText;
+            document.getElementById("pvShares").innerText = v("shareCount");
+            document.getElementById("pvPrice").innerText = v("sharePrice");
+            document.getElementById("pvTotal").innerText = v("totalAmount");
+
+            document.getElementById("pvApplicantGrid").innerHTML =
+                buildRowHtml("?????????? ???", v("appNameBn"), false) +
+                buildRowHtml("Applicant Name", v("appNameEn"), false) +
+                buildRowHtml("????? ???", v("appFatherBn"), false) +
+                buildRowHtml("Father's Name", v("appFatherEn"), false) +
+                buildRowHtml("????? ???", v("appMotherBn"), false) +
+                buildRowHtml("Mother's Name", v("appMotherEn"), false) +
+                buildRowHtml("?????? ?? ??????? ???", v("appSpouseBn"), false) +
+                buildRowHtml("Spouse Name", v("appSpouseEn"), false) +
+                buildRowHtml("NID Number", v("appNid"), false) +
+                buildRowHtml("Date of Birth", v("appDob"), false) +
+                buildRowHtml("Mobile Number", v("appMobile"), false) +
+                buildRowHtml("TIN Number", v("appTin"), false) +
+                buildRowHtml("Email", v("appEmail"), true);
+
+            document.getElementById("pvAppPresentGrid").innerHTML =
+                buildRowHtml("?????", v("appPresDivBn"), false) +
+                buildRowHtml("Division", v("appPresDivEn"), false) +
+                buildRowHtml("????", v("appPresDistBn"), false) +
+                buildRowHtml("District", v("appPresDistEn"), false) +
+                buildRowHtml("?????? / ???? ?????????", v("appPresUpzBn"), false) +
+                buildRowHtml("Upazila / City Corp.", v("appPresUpzEn"), false) +
+                buildRowHtml("????????? ??????", v("appPresDetBn"), false) +
+                buildRowHtml("Detail Address", v("appPresDetEn"), false);
+
+            document.getElementById("pvAppPermanentGrid").innerHTML =
+                buildRowHtml("?????", v("appPermDivBn"), false) +
+                buildRowHtml("Division", v("appPermDivEn"), false) +
+                buildRowHtml("????", v("appPermDistBn"), false) +
+                buildRowHtml("District", v("appPermDistEn"), false) +
+                buildRowHtml("?????? / ???? ?????????", v("appPermUpzBn"), false) +
+                buildRowHtml("Upazila / City Corp.", v("appPermUpzEn"), false) +
+                buildRowHtml("????????? ??????", v("appPermDetBn"), false) +
+                buildRowHtml("Detail Address", v("appPermDetEn"), false);
+
+            document.getElementById("pvNomineeGrid").innerHTML =
+                buildRowHtml("?????? ???", v("nomNameBn"), false) +
+                buildRowHtml("Nominee Name", v("nomNameEn"), false) +
+                buildRowHtml("????? ???", v("nomFatherBn"), false) +
+                buildRowHtml("Father's Name", v("nomFatherEn"), false) +
+                buildRowHtml("????? ???", v("nomMotherBn"), false) +
+                buildRowHtml("Mother's Name", v("nomMotherEn"), false) +
+                buildRowHtml("?????? ?? ??????? ???", v("nomSpouseBn"), false) +
+                buildRowHtml("Spouse Name", v("nomSpouseEn"), false) +
+                buildRowHtml("Relation", v("nomRelation"), false) +
+                buildRowHtml("NID Number", v("nomNid"), false) +
+                buildRowHtml("Mobile Number", v("nomMobile"), false) +
+                buildRowHtml("Email", v("nomEmail"), false);
+
+            document.getElementById("pvNomineeAddrGrid").innerHTML =
+                buildRowHtml("?????", v("nomDivBn"), false) +
+                buildRowHtml("Division", v("nomDivEn"), false) +
+                buildRowHtml("????", v("nomDistBn"), false) +
+                buildRowHtml("District", v("nomDistEn"), false) +
+                buildRowHtml("?????? / ???? ?????????", v("nomUpzBn"), false) +
+                buildRowHtml("Upazila / City Corp.", v("nomUpzEn"), false) +
+                buildRowHtml("????????? ??????", v("nomDetBn"), false) +
+                buildRowHtml("Detail Address", v("nomDetEn"), false);
+
+            setImgDisplay("prevPageAppPhoto", "lblPrevAppPhoto", uploadedDocs.appPhotoImg);
+            setImgDisplay("prevPageNomPhoto", "lblPrevNomPhoto", uploadedDocs.nomPhotoImg);
+            setImgDisplay("prevPageAppSig", null, uploadedDocs.appSigImg);
+            setImgDisplay("prevPageNomSig", null, uploadedDocs.nomSigImg);
+
+            switchToPage("preview-page-view");
+        });
+
+        document.getElementById("backToEditBtn").addEventListener("click", function () {
+            switchToPage("entry-view");
+        });
+
+        document.getElementById("finalSubmitBtn").addEventListener("click", function () {
+            if (window.eltronDoCalc) window.eltronDoCalc();
+            var submitBtn = this;
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Submitting...";
+
+            var lotNum = cleanLotNumber(v("lotCount"));
+            var rawShares = lotNum * 500;
+
+            var presAddrStr = composeBilingualAddress(
+                v("appPresDetBn"), v("appPresUpzBn"), v("appPresDistBn"), v("appPresDivBn"),
+                v("appPresDetEn"), v("appPresUpzEn"), v("appPresDistEn"), v("appPresDivEn")
+            );
+
+            var permAddrStr = composeBilingualAddress(
+                v("appPermDetBn"), v("appPermUpzBn"), v("appPermDistBn"), v("appPermDivBn"),
+                v("appPermDetEn"), v("appPermUpzEn"), v("appPermDistEn"), v("appPermDivEn")
+            );
+
+            var nomAddrStr = composeBilingualAddress(
+                v("nomDetBn"), v("nomUpzBn"), v("nomDistBn"), v("nomDivBn"),
+                v("nomDetEn"), v("nomUpzEn"), v("nomDistEn"), v("nomDivEn")
+            );
+
+            var record = {
+                formNo: toBn(v("formNo")),
+                shareholderNo: v("shareholderNo"),
+                lot: lotNum,
+                shares: rawShares,
+                sharePrice: 100,
+                totalAmount: v("totalAmount"),
+
+                appNameBn: v("appNameBn"),
+                appNameEn: v("appNameEn"),
+                appFatherBn: v("appFatherBn"),
+                appFatherEn: v("appFatherEn"),
+                appMotherBn: v("appMotherBn"),
+                appMotherEn: v("appMotherEn"),
+                appSpouseBn: v("appSpouseBn"),
+                appSpouseEn: v("appSpouseEn"),
+                appNid: v("appNid"),
+                appDob: v("appDob"),
+                appMobile: v("appMobile"),
+                appTin: v("appTin"),
+                appEmail: v("appEmail"),
+                appPresentAddress: presAddrStr,
+                appPermanentAddress: permAddrStr,
+
+                nomNameBn: v("nomNameBn"),
+                nomNameEn: v("nomNameEn"),
+                nomFatherBn: v("nomFatherBn"),
+                nomFatherEn: v("nomFatherEn"),
+                nomMotherBn: v("nomMotherBn"),
+                nomMotherEn: v("nomMotherEn"),
+                nomSpouseBn: v("nomSpouseBn"),
+                nomSpouseEn: v("nomSpouseEn"),
+                nomRelation: v("nomRelation"),
+                nomNid: v("nomNid"),
+                nomMobile: v("nomMobile"),
+                nomEmail: v("nomEmail"),
+                nomAddress: nomAddrStr,
+
+                docs: {
+                    appPhotoImg: uploadedDocs.appPhotoImg,
+                    appNidImg: uploadedDocs.appNidImg,
+                    appTinImg: uploadedDocs.appTinImg,
+                    appSigImg: uploadedDocs.appSigImg,
+                    nomPhotoImg: uploadedDocs.nomPhotoImg,
+                    nomNidImg: uploadedDocs.nomNidImg,
+                    nomSigImg: uploadedDocs.nomSigImg
+                },
+                createdAt: new Date().toISOString()
+            };
+
+            allocateNextFormNoAndSave(record, function (assignedFormNo) {
+                alert("??? ??????? " + assignedFormNo + " ?????? ????????? ?????!");
+                document.getElementById("shareApplicationForm").reset();
+                document.querySelectorAll("textarea.auto-grow").forEach(function (ta) {
+                    ta.style.height = "36px";
+                });
+                sameAsPresentActive = false;
+                sameBtn.classList.remove("active");
+                Object.keys(uploadedDocs).forEach(function (k) { uploadedDocs[k] = ""; });
+
+                setImgDisplay("entryAppPhotoImg", "lblEntryAppPhoto", "");
+                setImgDisplay("entryNomPhotoImg", "lblEntryNomPhoto", "");
+                setImgDisplay("entryAppSigImg", null, "");
+                setImgDisplay("entryNomSigImg", null, "");
+                setImgDisplay("prevPageAppPhoto", "lblPrevAppPhoto", "");
+                setImgDisplay("prevPageNomPhoto", "lblPrevNomPhoto", "");
+                setImgDisplay("prevPageAppSig", null, "");
+                setImgDisplay("prevPageNomSig", null, "");
+
+                document.getElementById("lotCount").value = "";
+                if (window.eltronDoCalc) window.eltronDoCalc();
+
+                refreshNextFormNo(function () {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Submit";
+                    switchToPage("entry-view");
+                });
+            });
+        });
+
+        document.getElementById("closeModalBtn").addEventListener("click", function () {
+            document.getElementById("docModal").style.display = "none";
+        });
+
+        document.getElementById("docModal").addEventListener("click", function (e) {
+            if (e.target === this) { this.style.display = "none"; }
+        });
+
+        document.getElementById("printModalDocBtn").addEventListener("click", function () {
+            var title = document.getElementById("modalTitle").innerText;
+            var imgSrc = document.getElementById("modalImg").src;
+            var sz = document.getElementById("pageSizeSelect").value === "a4" ? "A4" : "legal";
+            var win = window.open("", "_blank");
+            win.document.write(
+                "<!DOCTYPE html><html><head><title>" + title + "</title>" +
+                "<style>@page{size:" + sz + " portrait;margin:10mm;}body{font-family:'Hind Siliguri',sans-serif;text-align:center;margin:0;}" +
+                "h2{margin-bottom:4px;color:#0f294a;}h4{margin-top:0;color:#334155;}" +
+                "img{max-width:100%;max-height:250mm;border:1px solid #cbd5e1;margin-top:10px;}</style></head><body>" +
+                "<h2>ELTRON PRIVATE LIMITED</h2><h4>" + title + "</h4>" +
+                '<img src="' + imgSrc + '" alt="Document">' +
+                "<script>window.onload=function(){window.print();window.close();};<\/script></body></html>"
+            );
+            win.document.close();
+        });
+
+        document.getElementById("exportCsvBtn").addEventListener("click", function () {
+            var rows = document.querySelectorAll("#shareholderTable tr");
+            var lines = [];
+            rows.forEach(function (tr) {
+                var cells = tr.querySelectorAll("th, td");
+                var rowArr = [];
+                for (var i = 0; i < cells.length - 1; i++) {
+                    var txt = cells[i].innerText.replace(/\n+/g, " ").replace(/"/g, '""').trim();
+                    rowArr.push('"' + txt + '"');
+                }
+                lines.push(rowArr.join(","));
+            });
+            var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "ELTRON_Shareholders_Sheet.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById("tabFormBtn").addEventListener("click", function () {
+            switchToPage("entry-view");
+            this.classList.add("active");
+            document.getElementById("tabSheetBtn").classList.remove("active");
+        });
+
+        document.getElementById("tabSheetBtn").addEventListener("click", function () {
+            switchToPage("sheet-view");
+            this.classList.add("active");
+            document.getElementById("tabFormBtn").classList.remove("active");
+            loadShareholdersSheet();
+        });
+
+        document.getElementById("printFormBtn").addEventListener("click", function () {
+            window.print();
+        });
+
+        refreshNextFormNo();
+    </script>
+</body>
+</html>
