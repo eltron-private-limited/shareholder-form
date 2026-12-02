@@ -598,78 +598,88 @@
             margin-top: 2px;
         }
 
-        .submitted-serial-box {
+        /* একটিমাত্র বক্সে সব সাবমিট ফরম জমা ও ক্লিক করলে খুলে যাওয়া */
+        .submitted-single-box {
             width: 216mm;
             max-width: 100%;
-            margin: 14px auto 0 auto;
+            margin: 12px auto 0 auto;
             background: #ffffff;
             border: 1.5px solid var(--primary);
             border-radius: 8px;
-            padding: 12px 14px;
             box-shadow: 0 4px 14px rgba(15, 41, 74, 0.1);
+            overflow: hidden;
         }
 
-        .submitted-box-header {
+        .submitted-box-toggle-btn {
+            width: 100%;
+            background: #eef2ff;
+            color: var(--primary);
+            border: none;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            font-weight: 700;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
-            gap: 10px;
-            flex-wrap: wrap;
+            cursor: pointer;
+            text-align: left;
         }
 
-        .submitted-box-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--primary);
+        .submitted-box-toggle-btn:hover {
+            background: #dbeafe;
         }
 
-        .submitted-list-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 8px;
-        }
-
-        .submitted-form-card {
-            border: 1px solid #cbd5e1;
+        .submitted-box-body {
+            display: none;
+            padding: 10px 12px;
+            border-top: 1px solid #cbd5e1;
             background: #f8fafc;
-            border-radius: 6px;
-            padding: 8px 10px;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .submitted-box-body.open {
+            display: block;
+        }
+
+        .submitted-serial-row {
             display: flex;
-            flex-direction: column;
-            gap: 4px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 10px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            gap: 8px;
             font-size: 12px;
         }
 
-        .submitted-form-card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .submitted-serial-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .submitted-serial-row:hover {
+            background: #e0f2fe;
+            border-color: var(--secondary);
+        }
+
+        .submitted-row-main {
             font-weight: 700;
             color: var(--primary);
         }
 
-        .submitted-form-card-meta {
+        .submitted-row-sub {
             color: #334155;
             font-size: 11.5px;
-            line-height: 1.35;
         }
 
-        .btn-open-sh {
-            align-self: flex-start;
-            margin-top: 3px;
-            padding: 4px 9px;
-            background: var(--secondary);
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            font-size: 11px;
+        .submitted-row-sh {
             font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-open-sh:hover {
-            background: var(--primary);
+            color: #047857;
+            white-space: nowrap;
+            font-size: 11.5px;
         }
 
         .quick-sh-box {
@@ -924,6 +934,17 @@
             margin-bottom: 14px;
         }
 
+        .detail-form-modal-box {
+            max-width: 720px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: left;
+            background: #fff;
+            padding: 18px 20px;
+            border-radius: 8px;
+        }
+
         @page {
             size: legal portrait;
             margin: 3mm 4mm;
@@ -938,11 +959,10 @@
                 margin: 0 !important;
                 overflow: visible !important;
             }
-            .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .submitted-serial-box, .quick-sh-box, .modal, .no-print {
+            .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .submitted-single-box, .quick-sh-box, .modal, .no-print {
                 display: none !important;
             }
 
-            /* শুধুমাত্র দৃশ্যমান/সক্রিয় পেজটি প্রিন্ট হবে, বাকি পেজগুলো পুরোপুরি বাদ থাকবে */
             body:not(.printing-entry) #entry-view,
             body:not(.printing-preview) #preview-page-view,
             body:not(.printing-sheet) #sheet-view {
@@ -1511,12 +1531,13 @@
         </form>
     </div>
 
-    <div id="submittedSerialSection" class="submitted-serial-box no-print">
-        <div class="submitted-box-header">
-            <div class="submitted-box-title">সাবমিট করা ফরমের সিরিয়াল লিস্ট (সিরিয়াল ও ফরম নাম্বার অনুযায়ী)</div>
-            <button type="button" class="btn-open-sh" id="refreshSerialListBtn">লিস্ট রিফ্রেশ করুন</button>
-        </div>
-        <div id="submittedSerialList" class="submitted-list-grid">
+    <!-- একটিমাত্র বক্স: ক্লিক করলে ফরম লিস্ট খুলে যাবে এবং যেকোনো ফরমে ক্লিক করলে সেটি ওপেন হবে -->
+    <div id="submittedSerialSection" class="submitted-single-box no-print">
+        <button type="button" class="submitted-box-toggle-btn" id="toggleSubmittedBoxBtn">
+            <span id="submittedBoxHeaderTitle">সাবমিট ফরম লিস্ট (মোট জমা: 0) — ক্লিক করে দেখুন</span>
+            <span id="submittedBoxArrow">▼</span>
+        </button>
+        <div id="submittedSerialList" class="submitted-box-body">
             <div style="font-size:12px; color:#64748b;">এখনো কোনো ফরম সাবমিট করা হয়নি।</div>
         </div>
     </div>
@@ -1696,16 +1717,25 @@
         </div>
     </div>
 
+    <!-- সাবমিট লিস্ট থেকে ক্লিক করলে ফর্মের বিস্তারিত ওপেন এবং শেয়ারহোল্ডার নাম্বার বসানোর মডাল -->
     <div id="editShModal" class="modal">
-        <div class="modal-content" style="max-width:420px; width:92%; text-align:left;">
-            <h3 style="margin-bottom:10px; color:var(--primary);">শেয়ারহোল্ডার নাম্বার আপডেট</h3>
-            <p id="editShFormInfo" style="font-size:12.5px; color:#334155; margin-bottom:10px; font-weight:600;"></p>
-            <label for="modalShNoInput" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px;">শেয়ারহোল্ডার নাম্বার</label>
-            <input type="text" id="modalShNoInput" style="width:100%; padding:7px 10px; border:1px solid #64748b; border-radius:5px; font-size:13px; margin-bottom:14px;">
-            <div style="display:flex; justify-content:flex-end; gap:8px;">
-                <button type="button" id="cancelShModalBtn" style="padding:7px 14px; border:1px solid #94a3b8; background:#e2e8f0; color:#1e293b; border-radius:5px; font-weight:700; cursor:pointer;">বাতিল</button>
-                <button type="button" id="saveShModalBtn" class="btn-print" style="padding:7px 16px;">সেভ করুন</button>
+        <div class="detail-form-modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:10px;">
+                <h3 style="color:var(--primary); font-size:15px;">সাবমিট ফরম ওপেন — শেয়ারহোল্ডার নাম্বার দিন</h3>
+                <button type="button" id="cancelShModalBtn" style="padding:4px 10px; border:1px solid #94a3b8; background:#e2e8f0; color:#1e293b; border-radius:4px; font-weight:700; cursor:pointer;">বন্ধ করুন</button>
             </div>
+
+            <div id="editShFormInfo" style="font-size:12.5px; color:#0f294a; margin-bottom:10px; font-weight:700; background:#eef2ff; padding:7px 10px; border-radius:5px;"></div>
+
+            <div style="background:#f0f9ff; border:1px solid #7dd3fc; padding:9px 10px; border-radius:6px; margin-bottom:12px;">
+                <label for="modalShNoInput" style="display:block; font-size:12px; font-weight:700; color:var(--primary); margin-bottom:5px;">শেয়ারহোল্ডার নাম্বার বসান / আপডেট করুন</label>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="text" id="modalShNoInput" placeholder="শেয়ারহোল্ডার নাম্বার লিখুন" style="flex:1; min-width:160px; padding:6px 9px; border:1px solid #64748b; border-radius:4px; font-size:13px; background:#fff;">
+                    <button type="button" id="saveShModalBtn" class="btn-print" style="padding:6px 14px;">সেভ করুন</button>
+                </div>
+            </div>
+
+            <div id="openFormDetailsBody" style="font-size:12px; line-height:1.45; color:#1e293b;"></div>
         </div>
     </div>
 
@@ -2221,11 +2251,23 @@
         }
 
         function updateSubmittedCountBadge(count) {
+            var n = Number(count) || 0;
             var badge = document.getElementById("submittedCountBadge");
             if (badge) {
-                badge.innerText = "Submitted Forms: " + String(Number(count) || 0);
+                badge.innerText = "Submitted Forms: " + String(n);
+            }
+            var boxHeaderTitle = document.getElementById("submittedBoxHeaderTitle");
+            if (boxHeaderTitle) {
+                boxHeaderTitle.innerText = "সাবমিট ফরম লিস্ট (মোট জমা: " + String(n) + ") — ক্লিক করে দেখুন";
             }
         }
+
+        document.getElementById("toggleSubmittedBoxBtn").addEventListener("click", function () {
+            var body = document.getElementById("submittedSerialList");
+            var arrow = document.getElementById("submittedBoxArrow");
+            var isOpen = body.classList.toggle("open");
+            if (arrow) arrow.innerText = isOpen ? "▲" : "▼";
+        });
 
         function renderSubmittedSerialList(list) {
             var container = document.getElementById("submittedSerialList");
@@ -2248,25 +2290,20 @@
             sorted.forEach(function (item, idx) {
                 var serialBn = formatFormNoBn(idx + 1);
                 var formNoBn = toBn(item.formNo || serialBn);
-                var card = document.createElement("div");
-                card.className = "submitted-form-card";
-                card.innerHTML =
-                    '<div class="submitted-form-card-top">' +
-                        '<span>সিরিয়াল: ' + escapeHtml(serialBn) + ' | ফরম নং: ' + escapeHtml(formNoBn) + '</span>' +
-                        '<span>SH No: ' + escapeHtml(item.shareholderNo || "খালি") + '</span>' +
+                var row = document.createElement("div");
+                row.className = "submitted-serial-row";
+                row.innerHTML =
+                    '<div>' +
+                        '<div class="submitted-row-main">সিরিয়াল: ' + escapeHtml(serialBn) + ' | ফরম নং: ' + escapeHtml(formNoBn) + '</div>' +
+                        '<div class="submitted-row-sub">' + escapeHtml(item.appNameBn || item.appNameEn || "-") + (item.appNameEn ? ' (' + escapeHtml(item.appNameEn) + ')' : '') + ' — ' + escapeHtml(item.totalAmount || "-") + '</div>' +
                     '</div>' +
-                    '<div class="submitted-form-card-meta">' +
-                        '<strong>' + escapeHtml(item.appNameBn || item.appNameEn || "-") + '</strong>' +
-                        (item.appNameEn ? ' (' + escapeHtml(item.appNameEn) + ')' : '') +
-                        '<br>লট: ' + escapeHtml(item.lot ? padTwoBn(item.lot) : "-") + ' | মোট: ' + escapeHtml(item.totalAmount || "-") +
-                    '</div>' +
-                    '<button type="button" class="btn-open-sh">শেয়ারহোল্ডার নাম্বার বসান / এডিট</button>';
+                    '<div class="submitted-row-sh">' + (item.shareholderNo ? 'SH: ' + escapeHtml(item.shareholderNo) : 'SH নং দিন') + ' ▸</div>';
 
-                card.querySelector(".btn-open-sh").addEventListener("click", function () {
-                    openShareholderNoModal(item);
+                row.addEventListener("click", function () {
+                    openShareholderNoModal(item, serialBn);
                 });
 
-                container.appendChild(card);
+                container.appendChild(row);
             });
         }
 
@@ -2427,11 +2464,44 @@
 
         var activeEditItem = null;
 
-        function openShareholderNoModal(item) {
+        function openShareholderNoModal(item, serialBn) {
             activeEditItem = item;
+            var lotNum = Number(item.lot || 0);
+            var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
+
             document.getElementById("editShFormInfo").innerText =
-                "ফরম নাম্বার: " + toBn(item.formNo || "") + " — আবেদনকারী: " + (item.appNameBn || item.appNameEn || "-");
+                "সিরিয়াল: " + (serialBn || "-") + " | ফরম নাম্বার: " + toBn(item.formNo || "") + " — " + (item.appNameBn || item.appNameEn || "-");
             document.getElementById("modalShNoInput").value = item.shareholderNo || "";
+
+            var presBn = resolvePresAddrBn(item);
+            var presEn = resolvePresAddrEn(item);
+            var permBn = resolvePermAddrBn(item);
+            var permEn = resolvePermAddrEn(item);
+            var nomBn = resolveNomAddrBn(item);
+            var nomEn = resolveNomAddrEn(item);
+
+            document.getElementById("openFormDetailsBody").innerHTML =
+                '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:6px 12px; background:#f8fafc; padding:10px; border:1px solid #cbd5e1; border-radius:6px;">' +
+                    '<div><strong>লট সংখ্যা:</strong> ' + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum)) : "-") + '</div>' +
+                    '<div><strong>শেয়ার সংখ্যা:</strong> ' + (sharesVal > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + '</div>' +
+                    '<div><strong>মোট টাকা:</strong> ' + escapeHtml(item.totalAmount || "-") + '</div>' +
+                    '<div><strong>আবেদনকারী (বাংলা):</strong> ' + escapeHtml(item.appNameBn) + '</div>' +
+                    '<div><strong>Applicant (English):</strong> ' + escapeHtml(item.appNameEn) + '</div>' +
+                    '<div><strong>পিতা / Father:</strong> ' + escapeHtml(item.appFatherBn) + ' / ' + escapeHtml(item.appFatherEn) + '</div>' +
+                    '<div><strong>মাতা / Mother:</strong> ' + escapeHtml(item.appMotherBn) + ' / ' + escapeHtml(item.appMotherEn) + '</div>' +
+                    '<div><strong>NID:</strong> ' + escapeHtml(item.appNid) + ' | <strong>DOB:</strong> ' + escapeHtml(item.appDob) + '</div>' +
+                    '<div><strong>Mobile:</strong> ' + escapeHtml(item.appMobile) + ' | <strong>TIN:</strong> ' + escapeHtml(item.appTin || "-") + '</div>' +
+                    '<div style="grid-column:1/-1;"><strong>বর্তমান ঠিকানা (বাংলা):</strong> ' + escapeHtml(presBn) + '</div>' +
+                    '<div style="grid-column:1/-1;"><strong>Present Address (English):</strong> ' + escapeHtml(presEn) + '</div>' +
+                    '<div style="grid-column:1/-1;"><strong>স্থায়ী ঠিকানা (বাংলা):</strong> ' + escapeHtml(permBn) + '</div>' +
+                    '<div style="grid-column:1/-1;"><strong>Permanent Address (English):</strong> ' + escapeHtml(permEn) + '</div>' +
+                    '<div><strong>নমিনি (বাংলা):</strong> ' + escapeHtml(item.nomNameBn) + '</div>' +
+                    '<div><strong>Nominee (English):</strong> ' + escapeHtml(item.nomNameEn) + '</div>' +
+                    '<div><strong>Relation:</strong> ' + escapeHtml(item.nomRelation) + ' | <strong>Nominee NID:</strong> ' + escapeHtml(item.nomNid) + '</div>' +
+                    '<div style="grid-column:1/-1;"><strong>নমিনির ঠিকানা (বাংলা):</strong> ' + escapeHtml(nomBn) + '</div>' +
+                    '<div style="grid-column:1/-1;"><strong>Nominee Address (English):</strong> ' + escapeHtml(nomEn) + '</div>' +
+                '</div>';
+
             document.getElementById("editShModal").style.display = "flex";
             document.getElementById("modalShNoInput").focus();
         }
@@ -2861,10 +2931,6 @@
                     switchToPage("entry-view");
                 });
             });
-        });
-
-        document.getElementById("refreshSerialListBtn").addEventListener("click", function () {
-            refreshSubmittedSerialBox();
         });
 
         document.getElementById("closeModalBtn").addEventListener("click", function () {
