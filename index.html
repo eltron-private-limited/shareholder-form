@@ -857,8 +857,8 @@
 
         td.addr-multiline {
             white-space: normal;
-            min-width: 210px;
-            max-width: 260px;
+            min-width: 190px;
+            max-width: 240px;
             line-height: 1.35;
         }
 
@@ -926,96 +926,129 @@
 
         @page {
             size: legal portrait;
-            margin: 4mm 5mm;
+            margin: 3mm 4mm;
         }
 
         @media print {
             html, body {
                 width: 100% !important;
-                height: 100% !important;
+                height: auto !important;
                 background: #fff !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 overflow: visible !important;
             }
-            .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .submitted-serial-box, .quick-sh-box, .no-print {
+            .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .submitted-serial-box, .quick-sh-box, .modal, .no-print {
                 display: none !important;
             }
-            .sheet-page-container {
+
+            /* শুধুমাত্র দৃশ্যমান/সক্রিয় পেজটি প্রিন্ট হবে, বাকি পেজগুলো পুরোপুরি বাদ থাকবে */
+            body:not(.printing-entry) #entry-view,
+            body:not(.printing-preview) #preview-page-view,
+            body:not(.printing-sheet) #sheet-view {
+                display: none !important;
+            }
+
+            body.printing-entry #entry-view,
+            body.printing-preview #preview-page-view {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
                 width: 100% !important;
-                min-height: 344mm !important;
+                min-height: 348mm !important;
+                height: auto !important;
                 max-height: none !important;
                 box-shadow: none !important;
                 border: none !important;
                 padding: 3mm 4mm !important;
                 margin: 0 !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
                 overflow: visible !important;
-                page-break-inside: avoid;
-                break-inside: avoid;
+                page-break-after: avoid !important;
+                break-after: page !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
             }
-            .sheet-page-container.size-a4 {
+
+            body.printing-entry #entry-view.size-a4,
+            body.printing-preview #preview-page-view.size-a4 {
+                min-height: 289mm !important;
+            }
+
+            body.printing-sheet #sheet-view {
+                display: block !important;
                 width: 100% !important;
-                min-height: 285mm !important;
-                padding: 3mm 4mm !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 2mm !important;
+                margin: 0 !important;
+                overflow: visible !important;
             }
+
             .sheet-page-container > form,
             .sheet-page-container > div:not(.form-top-header):not(.num-serial-line):not(.share-calc-strip):not(.agreement-box):not(.signature-row) {
                 flex: 1 1 auto;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
             }
+
             .form-top-header {
-                padding-bottom: 4px !important;
-                margin-bottom: 6px !important;
+                padding-bottom: 5px !important;
+                margin-bottom: 7px !important;
             }
             .company-name {
-                font-size: 20px !important;
+                font-size: 21px !important;
                 padding-bottom: 2px !important;
             }
             .photo-slot {
-                width: 58px !important;
-                height: 66px !important;
+                width: 62px !important;
+                height: 72px !important;
             }
             .num-serial-line {
-                padding: 4px 8px !important;
-                margin-bottom: 6px !important;
+                padding: 5px 10px !important;
+                margin-bottom: 7px !important;
             }
             .share-calc-strip {
-                padding: 5px 8px !important;
-                margin-bottom: 7px !important;
-                gap: 6px !important;
+                padding: 6px 9px !important;
+                margin-bottom: 8px !important;
+                gap: 7px !important;
             }
             .lot-box-inner, .calc-box input.auto-field {
-                min-height: 26px !important;
-                padding: 2px 5px !important;
-                font-size: 11.5px !important;
+                min-height: 28px !important;
+                padding: 3px 6px !important;
+                font-size: 12px !important;
             }
             .section-title {
-                padding: 3.5px 8px !important;
-                margin: 6px 0 4px 0 !important;
-                font-size: 11.5px !important;
+                padding: 4px 10px !important;
+                margin: 7px 0 5px 0 !important;
+                font-size: 12px !important;
             }
             .address-sub-box {
                 background: transparent !important;
                 border: 1px solid #94a3b8 !important;
-                padding: 4px 6px !important;
-                margin-bottom: 5px !important;
+                padding: 5px 7px !important;
+                margin-bottom: 6px !important;
+                flex: 1 1 auto;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
             }
             .address-dual-header {
-                padding-bottom: 2px !important;
-                margin-bottom: 4px !important;
+                padding-bottom: 3px !important;
+                margin-bottom: 5px !important;
             }
             .addr-col-head-left, .addr-col-head-right {
-                font-size: 11px !important;
+                font-size: 11.5px !important;
             }
             .two-col-rows {
-                gap: 4px 8px !important;
-                margin-bottom: 3px !important;
+                gap: 5px 9px !important;
+                margin-bottom: 4px !important;
+                flex: 1 1 auto;
+                align-content: space-evenly !important;
             }
             .inline-field label {
-                font-size: 10.5px !important;
-                line-height: 1.25 !important;
+                font-size: 11px !important;
+                line-height: 1.3 !important;
                 padding-top: 1px !important;
             }
             .inline-field input, .inline-field textarea, .shareholder-no-input {
@@ -1023,15 +1056,15 @@
                 border-bottom: 1px dotted #64748b !important;
                 border-radius: 0 !important;
                 padding: 2px 4px !important;
-                font-size: 10.5px !important;
-                line-height: 1.3 !important;
+                font-size: 11px !important;
+                line-height: 1.35 !important;
                 background: transparent !important;
                 overflow: visible !important;
                 white-space: pre-wrap !important;
                 word-break: break-word !important;
             }
             .inline-field textarea {
-                min-height: 26px !important;
+                min-height: 30px !important;
             }
             .lot-box-inner {
                 border: none !important;
@@ -1052,31 +1085,33 @@
                 border: none !important;
                 border-bottom: 1px solid #334155 !important;
                 border-radius: 0 !important;
-                font-size: 11.5px !important;
+                font-size: 12px !important;
             }
             .agreement-box {
-                padding: 4px 8px !important;
-                margin-top: 6px !important;
-                font-size: 10.5px !important;
+                padding: 5px 9px !important;
+                margin-top: 8px !important;
+                font-size: 11px !important;
             }
             .signature-row {
-                margin-top: 14px !important;
-                padding-bottom: 2mm !important;
+                margin-top: 18px !important;
+                padding-bottom: 3mm !important;
             }
             .sig-img-wrap {
-                height: 20px !important;
+                height: 22px !important;
             }
             .sig-line-label {
-                font-size: 10.5px !important;
+                font-size: 11px !important;
                 padding-top: 2px !important;
             }
             .preview-summary-grid {
-                font-size: 10.5px !important;
-                gap: 3px 8px !important;
+                font-size: 11px !important;
+                gap: 4px 9px !important;
+                flex: 1 1 auto;
+                align-content: space-evenly !important;
             }
             .preview-dual-subhead {
-                font-size: 11px !important;
-                margin: 4px 0 3px 0 !important;
+                font-size: 11.5px !important;
+                margin: 5px 0 3px 0 !important;
             }
         }
     </style>
@@ -1614,28 +1649,38 @@
                     <th>শেয়ার সংখ্যা</th>
                     <th>শেয়ার প্রতি মূল্য</th>
                     <th>মোট টাকা</th>
-                    <th>আবেদনকারীর নাম</th>
-                    <th>Applicant Name</th>
-                    <th>পিতার নাম / Father's Name</th>
-                    <th>মাতার নাম / Mother's Name</th>
-                    <th>স্বামী বা স্ত্রীর নাম / Spouse Name</th>
+                    <th>আবেদনকারীর নাম (বাংলা)</th>
+                    <th>Applicant Name (English)</th>
+                    <th>পিতার নাম (বাংলা)</th>
+                    <th>Father's Name (English)</th>
+                    <th>মাতার নাম (বাংলা)</th>
+                    <th>Mother's Name (English)</th>
+                    <th>স্বামী বা স্ত্রীর নাম (বাংলা)</th>
+                    <th>Spouse Name (English)</th>
                     <th>NID Number</th>
                     <th>Date of Birth</th>
                     <th>Mobile Number</th>
                     <th>TIN Number</th>
                     <th>Email</th>
-                    <th>বর্তমান ঠিকানা / Present Address</th>
-                    <th>স্থায়ী ঠিকানা / Permanent Address</th>
-                    <th>নমিনির নাম / Nominee Name</th>
-                    <th>নমিনির পিতা / মাতা</th>
+                    <th>বর্তমান ঠিকানা (বাংলা)</th>
+                    <th>Present Address (English)</th>
+                    <th>স্থায়ী ঠিকানা (বাংলা)</th>
+                    <th>Permanent Address (English)</th>
+                    <th>নমিনির নাম (বাংলা)</th>
+                    <th>Nominee Name (English)</th>
+                    <th>নমিনির পিতা (বাংলা)</th>
+                    <th>Nominee Father (English)</th>
+                    <th>নমিনির মাতা (বাংলা)</th>
+                    <th>Nominee Mother (English)</th>
                     <th>Relation</th>
                     <th>Nominee NID / Mobile / Email</th>
-                    <th>নমিনির ঠিকানা / Nominee Address</th>
+                    <th>নমিনির ঠিকানা (বাংলা)</th>
+                    <th>Nominee Address (English)</th>
                     <th>ডকুমেন্টস (ডাউনলোড ও প্রিন্ট)</th>
                 </tr>
             </thead>
             <tbody id="sheetBody">
-                <tr><td colspan="25" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>
+                <tr><td colspan="35" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>
             </tbody>
         </table>
     </div>
@@ -1890,33 +1935,24 @@
             });
         });
 
-        function composeBilingualAddress(detBn, upzBn, distBn, divBn, detEn, upzEn, distEn, divEn) {
-            var bnPart = [detBn, upzBn, distBn, divBn].filter(Boolean).join(", ");
-            var enPart = [detEn, upzEn, distEn, divEn].filter(Boolean).join(", ");
-            if (bnPart && enPart) return bnPart + " | " + enPart;
-            return bnPart || enPart || "-";
+        function composeSingleLangAddress(det, upz, dist, div) {
+            var parts = [det, upz, dist, div].filter(Boolean);
+            return parts.length ? parts.join(", ") : "-";
         }
 
-        function formatAddressMultilineHtml(addrStr) {
+        function formatAddressThreeFourLinesHtml(addrStr) {
             if (!addrStr || addrStr === "-") return "-";
-            var parts = String(addrStr).split(" | ");
-            var bn = parts[0] || "";
-            var en = parts[1] || "";
-
-            function chunkParts(raw) {
-                if (!raw) return [];
-                var items = raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-                if (items.length <= 2) return items;
-                var lines = [];
-                for (var i = 0; i < items.length; i += 2) {
-                    lines.push(items.slice(i, i + 2).join(", "));
-                }
-                return lines.slice(0, 4);
+            var items = String(addrStr).split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+            if (items.length === 0) return "-";
+            if (items.length <= 4) {
+                return items.map(function (ln) { return escapeHtml(ln); }).join("<br>");
             }
-
-            var allLines = chunkParts(bn).concat(chunkParts(en));
-            if (allLines.length === 0) return escapeHtml(addrStr);
-            return allLines.slice(0, 4).map(function (ln) { return escapeHtml(ln); }).join("<br>");
+            var lines = [];
+            var perLine = Math.ceil(items.length / 4);
+            for (var i = 0; i < items.length; i += perLine) {
+                lines.push(items.slice(i, i + perLine).join(", "));
+            }
+            return lines.slice(0, 4).map(function (ln) { return escapeHtml(ln); }).join("<br>");
         }
 
         var permPairs = [
@@ -2450,10 +2486,58 @@
             window.scrollTo({ top: 0, behavior: "instant" });
         }
 
+        function resolvePresAddrBn(item) {
+            if (item.appPresentAddressBn) return item.appPresentAddressBn;
+            if (item.appPresentAddress && item.appPresentAddress.indexOf(" | ") !== -1) {
+                return item.appPresentAddress.split(" | ")[0];
+            }
+            return item.appPresentAddress || "-";
+        }
+
+        function resolvePresAddrEn(item) {
+            if (item.appPresentAddressEn) return item.appPresentAddressEn;
+            if (item.appPresentAddress && item.appPresentAddress.indexOf(" | ") !== -1) {
+                return item.appPresentAddress.split(" | ")[1];
+            }
+            return "-";
+        }
+
+        function resolvePermAddrBn(item) {
+            if (item.appPermanentAddressBn) return item.appPermanentAddressBn;
+            if (item.appPermanentAddress && item.appPermanentAddress.indexOf(" | ") !== -1) {
+                return item.appPermanentAddress.split(" | ")[0];
+            }
+            return item.appPermanentAddress || "-";
+        }
+
+        function resolvePermAddrEn(item) {
+            if (item.appPermanentAddressEn) return item.appPermanentAddressEn;
+            if (item.appPermanentAddress && item.appPermanentAddress.indexOf(" | ") !== -1) {
+                return item.appPermanentAddress.split(" | ")[1];
+            }
+            return "-";
+        }
+
+        function resolveNomAddrBn(item) {
+            if (item.nomAddressBn) return item.nomAddressBn;
+            if (item.nomAddress && item.nomAddress.indexOf(" | ") !== -1) {
+                return item.nomAddress.split(" | ")[0];
+            }
+            return item.nomAddress || "-";
+        }
+
+        function resolveNomAddrEn(item) {
+            if (item.nomAddressEn) return item.nomAddressEn;
+            if (item.nomAddress && item.nomAddress.indexOf(" | ") !== -1) {
+                return item.nomAddress.split(" | ")[1];
+            }
+            return "-";
+        }
+
         function drawSheetRows(list) {
             var tbody = document.getElementById("sheetBody");
             if (!list || list.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="25" style="text-align:center;">এখনো কোনো আবেদন জমা পড়েনি।</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="35" style="text-align:center;">এখনো কোনো আবেদন জমা পড়েনি।</td></tr>';
                 updateSubmittedCountBadge(0);
                 return;
             }
@@ -2475,6 +2559,13 @@
                 var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
                 var totalVal = sharesVal * 100;
 
+                var presBn = resolvePresAddrBn(item);
+                var presEn = resolvePresAddrEn(item);
+                var permBn = resolvePermAddrBn(item);
+                var permEn = resolvePermAddrEn(item);
+                var nomBn = resolveNomAddrBn(item);
+                var nomEn = resolveNomAddrEn(item);
+
                 tr.innerHTML =
                     "<td><strong>" + serial + "</strong></td>" +
                     "<td><strong>" + toBn(item.formNo) + "</strong></td>" +
@@ -2485,21 +2576,31 @@
                     "<td><strong>টাকা= " + (lotNum > 0 ? (formatBD(totalVal) + "/-") : "") + "</strong></td>" +
                     "<td>" + escapeHtml(item.appNameBn) + "</td>" +
                     "<td>" + escapeHtml(item.appNameEn) + "</td>" +
-                    "<td>" + escapeHtml(item.appFatherBn) + " / " + escapeHtml(item.appFatherEn) + "</td>" +
-                    "<td>" + escapeHtml(item.appMotherBn) + " / " + escapeHtml(item.appMotherEn) + "</td>" +
-                    "<td>" + escapeHtml(item.appSpouseBn || "-") + (item.appSpouseEn ? " / " + escapeHtml(item.appSpouseEn) : "") + "</td>" +
+                    "<td>" + escapeHtml(item.appFatherBn) + "</td>" +
+                    "<td>" + escapeHtml(item.appFatherEn) + "</td>" +
+                    "<td>" + escapeHtml(item.appMotherBn) + "</td>" +
+                    "<td>" + escapeHtml(item.appMotherEn) + "</td>" +
+                    "<td>" + escapeHtml(item.appSpouseBn || "-") + "</td>" +
+                    "<td>" + escapeHtml(item.appSpouseEn || "-") + "</td>" +
                     "<td>" + escapeHtml(item.appNid) + "</td>" +
                     "<td>" + escapeHtml(item.appDob) + "</td>" +
                     "<td>" + escapeHtml(item.appMobile) + "</td>" +
                     "<td>" + escapeHtml(item.appTin || "-") + "</td>" +
                     "<td>" + escapeHtml(item.appEmail || "-") + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressMultilineHtml(item.appPresentAddress) + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressMultilineHtml(item.appPermanentAddress) + "</td>" +
-                    "<td>" + escapeHtml(item.nomNameBn) + " / " + escapeHtml(item.nomNameEn) + "</td>" +
-                    "<td>পিতা: " + escapeHtml(item.nomFatherBn) + " / মাতা: " + escapeHtml(item.nomMotherBn) + "</td>" +
+                    '<td class="addr-multiline">' + formatAddressThreeFourLinesHtml(presBn) + "</td>" +
+                    '<td class="addr-multiline">' + formatAddressThreeFourLinesHtml(presEn) + "</td>" +
+                    '<td class="addr-multiline">' + formatAddressThreeFourLinesHtml(permBn) + "</td>" +
+                    '<td class="addr-multiline">' + formatAddressThreeFourLinesHtml(permEn) + "</td>" +
+                    "<td>" + escapeHtml(item.nomNameBn) + "</td>" +
+                    "<td>" + escapeHtml(item.nomNameEn) + "</td>" +
+                    "<td>" + escapeHtml(item.nomFatherBn) + "</td>" +
+                    "<td>" + escapeHtml(item.nomFatherEn || "-") + "</td>" +
+                    "<td>" + escapeHtml(item.nomMotherBn) + "</td>" +
+                    "<td>" + escapeHtml(item.nomMotherEn || "-") + "</td>" +
                     "<td>" + escapeHtml(item.nomRelation) + "</td>" +
                     "<td>NID: " + escapeHtml(item.nomNid) + "<br>Mobile: " + escapeHtml(item.nomMobile || "-") + "<br>Email: " + escapeHtml(item.nomEmail || "-") + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressMultilineHtml(item.nomAddress) + "</td>" +
+                    '<td class="addr-multiline">' + formatAddressThreeFourLinesHtml(nomBn) + "</td>" +
+                    '<td class="addr-multiline">' + formatAddressThreeFourLinesHtml(nomEn) + "</td>" +
                     '<td class="doc-cell"></td>';
 
                 var docCell = tr.querySelector(".doc-cell");
@@ -2534,7 +2635,7 @@
 
         function loadShareholdersSheet() {
             var tbody = document.getElementById("sheetBody");
-            tbody.innerHTML = '<tr><td colspan="25" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="35" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>';
 
             var localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
             drawSheetRows(localList);
@@ -2661,20 +2762,14 @@
             var lotNum = cleanLotNumber(v("lotCount"));
             var rawShares = lotNum * 500;
 
-            var presAddrStr = composeBilingualAddress(
-                v("appPresDetBn"), v("appPresUpzBn"), v("appPresDistBn"), v("appPresDivBn"),
-                v("appPresDetEn"), v("appPresUpzEn"), v("appPresDistEn"), v("appPresDivEn")
-            );
+            var presAddrBn = composeSingleLangAddress(v("appPresDetBn"), v("appPresUpzBn"), v("appPresDistBn"), v("appPresDivBn"));
+            var presAddrEn = composeSingleLangAddress(v("appPresDetEn"), v("appPresUpzEn"), v("appPresDistEn"), v("appPresDivEn"));
 
-            var permAddrStr = composeBilingualAddress(
-                v("appPermDetBn"), v("appPermUpzBn"), v("appPermDistBn"), v("appPermDivBn"),
-                v("appPermDetEn"), v("appPermUpzEn"), v("appPermDistEn"), v("appPermDivEn")
-            );
+            var permAddrBn = composeSingleLangAddress(v("appPermDetBn"), v("appPermUpzBn"), v("appPermDistBn"), v("appPermDivBn"));
+            var permAddrEn = composeSingleLangAddress(v("appPermDetEn"), v("appPermUpzEn"), v("appPermDistEn"), v("appPermDivEn"));
 
-            var nomAddrStr = composeBilingualAddress(
-                v("nomDetBn"), v("nomUpzBn"), v("nomDistBn"), v("nomDivBn"),
-                v("nomDetEn"), v("nomUpzEn"), v("nomDistEn"), v("nomDivEn")
-            );
+            var nomAddrBn = composeSingleLangAddress(v("nomDetBn"), v("nomUpzBn"), v("nomDistBn"), v("nomDivBn"));
+            var nomAddrEn = composeSingleLangAddress(v("nomDetEn"), v("nomUpzEn"), v("nomDistEn"), v("nomDivEn"));
 
             var record = {
                 formNo: toBn(v("formNo")),
@@ -2697,8 +2792,12 @@
                 appMobile: toEn(v("appMobile")),
                 appTin: toEn(v("appTin")),
                 appEmail: v("appEmail"),
-                appPresentAddress: presAddrStr,
-                appPermanentAddress: permAddrStr,
+                appPresentAddressBn: presAddrBn,
+                appPresentAddressEn: presAddrEn,
+                appPermanentAddressBn: permAddrBn,
+                appPermanentAddressEn: permAddrEn,
+                appPresentAddress: presAddrBn + " | " + presAddrEn,
+                appPermanentAddress: permAddrBn + " | " + permAddrEn,
 
                 nomNameBn: v("nomNameBn"),
                 nomNameEn: v("nomNameEn"),
@@ -2712,7 +2811,9 @@
                 nomNid: toEn(v("nomNid")),
                 nomMobile: toEn(v("nomMobile")),
                 nomEmail: v("nomEmail"),
-                nomAddress: nomAddrStr,
+                nomAddressBn: nomAddrBn,
+                nomAddressEn: nomAddrEn,
+                nomAddress: nomAddrBn + " | " + nomAddrEn,
 
                 docs: {
                     appPhotoImg: uploadedDocs.appPhotoImg,
@@ -2798,7 +2899,7 @@
                 var cells = tr.querySelectorAll("th, td");
                 var rowArr = [];
                 for (var i = 0; i < cells.length - 1; i++) {
-                    var txt = cells[i].innerText.replace(/\n+/g, " ").replace(/"/g, '""').trim();
+                    var txt = cells[i].innerText.replace(/\n+/g, ", ").replace(/"/g, '""').trim();
                     rowArr.push('"' + txt + '"');
                 }
                 lines.push(rowArr.join(","));
@@ -2827,7 +2928,18 @@
         });
 
         document.getElementById("printFormBtn").addEventListener("click", function () {
+            document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
+            if (document.getElementById("preview-page-view").style.display !== "none") {
+                document.body.classList.add("printing-preview");
+            } else if (document.getElementById("sheet-view").style.display !== "none") {
+                document.body.classList.add("printing-sheet");
+            } else {
+                document.body.classList.add("printing-entry");
+            }
             window.print();
+            setTimeout(function () {
+                document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
+            }, 300);
         });
 
         restoreDraftFromStorage();
