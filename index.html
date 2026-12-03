@@ -199,10 +199,10 @@
 
         .sheet-page-container {
             width: 216mm;
-            min-height: 356mm;
+            min-height: 344mm;
             margin: 0 auto;
             background: #fff;
-            padding: 8mm 9.5mm;
+            padding: 7mm 9mm;
             box-shadow: 0 6px 24px rgba(15, 41, 74, 0.14);
             border: 1px solid #cbd5e1;
             border-radius: 4px;
@@ -213,16 +213,16 @@
 
         .sheet-page-container.size-a4 {
             width: 210mm;
-            min-height: 297mm;
-            padding: 6.5mm 8.5mm;
+            min-height: 286mm;
+            padding: 6mm 8mm;
         }
 
         .form-top-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            padding-bottom: 4px;
-            margin-bottom: 6px;
+            padding-bottom: 3px;
+            margin-bottom: 5px;
             gap: 10px;
         }
 
@@ -423,7 +423,7 @@
             font-size: 13px;
             font-weight: 700;
             border-radius: 4px;
-            margin: 6px 0 5px 0;
+            margin: 5px 0 4px 0;
             line-height: 1.3;
         }
 
@@ -431,7 +431,7 @@
             border: 1px solid #cbd5e1;
             background: #f8fafc;
             border-radius: 5px;
-            padding: 6px 8px;
+            padding: 5px 8px;
             margin-bottom: 5px;
         }
 
@@ -502,7 +502,7 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 5px 10px;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             align-items: start;
         }
 
@@ -603,19 +603,19 @@
             gap: 7px;
             background: #fffbeb;
             border: 1px solid #fcd34d;
-            padding: 6px 8px;
+            padding: 5px 8px;
             border-radius: 5px;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 600;
-            line-height: 1.3;
-            margin-top: 6px;
+            line-height: 1.28;
+            margin-top: 4px;
         }
 
         .signature-row {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-top: 16px;
+            margin-top: 12px;
             gap: 10px;
         }
 
@@ -628,7 +628,7 @@
         }
 
         .sig-img-wrap {
-            height: 36px;
+            height: 32px;
             display: flex;
             align-items: flex-end;
             justify-content: center;
@@ -636,7 +636,7 @@
         }
 
         .sig-img-wrap img {
-            max-height: 34px;
+            max-height: 30px;
             max-width: 145px;
             object-fit: contain;
             display: none;
@@ -645,7 +645,7 @@
         .sig-line-label {
             border-top: 1px solid #334155;
             padding: 2px 8px 0 8px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             color: #0f172a;
             line-height: 1.25;
@@ -778,11 +778,11 @@
             background: #fff;
             border: 1px solid #94a3b8;
             border-radius: 4px;
-            padding: 4px 8px;
-            font-size: 12.5px;
+            padding: 3px 7px;
+            font-size: 12px;
             font-weight: 700;
             color: #0f172a;
-            min-height: 28px;
+            min-height: 25px;
             display: flex;
             align-items: center;
         }
@@ -795,32 +795,32 @@
         }
 
         .psf-field-label {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             color: #0f172a;
-            flex: 0 0 112px;
-            padding-top: 3px;
-            line-height: 1.25;
+            flex: 0 0 110px;
+            padding-top: 2px;
+            line-height: 1.22;
             white-space: nowrap;
         }
 
         .psf-field-box {
             flex: 1;
             min-width: 0;
-            padding: 3px 7px;
-            font-size: 12.5px;
+            padding: 2.5px 6px;
+            font-size: 12px;
             font-weight: 500;
-            line-height: 1.3;
+            line-height: 1.25;
             border: 1px solid #cbd5e1;
             border-radius: 4px;
             background: #fff;
             color: #0f172a;
-            min-height: 26px;
+            min-height: 23px;
             white-space: pre-wrap;
         }
 
         .psf-field-box.multiline {
-            min-height: 36px;
+            min-height: 30px;
         }
 
         .preview-submit-wrap {
@@ -993,9 +993,9 @@
 
         #shareholderTable td.address-wide-cell {
             white-space: normal;
-            min-width: 460px;
-            max-width: 640px;
-            line-height: 1.55;
+            min-width: 480px;
+            max-width: 680px;
+            line-height: 1.58;
             padding: 8px 14px;
         }
 
@@ -1020,7 +1020,7 @@
 
         .contact-wide-cell .sheet-line-row,
         .code-folio-cell .sheet-line-row {
-            white-space: nowrap;
+            white: nowrap;
         }
 
         .sheet-line-row:last-child {
@@ -1032,9 +1032,14 @@
             color: var(--primary);
         }
 
-        .ward-keep-together {
+        .addr-keep-unit {
             display: inline-block;
             white-space: nowrap;
+        }
+
+        .addr-line-break {
+            display: block;
+            margin-top: 2px;
         }
 
         #shareholderTable th,
@@ -1155,11 +1160,11 @@
 
         .single-form-paper {
             width: 100%;
-            min-height: 356mm;
+            min-height: 344mm;
             background: #fff;
             border: 1.5px solid var(--primary);
             border-radius: 4px;
-            padding: 8mm 9.5mm;
+            padding: 7mm 9mm;
             box-shadow: 0 4px 16px rgba(15, 41, 74, 0.16);
             display: flex;
             flex-direction: column;
@@ -1221,7 +1226,7 @@
 
         @page {
             size: auto portrait;
-            margin: 4mm 3mm 4mm 3mm;
+            margin: 3.5mm 3mm 3.5mm 3mm;
         }
 
         @media print {
@@ -1231,8 +1236,8 @@
                 color: #000000 !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                font-size: 11px !important;
-                line-height: 1.24 !important;
+                font-size: 10.2px !important;
+                line-height: 1.18 !important;
             }
             .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print, #completed-view {
                 display: none !important;
@@ -1250,12 +1255,12 @@
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 width: 100% !important;
-                min-height: calc(100vh - 2mm) !important;
+                min-height: auto !important;
                 height: auto !important;
                 overflow: visible !important;
                 box-shadow: none !important;
                 border: none !important;
-                padding: 4.5mm 2.5mm 2mm 2.5mm !important;
+                padding: 3mm 2mm 1mm 2mm !important;
                 margin: 0 !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
@@ -1266,60 +1271,64 @@
                 width: 100% !important;
                 box-shadow: none !important;
                 border: none !important;
-                padding: 3mm 2mm !important;
+                padding: 2.5mm 2mm !important;
                 margin: 0 !important;
             }
 
             .print-style-form-wrap {
-                flex: 1 1 auto !important;
                 display: flex !important;
                 flex-direction: column !important;
-                justify-content: space-between !important;
-                min-height: 100% !important;
+                justify-content: flex-start !important;
+                width: 100% !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
             }
 
             .form-top-header {
-                margin-top: 2mm !important;
-                margin-bottom: 3.5px !important;
-                padding-top: 1.5mm !important;
-                padding-bottom: 2px !important;
+                margin-top: 1.5mm !important;
+                margin-bottom: 2.5px !important;
+                padding-top: 1mm !important;
+                padding-bottom: 1.5px !important;
             }
             .header-side-spacer {
-                width: 128px !important;
+                width: 116px !important;
+            }
+            .header-center {
+                padding-top: 2px !important;
             }
             .company-name {
                 display: inline-block !important;
-                font-size: 18px !important;
+                font-size: 16.5px !important;
                 color: #000000 !important;
-                border-bottom: 2px solid #000000 !important;
+                border-bottom: 1.8px solid #000000 !important;
             }
             .photo-slot {
-                width: 60px !important;
-                height: 74px !important;
+                width: 54px !important;
+                height: 66px !important;
                 border-color: #000000 !important;
             }
             .num-serial-line, .share-calc-strip {
-                padding: 3.5px 7px !important;
-                margin-bottom: 4.5px !important;
+                padding: 2.5px 6px !important;
+                margin-bottom: 3px !important;
                 border-color: #000000 !important;
             }
             .section-title {
-                font-size: 11.5px !important;
-                padding: 3px 8px !important;
-                margin: 4.5px 0 3.5px 0 !important;
+                font-size: 10.5px !important;
+                padding: 2px 7px !important;
+                margin: 3px 0 2.5px 0 !important;
                 background: #0f294a !important;
                 color: #ffffff !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
             .address-sub-box {
-                padding: 4.5px 7px !important;
-                margin-bottom: 4.5px !important;
+                padding: 3px 6px !important;
+                margin-bottom: 3px !important;
                 border-color: #334155 !important;
             }
             .two-col-rows {
-                gap: 4px 8px !important;
-                margin-bottom: 2px !important;
+                gap: 2.5px 7px !important;
+                margin-bottom: 1.5px !important;
             }
             .inline-field label,
             .inline-field input,
@@ -1328,8 +1337,8 @@
             .psf-field-box,
             .psf-calc-box,
             .agreement-box {
-                font-size: 11px !important;
-                line-height: 1.24 !important;
+                font-size: 10px !important;
+                line-height: 1.16 !important;
                 color: #000000 !important;
                 font-weight: 600 !important;
             }
@@ -1337,35 +1346,37 @@
             .inline-field textarea,
             .psf-field-box,
             .psf-calc-box {
-                padding: 2.5px 6px !important;
-                min-height: 21px !important;
+                padding: 1.8px 5px !important;
+                min-height: 18px !important;
                 border: 1px solid #334155 !important;
                 border-radius: 3px !important;
                 background: #fff !important;
             }
             .psf-field-box.multiline {
-                min-height: 30px !important;
+                min-height: 24px !important;
             }
             .agreement-box {
-                padding: 4.5px 8px !important;
-                margin-top: 5px !important;
+                padding: 3px 7px !important;
+                margin-top: 3.5px !important;
                 border-color: #334155 !important;
             }
             .signature-row {
-                margin-top: 12px !important;
-                margin-bottom: 1.5mm !important;
-                padding-bottom: 1mm !important;
+                margin-top: 8px !important;
+                margin-bottom: 0 !important;
+                padding-bottom: 0 !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
             }
             .sig-img-wrap {
-                height: 34px !important;
+                height: 26px !important;
             }
             .sig-img-wrap img {
-                max-height: 32px !important;
-                max-width: 145px !important;
+                max-height: 24px !important;
+                max-width: 135px !important;
             }
             .sig-line-label {
-                font-size: 11px !important;
-                border-top: 1.2px solid #000000 !important;
+                font-size: 10px !important;
+                border-top: 1px solid #000000 !important;
                 color: #000000 !important;
             }
         }
@@ -2132,8 +2143,8 @@
             }
         }
 
-        var STORAGE_KEY = "eltron_shareholders_v23";
-        var DRAFT_KEY = "eltron_share_form_draft_v7";
+        var STORAGE_KEY = "eltron_shareholders_v24";
+        var DRAFT_KEY = "eltron_share_form_draft_v8";
         var ADMIN_USERS_KEY = "eltron_admin_accounts_v1";
         var ADMIN_SESSION_KEY = "eltron_admin_session_v1";
         var SECRET_ADMIN_PARAM = "eltron_master";
@@ -2307,11 +2318,37 @@
                 .replace(/"/g, "&quot;");
         }
 
-        function formatWardTogetherHtml(rawText) {
-            var escaped = escapeHtml(rawText || "-");
-            escaped = escaped.replace(/(ওয়ার্ড\s*(?:নং|নম্বর)?\s*[:\-]?\s*[০-৯0-9]+)/gi, '<span class="ward-keep-together">$1</span>');
-            escaped = escaped.replace(/(ward\s*(?:no\.?|number)?\s*[:\-]?\s*[0-9০-৯]+)/gi, '<span class="ward-keep-together">$1</span>');
-            return escaped;
+        function formatAddressDetailSmartHtml(rawText) {
+            var txt = String(rawText || "-").trim();
+            if (!txt || txt === "-") return "-";
+
+            var splitMatch = txt.match(/^(.*?(?:কেয়ারবিল\s*প্রপার|কেয়ার\s*বিল\s*প্রপার|kaiarbil\s*proper|proper))\s*,?\s*(.+)$/i);
+            var line1 = txt;
+            var line2 = "";
+
+            if (splitMatch && splitMatch[2] && splitMatch[2].trim() !== "") {
+                line1 = splitMatch[1].trim();
+                line2 = splitMatch[2].trim();
+            }
+
+            function wrapKeepUnits(segment) {
+                var esc = escapeHtml(segment);
+                esc = esc.replace(/(ওয়ার্ড\s*(?:নং|নম্বর)?\s*[:\-]?\s*[০-৯0-9]+)/gi, '<span class="addr-keep-unit">$1</span>');
+                esc = esc.replace(/(ward\s*(?:no\.?|number)?\s*[:\-]?\s*[0-9০-৯]+)/gi, '<span class="addr-keep-unit">$1</span>');
+                esc = esc.replace(/(ব্লক\s*[:\-]?\s*[A-Za-zঅ-হ০-৯0-9]+)/gi, '<span class="addr-keep-unit">$1</span>');
+                esc = esc.replace(/(block\s*[:\-]?\s*[A-Za-z0-9০-৯]+)/gi, '<span class="addr-keep-unit">$1</span>');
+                esc = esc.replace(/(রোড\s*(?:নং|নম্বর)?\s*[:\-]?\s*[A-Za-z0-9০-৯\-]+)/gi, '<span class="addr-keep-unit">$1</span>');
+                esc = esc.replace(/(road\s*(?:no\.?|number)?\s*[:\-]?\s*[A-Za-z0-9\-]+)/gi, '<span class="addr-keep-unit">$1</span>');
+                esc = esc.replace(/(হোল্ডিং\s*(?:নং|নম্বর)?\s*[:\-]?\s*[A-Za-z0-9০-৯\-]+)/gi, '<span class="addr-keep-unit">$1</span>');
+                esc = esc.replace(/(holding\s*(?:no\.?|number)?\s*[:\-]?\s*[A-Za-z0-9\-]+)/gi, '<span class="addr-keep-unit">$1</span>');
+                return esc;
+            }
+
+            var html1 = wrapKeepUnits(line1);
+            if (line2) {
+                return '<span class="addr-keep-unit">' + html1 + '</span><span class="addr-line-break">' + wrapKeepUnits(line2) + '</span>';
+            }
+            return html1;
         }
 
         function buildSheetLine(label, value) {
@@ -2589,37 +2626,18 @@
             return splitLegacyAddressParts(resolveNomAddrEn(item));
         }
 
-        function composeDetailedAddressBn(item, type) {
-            var a = getAddressFieldsBn(item, type);
-            return [
-                "বিভাগ: " + a.div + " | জেলা: " + a.dist,
-                "উপজেলা / সিটি কর্পোরেশন: " + a.upz,
-                "বিস্তারিত ঠিকানা: " + a.det
-            ];
-        }
+        function renderAddressColumnHtml(item, type, lang) {
+            var a = (lang === "en") ? getAddressFieldsEn(item, type) : getAddressFieldsBn(item, type);
+            var lDiv = (lang === "en") ? "Division" : "বিভাগ";
+            var lDist = (lang === "en") ? "District" : "জেলা";
+            var lUpz = (lang === "en") ? "Upazila / City Corp." : "উপজেলা / সিটি কর্পোরেশন";
+            var lDet = (lang === "en") ? "Detail Address" : "বিস্তারিত ঠিকানা";
 
-        function composeDetailedAddressEn(item, type) {
-            var a = getAddressFieldsEn(item, type);
-            return [
-                "Division: " + a.div + " | District: " + a.dist,
-                "Upazila / City Corp.: " + a.upz,
-                "Detail Address: " + a.det
-            ];
-        }
-
-        function renderStackedLinesHtml(linesArr) {
-            var clean = (linesArr || []).filter(function (ln) { return ln && String(ln).trim() !== ""; });
-            if (clean.length === 0) return "-";
-            return clean.map(function (ln) {
-                var str = String(ln);
-                var idx = str.indexOf(":");
-                if (idx !== -1) {
-                    var k = str.slice(0, idx + 1);
-                    var val = str.slice(idx + 1).trim();
-                    return '<span class="sheet-line-row"><span class="sheet-line-label">' + escapeHtml(k) + '</span> ' + formatWardTogetherHtml(val || "-") + '</span>';
-                }
-                return '<span class="sheet-line-row">' + formatWardTogetherHtml(str) + '</span>';
-            }).join("");
+            return (
+                '<span class="sheet-line-row"><span class="sheet-line-label">' + lDiv + ':</span> ' + escapeHtml(a.div) + ' | <span class="sheet-line-label">' + lDist + ':</span> ' + escapeHtml(a.dist) + '</span>' +
+                '<span class="sheet-line-row"><span class="sheet-line-label">' + lUpz + ':</span> ' + escapeHtml(a.upz) + '</span>' +
+                '<span class="sheet-line-row"><span class="sheet-line-label">' + lDet + ':</span> ' + formatAddressDetailSmartHtml(a.det) + '</span>'
+            );
         }
 
         var permPairs = [
@@ -3147,10 +3165,10 @@
                 ? '<img src="' + item.docs.nomPhotoImg + '" style="display:block;width:100%;height:100%;object-fit:cover;">'
                 : '<span>Nominee Photo</span>';
             var appSig = (item.docs && item.docs.appSigImg)
-                ? '<img src="' + item.docs.appSigImg + '" style="display:block;max-height:32px;max-width:145px;object-fit:contain;">'
+                ? '<img src="' + item.docs.appSigImg + '" style="display:block;max-height:24px;max-width:135px;object-fit:contain;">'
                 : '';
             var nomSig = (item.docs && item.docs.nomSigImg)
-                ? '<img src="' + item.docs.nomSigImg + '" style="display:block;max-height:32px;max-width:145px;object-fit:contain;">'
+                ? '<img src="' + item.docs.nomSigImg + '" style="display:block;max-height:24px;max-width:135px;object-fit:contain;">'
                 : '';
 
             var presBn = getAddressFieldsBn(item, "pres");
@@ -3650,37 +3668,37 @@
                 "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>ELTRON_Form_" + escapeHtml(toBn(item.formNo)) + "</title>" +
                 "<link href='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap' rel='stylesheet'>" +
                 "<style>" +
-                "@page{size:" + sz + " portrait;margin:4mm 3mm 4mm 3mm;}" +
+                "@page{size:" + sz + " portrait;margin:3.5mm 3mm 3.5mm 3mm;}" +
                 "*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Bengali','Inter',sans-serif;}" +
-                "html,body{background:#fff;color:#000000;font-size:11px;line-height:1.24;padding:3mm 2mm 1mm 2mm;}" +
-                ".print-style-form-wrap{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100vh - 5mm);page-break-inside:avoid;}" +
-                ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;padding-top:1.5mm;margin-bottom:3.5px;gap:8px;}" +
-                ".header-side-spacer{width:128px;flex-shrink:0;}" +
-                ".header-center{flex:1;text-align:center;padding-top:3px;}" +
-                ".company-name{display:inline-block;font-size:18px;font-weight:700;color:#000000;border-bottom:2px solid #000000;padding-bottom:1px;}" +
+                "html,body{background:#fff;color:#000000;font-size:10.2px;line-height:1.18;padding:2.5mm 2mm 1mm 2mm;}" +
+                ".print-style-form-wrap{display:flex;flex-direction:column;justify-content:flex-start;width:100%;page-break-inside:avoid;break-inside:avoid;}" +
+                ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;padding-top:1mm;margin-bottom:2.5px;gap:8px;}" +
+                ".header-side-spacer{width:116px;flex-shrink:0;}" +
+                ".header-center{flex:1;text-align:center;padding-top:2px;}" +
+                ".company-name{display:inline-block;font-size:16.5px;font-weight:700;color:#000000;border-bottom:1.8px solid #000000;padding-bottom:1px;}" +
                 ".header-photos-box{display:flex;gap:6px;flex-shrink:0;}" +
-                ".photo-slot{width:60px;height:74px;border:1.5px solid #000000;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;overflow:hidden;text-align:center;}" +
-                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.5px solid #000000;padding:3.5px 7px;border-radius:4px;margin-bottom:4.5px;gap:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
+                ".photo-slot{width:54px;height:66px;border:1.5px solid #000000;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;overflow:hidden;text-align:center;}" +
+                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.5px solid #000000;padding:2.5px 6px;border-radius:4px;margin-bottom:3px;gap:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
                 ".inline-num-group{display:flex;align-items:center;gap:5px;}" +
                 ".inline-num-group label{font-weight:700;color:#000000;white-space:nowrap;}" +
-                ".form-no-auto,.sh-number-auto-display{padding:2.5px 6px;font-weight:700;background:#e2e8f0;border:1px solid #334155;border-radius:3px;color:#000000;min-width:56px;text-align:center;}" +
-                ".share-calc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f8fafc;border:1.5px solid #000000;padding:3.5px 7px;border-radius:4px;margin-bottom:4.5px;}" +
-                ".psf-calc-box{background:#fff;border:1px solid #334155;border-radius:3px;padding:2.5px 6px;font-weight:700;color:#000000;}" +
-                ".section-title{background:#0f294a;color:#ffffff;padding:3px 8px;font-weight:700;border-radius:3px;margin:4.5px 0 3.5px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
-                ".address-sub-box{border:1px solid #334155;background:#f8fafc;border-radius:4px;padding:4.5px 7px;margin-bottom:4.5px;}" +
-                ".address-dual-header{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 8px;border-bottom:1px solid #334155;padding-bottom:2px;margin-bottom:3px;font-weight:700;color:#000000;}" +
+                ".form-no-auto,.sh-number-auto-display{padding:2px 6px;font-weight:700;background:#e2e8f0;border:1px solid #334155;border-radius:3px;color:#000000;min-width:54px;text-align:center;}" +
+                ".share-calc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f8fafc;border:1.5px solid #000000;padding:2.5px 6px;border-radius:4px;margin-bottom:3px;}" +
+                ".psf-calc-box{background:#fff;border:1px solid #334155;border-radius:3px;padding:2px 5px;font-weight:700;color:#000000;}" +
+                ".section-title{background:#0f294a;color:#ffffff;padding:2px 7px;font-weight:700;border-radius:3px;margin:3px 0 2.5px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
+                ".address-sub-box{border:1px solid #334155;background:#f8fafc;border-radius:4px;padding:3px 6px;margin-bottom:3px;}" +
+                ".address-dual-header{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 7px;border-bottom:1px solid #334155;padding-bottom:1.5px;margin-bottom:2.5px;font-weight:700;color:#000000;}" +
                 ".addr-col-head-right{padding-left:29%;}" +
-                ".two-col-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 8px;margin-bottom:2px;}" +
+                ".two-col-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5px 7px;margin-bottom:1.5px;}" +
                 ".psf-field-row{display:flex;align-items:flex-start;gap:5px;min-width:0;}" +
-                ".psf-field-label{font-weight:700;flex:0 0 106px;padding-top:2px;white-space:nowrap;color:#000000;}" +
-                ".psf-field-box{flex:1;padding:2.5px 6px;border:1px solid #334155;border-radius:3px;background:#fff;min-height:21px;white-space:pre-wrap;color:#000000;font-weight:600;}" +
-                ".psf-field-box.multiline{min-height:30px;}" +
-                ".agreement-box{background:#fffbeb;border:1px solid #334155;padding:4.5px 8px;border-radius:3px;font-weight:700;margin-top:5px;color:#000000;}" +
-                ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;padding-bottom:1mm;}" +
-                ".sig-item{display:flex;flex-direction:column;align-items:center;min-width:140px;}" +
-                ".sig-img-wrap{height:34px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
-                ".sig-img-wrap img{max-height:32px;max-width:145px;object-fit:contain;}" +
-                ".sig-line-label{border-top:1.2px solid #000000;padding:2px 8px 0 8px;font-weight:700;white-space:nowrap;color:#000000;}" +
+                ".psf-field-label{font-weight:700;flex:0 0 102px;padding-top:1.5px;white-space:nowrap;color:#000000;}" +
+                ".psf-field-box{flex:1;padding:1.8px 5px;border:1px solid #334155;border-radius:3px;background:#fff;min-height:18px;white-space:pre-wrap;color:#000000;font-weight:600;}" +
+                ".psf-field-box.multiline{min-height:24px;}" +
+                ".agreement-box{background:#fffbeb;border:1px solid #334155;padding:3px 7px;border-radius:3px;font-weight:700;margin-top:3.5px;color:#000000;}" +
+                ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px;padding-bottom:0;page-break-inside:avoid;break-inside:avoid;}" +
+                ".sig-item{display:flex;flex-direction:column;align-items:center;min-width:135px;}" +
+                ".sig-img-wrap{height:26px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
+                ".sig-img-wrap img{max-height:24px;max-width:135px;object-fit:contain;}" +
+                ".sig-line-label{border-top:1px solid #000000;padding:1.5px 8px 0 8px;font-weight:700;white-space:nowrap;color:#000000;}" +
                 "body.lang-bn .only-en-field,body.lang-bn .addr-col-head-right{display:none!important;}" +
                 "body.lang-en .only-bn-field,body.lang-en .addr-col-head-left{display:none!important;}" +
                 "body.lang-bn .two-col-rows,body.lang-en .two-col-rows,body.lang-bn .address-dual-header,body.lang-en .address-dual-header{grid-template-columns:1fr!important;}" +
@@ -3961,15 +3979,15 @@
                     '<td class="stacked-cell">' + appNamesBnHtml + "</td>" +
                     '<td class="stacked-cell">' + appNamesEnHtml + "</td>" +
                     '<td class="contact-wide-cell">' + appContactHtml + "</td>" +
-                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "pres")) + "</td>" +
-                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "pres")) + "</td>" +
-                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "perm")) + "</td>" +
-                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "perm")) + "</td>" +
+                    '<td class="address-wide-cell">' + renderAddressColumnHtml(item, "pres", "bn") + "</td>" +
+                    '<td class="address-wide-cell">' + renderAddressColumnHtml(item, "pres", "en") + "</td>" +
+                    '<td class="address-wide-cell">' + renderAddressColumnHtml(item, "perm", "bn") + "</td>" +
+                    '<td class="address-wide-cell">' + renderAddressColumnHtml(item, "perm", "en") + "</td>" +
                     '<td class="stacked-cell">' + nomNamesBnHtml + "</td>" +
                     '<td class="stacked-cell">' + nomNamesEnHtml + "</td>" +
                     '<td class="contact-wide-cell">' + nomContactHtml + "</td>" +
-                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "nom")) + "</td>" +
-                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "nom")) + "</td>" +
+                    '<td class="address-wide-cell">' + renderAddressColumnHtml(item, "nom", "bn") + "</td>" +
+                    '<td class="address-wide-cell">' + renderAddressColumnHtml(item, "nom", "en") + "</td>" +
                     '<td class="doc-cell"></td>';
 
                 var docCell = tr.querySelector(".doc-cell");
