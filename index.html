@@ -28,7 +28,7 @@
             color: #1e293b;
             padding: 10px 14px 28px 14px;
             font-size: 14px;
-            line-height: 1.4;
+            line-height: 1.35;
         }
 
         body:not(.secret-admin-mode) .secret-admin-only {
@@ -188,7 +188,7 @@
             min-height: 356mm;
             margin: 0 auto;
             background: #fff;
-            padding: 8mm 10mm;
+            padding: 7mm 9.5mm;
             box-shadow: 0 6px 24px rgba(15, 41, 74, 0.14);
             border: 1px solid #cbd5e1;
             border-radius: 4px;
@@ -200,15 +200,15 @@
         .sheet-page-container.size-a4 {
             width: 210mm;
             min-height: 297mm;
-            padding: 7mm 9.5mm;
+            padding: 6mm 8.5mm;
         }
 
         .form-top-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            padding-bottom: 4px;
-            margin-bottom: 6px;
+            padding-bottom: 3px;
+            margin-bottom: 5px;
             gap: 10px;
         }
 
@@ -224,25 +224,25 @@
 
         .company-name {
             display: inline-block;
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 700;
             color: var(--primary);
             text-transform: uppercase;
-            line-height: 1.2;
-            padding-bottom: 3px;
+            line-height: 1.15;
+            padding-bottom: 2px;
             border-bottom: 2px solid var(--primary);
         }
 
         .header-photos-box {
             display: flex;
-            gap: 7px;
+            gap: 6px;
             flex-shrink: 0;
             align-items: flex-start;
         }
 
         .photo-slot {
-            width: 60px;
-            height: 70px;
+            width: 58px;
+            height: 68px;
             border: 1px solid #64748b;
             border-radius: 4px;
             display: flex;
@@ -265,43 +265,53 @@
             display: none;
         }
 
+        /* Top bar: Form No (left), Shareholder No (middle), RJSC Folio No (far right corner) */
         .num-serial-line {
             display: flex;
             justify-content: space-between;
             align-items: center;
             background: #eef2ff;
             border: 1.5px solid var(--primary);
-            padding: 6px 10px;
+            padding: 5px 10px;
             border-radius: 5px;
-            margin-bottom: 7px;
-            gap: 12px;
+            margin-bottom: 6px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .inline-num-group {
             display: flex;
             align-items: center;
-            gap: 8px;
-            flex: 1;
-            min-width: 180px;
+            gap: 6px;
         }
 
         .inline-num-group.form-no-group {
             flex: 0 0 auto;
-            min-width: auto;
+        }
+
+        .inline-num-group.sh-mid-group {
+            flex: 1 1 auto;
+            justify-content: center;
+            min-width: 190px;
+        }
+
+        .inline-num-group.folio-right-group {
+            flex: 0 0 auto;
+            margin-left: auto;
+            justify-content: flex-end;
         }
 
         .inline-num-group label {
-            font-size: 13.5px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--primary);
             white-space: nowrap;
         }
 
         .form-no-auto {
-            width: 68px;
-            padding: 4px 6px;
-            font-size: 13.5px;
+            width: 58px;
+            padding: 3px 6px;
+            font-size: 12.5px;
             font-weight: 700;
             text-align: center;
             background: #e2e8f0;
@@ -311,11 +321,11 @@
         }
 
         .sh-number-auto-display {
-            min-width: 110px;
-            max-width: 220px;
-            padding: 4px 10px;
-            font-size: 13.5px;
+            width: 112px;
+            padding: 3px 7px;
+            font-size: 12.5px;
             font-weight: 700;
+            text-align: center;
             background: #e2e8f0;
             border: 1px solid #94a3b8;
             border-radius: 4px;
@@ -326,12 +336,12 @@
         .share-calc-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 7px;
+            gap: 6px;
             background: #f8fafc;
             border: 1.5px solid var(--primary);
-            padding: 6px 8px;
+            padding: 5px 8px;
             border-radius: 6px;
-            margin-bottom: 7px;
+            margin-bottom: 6px;
             align-items: center;
         }
 
@@ -348,13 +358,13 @@
             background: #fff;
             border: 1.5px solid var(--secondary);
             border-radius: 4px;
-            padding: 3px 6px;
+            padding: 2px 6px;
             gap: 3px;
-            min-height: 30px;
+            min-height: 28px;
         }
 
         .lot-prefix-fixed {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--primary);
             white-space: nowrap;
@@ -362,11 +372,11 @@
         }
 
         .lot-box-inner input.lot-field {
-            width: 36px;
-            min-width: 28px;
+            width: 34px;
+            min-width: 26px;
             border: none;
             background: transparent;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
             color: #0f172a;
             outline: none;
@@ -374,7 +384,7 @@
         }
 
         .lot-inline-word {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             color: var(--secondary);
             white-space: nowrap;
@@ -382,33 +392,33 @@
 
         .calc-box input.auto-field {
             width: 100%;
-            padding: 3px 7px;
-            font-size: 12.5px;
+            padding: 2px 7px;
+            font-size: 12px;
             font-weight: 700;
             border: 1px solid var(--border);
             border-radius: 4px;
             background: #e2e8f0;
             color: var(--primary);
-            min-height: 30px;
+            min-height: 28px;
         }
 
         .section-title {
             background: var(--primary);
             color: #fff;
-            padding: 4px 10px;
-            font-size: 13.5px;
+            padding: 3px 9px;
+            font-size: 13px;
             font-weight: 700;
             border-radius: 4px;
-            margin: 6px 0 5px 0;
-            line-height: 1.35;
+            margin: 5px 0 4px 0;
+            line-height: 1.3;
         }
 
         .address-sub-box {
             border: 1px solid #cbd5e1;
             background: #f8fafc;
             border-radius: 5px;
-            padding: 6px 8px;
-            margin-bottom: 5px;
+            padding: 5px 8px;
+            margin-bottom: 4px;
         }
 
         .address-dual-header {
@@ -416,13 +426,13 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 4px 10px;
             border-bottom: 1px solid #cbd5e1;
-            padding-bottom: 3px;
-            margin-bottom: 5px;
+            padding-bottom: 2px;
+            margin-bottom: 4px;
             align-items: center;
         }
 
         .addr-col-head-left {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--primary);
             text-align: left;
@@ -430,11 +440,11 @@
         }
 
         .addr-col-head-right {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--primary);
             text-align: left;
-            padding-left: 39.5%;
+            padding-left: 29%;
             white-space: nowrap;
         }
 
@@ -443,8 +453,8 @@
             align-items: center;
             justify-content: flex-start;
             gap: 8px;
-            padding: 2px;
-            margin: 2px 0 4px 0;
+            padding: 1px 2px;
+            margin: 2px 0 3px 0;
         }
 
         .addr-middle-divider::after {
@@ -455,8 +465,8 @@
         }
 
         .same-addr-btn {
-            padding: 3px 10px;
-            font-size: 12px;
+            padding: 2px 9px;
+            font-size: 11.5px;
             font-weight: 700;
             border: 1.5px solid var(--secondary);
             background: #e0f2fe;
@@ -475,15 +485,15 @@
         .two-col-rows {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 5px 10px;
-            margin-bottom: 4px;
+            gap: 4px 10px;
+            margin-bottom: 3px;
             align-items: start;
         }
 
         .inline-field {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 6px;
             min-width: 0;
         }
@@ -493,12 +503,12 @@
         }
 
         .inline-field label {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
             color: #0f172a;
-            flex: 0 0 38%;
+            flex: 0 0 110px;
             padding-top: 2px;
-            line-height: 1.3;
+            line-height: 1.25;
             white-space: nowrap;
         }
 
@@ -506,10 +516,10 @@
         .inline-field textarea {
             flex: 1;
             min-width: 0;
-            padding: 4px 7px;
-            font-size: 13px;
+            padding: 3px 7px;
+            font-size: 12.5px;
             font-weight: 500;
-            line-height: 1.35;
+            line-height: 1.3;
             border: 1px solid var(--border);
             border-radius: 4px;
             background: #fff;
@@ -520,8 +530,8 @@
         .inline-field textarea {
             resize: none;
             overflow: hidden;
-            line-height: 1.35;
-            min-height: 32px;
+            line-height: 1.3;
+            min-height: 28px;
             white-space: pre-wrap;
         }
 
@@ -538,29 +548,37 @@
             padding: 6px 8px;
             border-radius: 5px;
             border: 1px dashed #94a3b8;
-            margin: 6px 0;
+            margin: 5px 0;
         }
 
         .upload-inline {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 6px;
             min-width: 0;
         }
 
         .upload-inline label {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             color: #0f172a;
-            flex: 0 0 38%;
+            flex: 0 0 132px;
             white-space: nowrap;
         }
 
         .upload-inline input[type="file"] {
             flex: 1;
             min-width: 0;
-            font-size: 11.5px;
+            font-size: 11px;
+        }
+
+        .upload-limit-hint {
+            grid-column: 1 / -1;
+            font-size: 11px;
+            font-weight: 600;
+            color: #334155;
+            line-height: 1.35;
         }
 
         .agreement-box {
@@ -569,19 +587,19 @@
             gap: 7px;
             background: #fffbeb;
             border: 1px solid #fcd34d;
-            padding: 6px 9px;
+            padding: 5px 8px;
             border-radius: 5px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 500;
-            line-height: 1.35;
-            margin-top: 6px;
+            line-height: 1.3;
+            margin-top: 5px;
         }
 
         .signature-row {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-top: 18px;
+            margin-top: 14px;
             gap: 10px;
         }
 
@@ -594,24 +612,24 @@
         }
 
         .sig-img-wrap {
-            height: 24px;
+            height: 22px;
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
 
         .sig-img-wrap img {
-            max-height: 22px;
-            max-width: 110px;
+            max-height: 20px;
+            max-width: 105px;
             object-fit: contain;
             display: none;
         }
 
         .sig-line-label {
             border-top: 1px solid #334155;
-            padding: 3px 8px 0 8px;
-            font-size: 12.5px;
+            padding: 2px 8px 0 8px;
+            font-size: 12px;
             font-weight: 700;
             color: #0f172a;
             line-height: 1.25;
@@ -620,7 +638,7 @@
         }
 
         .entry-ok-wrap {
-            margin-top: 12px;
+            margin-top: 10px;
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
@@ -629,10 +647,10 @@
         .btn-ok {
             flex: 1;
             min-width: 180px;
-            padding: 10px;
+            padding: 9px;
             background: var(--primary);
             color: #fff;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 700;
             border: none;
             border-radius: 6px;
@@ -644,10 +662,10 @@
         }
 
         .btn-draft-save {
-            padding: 10px 14px;
+            padding: 9px 14px;
             background: #f59e0b;
             color: #fff;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             border: none;
             border-radius: 6px;
@@ -659,7 +677,7 @@
         }
 
         .btn-draft-clear {
-            padding: 10px 12px;
+            padding: 9px 12px;
             background: #e2e8f0;
             color: #334155;
             font-size: 13px;
@@ -671,11 +689,11 @@
 
         .draft-status-note {
             width: 100%;
-            font-size: 12.5px;
+            font-size: 12px;
             color: #047857;
             font-weight: 600;
             text-align: center;
-            margin-top: 3px;
+            margin-top: 2px;
         }
 
         body.lang-bn .only-en-field,
@@ -716,10 +734,10 @@
             align-items: center;
             background: #dbeafe;
             border: 1px solid #3b82f6;
-            padding: 7px 11px;
+            padding: 6px 10px;
             border-radius: 5px;
-            margin-bottom: 7px;
-            font-size: 13px;
+            margin-bottom: 6px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--primary);
             gap: 8px;
@@ -734,19 +752,19 @@
             border-radius: 4px;
             font-weight: 700;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 12.5px;
         }
 
         .preview-dual-subhead {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 4px 10px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--secondary);
             border-bottom: 1px solid #cbd5e1;
             padding-bottom: 2px;
-            margin: 5px 0 3px 0;
+            margin: 4px 0 2px 0;
         }
 
         .preview-dual-subhead span:first-child {
@@ -755,15 +773,15 @@
 
         .preview-dual-subhead span:last-child {
             text-align: left;
-            padding-left: 120px;
+            padding-left: 110px;
         }
 
         .preview-summary-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 4px 10px;
-            font-size: 12.5px;
-            margin-bottom: 4px;
+            gap: 3px 10px;
+            font-size: 12px;
+            margin-bottom: 3px;
             align-items: start;
         }
 
@@ -771,7 +789,7 @@
             display: flex;
             align-items: flex-start;
             border-bottom: 1px dotted #cbd5e1;
-            padding: 2px 0;
+            padding: 1.5px 0;
             gap: 6px;
             min-width: 0;
         }
@@ -779,7 +797,7 @@
         .preview-key {
             font-weight: 700;
             color: #334155;
-            min-width: 118px;
+            min-width: 106px;
             flex-shrink: 0;
         }
 
@@ -788,7 +806,7 @@
             flex: 1;
             min-width: 0;
             white-space: pre-wrap;
-            line-height: 1.35;
+            line-height: 1.3;
         }
 
         .preview-full-row {
@@ -796,15 +814,15 @@
         }
 
         .preview-submit-wrap {
-            margin-top: 10px;
+            margin-top: 8px;
         }
 
         .btn-final-submit {
             width: 100%;
-            padding: 10px;
+            padding: 9px;
             background: #059669;
             color: #fff;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 700;
             border: none;
             border-radius: 6px;
@@ -896,7 +914,7 @@
         }
 
         .quick-sh-box label {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--primary);
         }
@@ -905,7 +923,7 @@
             padding: 6px 9px;
             border: 1px solid #64748b;
             border-radius: 4px;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
             background: #fff;
         }
@@ -916,7 +934,7 @@
             color: #fff;
             border: none;
             border-radius: 4px;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
         }
@@ -991,6 +1009,7 @@
             font-size: 12px;
             cursor: pointer;
             border: 1px solid #bae6fd;
+            text-decoration: none;
         }
 
         .modal {
@@ -1064,8 +1083,8 @@
         }
 
         @page {
-            size: legal portrait;
-            margin: 4mm 5mm;
+            size: auto portrait;
+            margin: 4mm;
         }
 
         @media print {
@@ -1075,7 +1094,9 @@
                 background: #fff !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                overflow: visible !important;
+                overflow: hidden !important;
+                font-size: 11.5px !important;
+                line-height: 1.2 !important;
             }
             .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print {
                 display: none !important;
@@ -1093,19 +1114,14 @@
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 width: 100% !important;
-                min-height: 344mm !important;
-                height: auto !important;
+                min-height: 0 !important;
+                max-height: 100% !important;
                 box-shadow: none !important;
                 border: none !important;
-                padding: 3mm 4mm !important;
+                padding: 2mm 3mm !important;
                 margin: 0 !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
-            }
-
-            body.printing-entry #entry-view.size-a4,
-            body.printing-preview #preview-page-view.size-a4 {
-                min-height: 285mm !important;
             }
 
             body.printing-sheet #sheet-view {
@@ -1117,46 +1133,61 @@
                 margin: 0 !important;
             }
 
-            .sheet-page-container > form,
-            .sheet-page-container > div:not(.form-top-header):not(.num-serial-line):not(.share-calc-strip):not(.agreement-box):not(.signature-row) {
-                flex: 1 1 auto;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
+            .form-top-header {
+                margin-bottom: 3px !important;
+                padding-bottom: 2px !important;
             }
-
             .company-name {
                 display: inline-block !important;
-                font-size: 23px !important;
-                border-bottom: 2px solid #0f294a !important;
+                font-size: 18px !important;
+                border-bottom: 1.5px solid #0f294a !important;
+            }
+            .photo-slot {
+                width: 48px !important;
+                height: 56px !important;
+            }
+            .num-serial-line, .share-calc-strip {
+                padding: 3px 7px !important;
+                margin-bottom: 4px !important;
             }
             .section-title {
-                font-size: 13.5px !important;
-                padding: 4px 10px !important;
-                margin: 7px 0 5px 0 !important;
+                font-size: 11.5px !important;
+                padding: 2px 8px !important;
+                margin: 3px 0 2px 0 !important;
+            }
+            .address-sub-box {
+                padding: 3px 6px !important;
+                margin-bottom: 3px !important;
             }
             .two-col-rows {
-                flex: 1 1 auto;
-                align-content: space-evenly !important;
-                gap: 6px 10px !important;
+                gap: 2.5px 8px !important;
+                margin-bottom: 2px !important;
             }
             .inline-field label,
             .inline-field input,
             .inline-field textarea,
             .preview-summary-grid,
-            .preview-dual-subhead {
-                font-size: 13px !important;
+            .preview-dual-subhead,
+            .agreement-box {
+                font-size: 11.5px !important;
+                line-height: 1.2 !important;
             }
             .inline-field input,
             .inline-field textarea {
+                padding: 1.5px 5px !important;
+                min-height: 20px !important;
                 border: none !important;
                 border-bottom: 1px dotted #64748b !important;
                 border-radius: 0 !important;
                 background: transparent !important;
             }
+            .agreement-box {
+                padding: 3px 7px !important;
+                margin-top: 3px !important;
+            }
             .signature-row {
-                margin-top: 22px !important;
-                padding-bottom: 3mm !important;
+                margin-top: 8px !important;
+                padding-bottom: 1mm !important;
             }
         }
     </style>
@@ -1209,14 +1240,19 @@
         </div>
 
         <form id="shareApplicationForm" onsubmit="return false;">
+            <!-- Left: Form No | Middle: Shareholder No | Far Right: RJSC Folio No -->
             <div class="num-serial-line">
                 <div class="inline-num-group form-no-group">
-                    <label for="formNo">ফরম নাম্বার</label>
+                    <label for="formNo">ফরম নাম্বার:</label>
                     <input type="text" id="formNo" value="০১" readonly tabindex="-1" class="form-no-auto">
                 </div>
-                <div class="inline-num-group">
+                <div class="inline-num-group sh-mid-group">
                     <label for="shareholderNoInput">শেয়ারহোল্ডার নাম্বার:</label>
                     <input type="text" id="shareholderNoInput" class="sh-number-auto-display" readonly tabindex="-1" value="">
+                </div>
+                <div class="inline-num-group folio-right-group">
+                    <label for="rjscFolioNoInput">আরজেএসসি ফোলিও নাম্বার:</label>
+                    <input type="text" id="rjscFolioNoInput" class="sh-number-auto-display" readonly tabindex="-1" value="">
                 </div>
             </div>
 
@@ -1297,7 +1333,7 @@
                 </div>
 
                 <div class="inline-field" style="grid-column: 1 / -1;">
-                    <label for="appEmail" style="flex: 0 0 18.7%;">Email</label>
+                    <label for="appEmail">Email</label>
                     <input type="email" id="appEmail" placeholder="Optional">
                 </div>
             </div>
@@ -1404,12 +1440,19 @@
                     <input type="file" id="appNidFile" accept="image/*" required>
                 </div>
                 <div class="upload-inline">
-                    <label for="appTinFile">TIN Upload</label>
-                    <input type="file" id="appTinFile" accept="image/*">
+                    <label for="appTinPdfFile">TIN সার্টিফিকেট (PDF)</label>
+                    <input type="file" id="appTinPdfFile" accept="application/pdf,.pdf">
                 </div>
                 <div class="upload-inline">
+                    <label for="appReturnPdfFile">লাস্ট রিটার্ন একনলেজমেন্ট (PDF)</label>
+                    <input type="file" id="appReturnPdfFile" accept="application/pdf,.pdf">
+                </div>
+                <div class="upload-inline" style="grid-column: 1 / -1;">
                     <label for="appSigFile">আবেদনকারীর স্বাক্ষর</label>
                     <input type="file" id="appSigFile" accept="image/*" required>
+                </div>
+                <div class="upload-limit-hint">
+                    * ছবি: ২০০ KB এর কম ও সাইজ ২১০–৪২০ × ২৭০–৫৪০ px | স্বাক্ষর: ২০০ KB এর কম ও সাইজ ১৫০–৩০০ × ৫০–১০০ px | TIN ও Last Return Acknowledgement: শুধু PDF[span_3](start_span)[span_3](end_span)।
                 </div>
             </div>
 
@@ -1529,7 +1572,7 @@
                     <input type="file" id="nomNidFile" accept="image/*" required>
                 </div>
                 <div class="upload-inline" style="grid-column: 1 / -1;">
-                    <label for="nomSigFile" style="flex: 0 0 18.5%;">নমিনির স্বাক্ষর আপলোড</label>
+                    <label for="nomSigFile">নমিনির স্বাক্ষর আপলোড</label>
                     <input type="file" id="nomSigFile" accept="image/*" required>
                 </div>
             </div>
@@ -1592,29 +1635,34 @@
             </div>
         </div>
 
+        <!-- Left: Form No | Middle: Shareholder No | Far Right: RJSC Folio No -->
         <div class="num-serial-line">
             <div class="inline-num-group form-no-group">
-                <label>ফরম নাম্বার</label>
+                <label>ফরম নাম্বার:</label>
                 <span id="pvFormNo" style="font-weight:700; color:var(--primary);"></span>
             </div>
-            <div class="inline-num-group">
+            <div class="inline-num-group sh-mid-group">
                 <label>শেয়ারহোল্ডার নাম্বার:</label>
                 <span id="pvShareholderNo" style="font-weight:700; color:#0f172a;"></span>
+            </div>
+            <div class="inline-num-group folio-right-group">
+                <label>আরজেএসসি ফোলিও নাম্বার:</label>
+                <span id="pvRjscFolioNo" style="font-weight:700; color:#0f172a;"></span>
             </div>
         </div>
 
         <div class="share-calc-strip keep-two-col">
             <div class="calc-box">
-                <div id="pvLot" style="font-weight:700; font-size:12.5px;"></div>
+                <div id="pvLot" style="font-weight:700; font-size:12px;"></div>
             </div>
             <div class="calc-box">
-                <div id="pvShares" style="font-weight:700; font-size:12.5px; color:var(--primary);"></div>
+                <div id="pvShares" style="font-weight:700; font-size:12px; color:var(--primary);"></div>
             </div>
             <div class="calc-box">
-                <div id="pvPrice" style="font-weight:700; font-size:12.5px;"></div>
+                <div id="pvPrice" style="font-weight:700; font-size:12px;"></div>
             </div>
             <div class="calc-box">
-                <div id="pvTotal" style="font-weight:700; font-size:12.5px; color:var(--primary);"></div>
+                <div id="pvTotal" style="font-weight:700; font-size:12px; color:var(--primary);"></div>
             </div>
         </div>
 
@@ -1697,7 +1745,7 @@
         <div class="sheet-header">
             <div>
                 <h2 style="color: var(--primary);">ELTRON PRIVATE LIMITED - শেয়ারহোল্ডার সিট</h2>
-                <p style="font-size: 13px; color: #64748b;">এখানে শেয়ারহোল্ডার নাম্বার ইম্পোর্ট/বসালে সিট ও ফরম উভয় জায়গায় আপডেট হবে</p>
+                <p style="font-size: 13px; color: #64748b;">এখানে শেয়ারহোল্ডার নাম্বার ও আরজেএসসি ফোলিও নাম্বার ইম্পোর্ট/বসালে সিট ও ফরম উভয় জায়গায় আপডেট হবে</p>
             </div>
             <button type="button" class="btn-print" id="exportCsvBtn">Excel (CSV) ডাউনলোড</button>
         </div>
@@ -1728,10 +1776,12 @@
 
         <div class="quick-sh-box no-print">
             <label for="quickFormNoInput">ফরম নাম্বার:</label>
-            <input type="text" id="quickFormNoInput" placeholder="যেমন: ০১ বা 1" style="width:120px;">
+            <input type="text" id="quickFormNoInput" placeholder="যেমন: ০১ বা 1" style="width:110px;">
             <label for="quickShNoInput">শেয়ারহোল্ডার নাম্বার:</label>
-            <input type="text" id="quickShNoInput" placeholder="" style="width:170px;">
-            <button type="button" class="btn-quick-update" id="quickUpdateShBtn">শেয়ারহোল্ডার নাম্বার ইম্পোর্ট</button>
+            <input type="text" id="quickShNoInput" placeholder="যেমন: SH-01" style="width:140px;">
+            <label for="quickFolioNoInput">আরজেএসসি ফোলিও নাম্বার:</label>
+            <input type="text" id="quickFolioNoInput" placeholder="যেমন: F-01" style="width:140px;">
+            <button type="button" class="btn-quick-update" id="quickUpdateShBtn">ইম্পোর্ট ও আপডেট করুন</button>
             <span id="quickShStatus" style="font-size:13px; font-weight:700; color:#0369a1;"></span>
         </div>
 
@@ -1741,6 +1791,7 @@
                     <th>সিরিয়াল</th>
                     <th>ফরম নাম্বার</th>
                     <th>শেয়ারহোল্ডার নাম্বার</th>
+                    <th>আরজেএসসি ফোলিও নাম্বার</th>
                     <th>লট সংখ্যা</th>
                     <th>শেয়ার সংখ্যা</th>
                     <th>শেয়ার প্রতি মূল্য</th>
@@ -1776,7 +1827,7 @@
                 </tr>
             </thead>
             <tbody id="sheetBody">
-                <tr><td colspan="35" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>
+                <tr><td colspan="36" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>
             </tbody>
         </table>
     </div>
@@ -2002,11 +2053,19 @@
             } catch (e) {}
         }
 
-        var STORAGE_KEY = "eltron_shareholders_v20";
-        var DRAFT_KEY = "eltron_share_form_draft_v4";
+        var STORAGE_KEY = "eltron_shareholders_v22";
+        var DRAFT_KEY = "eltron_share_form_draft_v6";
         var ADMIN_USERS_KEY = "eltron_admin_accounts_v1";
         var SECRET_ADMIN_PARAM = "eltron_master";
         var isAdminUnlocked = false;
+
+        // Exact limits from the attached reference image:
+        // Photo: < 200 KB, allowed size 210-420 x 270-540 px
+        // Signature: < 200 KB, allowed size 150-300 x 50-100 px
+        var MAX_IMAGE_BYTES = 200 * 1024;
+        var PHOTO_RULES = { minW: 210, maxW: 420, minH: 270, maxH: 540, maxBytes: MAX_IMAGE_BYTES };
+        var SIG_RULES = { minW: 150, maxW: 300, minH: 50, maxH: 100, maxBytes: MAX_IMAGE_BYTES };
+        var MAX_PDF_BYTES = 2 * 1024 * 1024;
 
         function initAutoLinks() {
             var baseUrl = window.location.origin + window.location.pathname;
@@ -2071,33 +2130,32 @@
             return padTwoBn(n);
         }
 
-        function formatFormShareholderNumberOnly(rawVal) {
+        function formatDisplayCodeBn(rawVal) {
             var clean = String(rawVal || "").trim();
             if (!clean) return "";
-            var digitsOnly = toEn(clean).replace(/[^0-9]/g, "");
-            return digitsOnly ? toBn(digitsOnly) : toBn(clean);
+            return toBn(clean);
         }
 
-        function formatSheetShareholderNumberWithLabel(rawVal) {
-            var numOnly = formatFormShareholderNumberOnly(rawVal);
-            return numOnly ? ("শেয়ারহোল্ডার নাম্বার: " + numOnly) : "শেয়ারহোল্ডার নাম্বার:";
-        }
-
-        function syncFormShareholderDisplay(formNoVal, listOverride) {
+        function syncFormAdminCodes(formNoVal, listOverride) {
             var shInput = document.getElementById("shareholderNoInput");
-            if (!shInput) return;
+            var folioInput = document.getElementById("rjscFolioNoInput");
             var targetNum = parseInt(toEn(formNoVal || "").replace(/[^0-9]/g, ""), 10);
             var list = Array.isArray(listOverride) ? listOverride : JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
             var foundSh = "";
+            var foundFolio = "";
+
             if (targetNum && !isNaN(targetNum)) {
                 list.forEach(function (item, idx) {
                     var itemNum = parseInt(toEn(item.formNo || ""), 10) || Number(item.serialOrder) || (idx + 1);
-                    if (itemNum === targetNum && item.shareholderNo) {
-                        foundSh = formatFormShareholderNumberOnly(item.shareholderNo);
+                    if (itemNum === targetNum) {
+                        if (item.shareholderNo) foundSh = formatDisplayCodeBn(item.shareholderNo);
+                        if (item.rjscFolioNo) foundFolio = formatDisplayCodeBn(item.rjscFolioNo);
                     }
                 });
             }
-            shInput.value = foundSh;
+
+            if (shInput) shInput.value = foundSh;
+            if (folioInput) folioInput.value = foundFolio;
         }
 
         function cleanLotNumber(val) {
@@ -2276,7 +2334,7 @@
         function autoResizeTextarea(el) {
             if (!el) return;
             el.style.height = "auto";
-            el.style.height = Math.max(32, el.scrollHeight) + "px";
+            el.style.height = Math.max(28, el.scrollHeight) + "px";
         }
 
         document.querySelectorAll("textarea.auto-grow").forEach(function (ta) {
@@ -2384,8 +2442,16 @@
         });
 
         var uploadedDocs = {
-            appPhotoImg: "", appNidImg: "", appTinImg: "", appSigImg: "",
-            nomPhotoImg: "", nomNidImg: "", nomSigImg: ""
+            appPhotoImg: "",
+            appNidImg: "",
+            appTinPdfData: "",
+            appTinPdfName: "",
+            appReturnPdfData: "",
+            appReturnPdfName: "",
+            appSigImg: "",
+            nomPhotoImg: "",
+            nomNidImg: "",
+            nomSigImg: ""
         };
 
         var draftFieldIds = [
@@ -2448,7 +2514,7 @@
 
                 if (data.docs) {
                     Object.keys(uploadedDocs).forEach(function (k) {
-                        if (data.docs[k]) uploadedDocs[k] = data.docs[k];
+                        if (typeof data.docs[k] === "string") uploadedDocs[k] = data.docs[k];
                     });
                     setImgDisplay("entryAppPhotoImg", "lblEntryAppPhoto", uploadedDocs.appPhotoImg);
                     setImgDisplay("entryNomPhotoImg", "lblEntryNomPhoto", uploadedDocs.nomPhotoImg);
@@ -2470,7 +2536,7 @@
 
         document.getElementById("clearDraftBtn").addEventListener("click", function () {
             document.getElementById("shareApplicationForm").reset();
-            document.querySelectorAll("textarea.auto-grow").forEach(function (ta) { ta.style.height = "32px"; });
+            document.querySelectorAll("textarea.auto-grow").forEach(function (ta) { ta.style.height = "28px"; });
             sameAsPresentActive = false; sameBtn.classList.remove("active");
             sameAsAppPresentActive = false; sameNomBtn.classList.remove("active");
             Object.keys(uploadedDocs).forEach(function (k) { uploadedDocs[k] = ""; });
@@ -2480,30 +2546,11 @@
             setImgDisplay("entryNomSigImg", null, "");
             document.getElementById("lotCount").value = "";
             if (window.eltronDoCalc) window.eltronDoCalc();
-            syncFormShareholderDisplay(v("formNo"));
+            syncFormAdminCodes(v("formNo"));
             localStorage.removeItem(DRAFT_KEY);
             var note = document.getElementById("draftStatusNote");
             if (note) note.innerText = "ড্রাফট মুছে ফেলা হয়েছে।";
         });
-
-        function compressFile(file, maxWidth, quality, cb) {
-            if (!file) { cb(""); return; }
-            var reader = new FileReader();
-            reader.onload = function (ev) {
-                var img = new Image();
-                img.onload = function () {
-                    var canvas = document.createElement("canvas");
-                    var scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
-                    canvas.width = Math.round(img.width * scale);
-                    canvas.height = Math.round(img.height * scale);
-                    var ctx = canvas.getContext("2d");
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    cb(canvas.toDataURL("image/jpeg", quality));
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
 
         function setImgDisplay(imgId, lblId, dataUrl) {
             var img = document.getElementById(imgId);
@@ -2520,24 +2567,106 @@
             }
         }
 
-        function bindUpload(fileId, docKey, entryImgId, entryLblId) {
+        // Strict validation matching reference image:
+        // Photo: < 200 KB, width 210-420 px, height 270-540 px
+        // Signature: < 200 KB, width 150-300 px, height 50-100 px
+        function bindStrictImageUpload(fileId, docKey, rule, labelBn, entryImgId, entryLblId) {
             var el = document.getElementById(fileId);
             if (!el) return;
             el.addEventListener("change", function () {
-                var file = this.files[0];
+                var inputEl = this;
+                var file = inputEl.files[0];
                 if (!file) {
                     uploadedDocs[docKey] = "";
                     if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
                     saveDraftToStorage(false);
                     return;
                 }
-                compressFile(file, 650, 0.72, function (dataUrl) {
-                    uploadedDocs[docKey] = dataUrl;
-                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, dataUrl);
+                if (file.size >= rule.maxBytes) {
+                    alert(labelBn + " অবশ্যই ২০০ KB এর কম হতে হবে! (বর্তমান সাইজ: " + toBn((file.size / 1024).toFixed(1)) + " KB)");
+                    inputEl.value = "";
+                    uploadedDocs[docKey] = "";
+                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
                     saveDraftToStorage(false);
-                });
+                    return;
+                }
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    var dataUrl = ev.target.result;
+                    var img = new Image();
+                    img.onload = function () {
+                        var w = img.naturalWidth || img.width;
+                        var h = img.naturalHeight || img.height;
+                        if (w < rule.minW || w > rule.maxW || h < rule.minH || h > rule.maxH) {
+                            alert(
+                                labelBn + " এর সাইজ নিয়ম অনুযায়ী হতে হবে: " +
+                                toBn(rule.minW) + "–" + toBn(rule.maxW) + " × " +
+                                toBn(rule.minH) + "–" + toBn(rule.maxH) + " px। " +
+                                "(আপনার ফাইলের সাইজ: " + toBn(w) + " × " + toBn(h) + " px)"
+                            );
+                            inputEl.value = "";
+                            uploadedDocs[docKey] = "";
+                            if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
+                            saveDraftToStorage(false);
+                            return;
+                        }
+                        uploadedDocs[docKey] = dataUrl;
+                        if (entryImgId) setImgDisplay(entryImgId, entryLblId, dataUrl);
+                        saveDraftToStorage(false);
+                    };
+                    img.src = dataUrl;
+                };
+                reader.readAsDataURL(file);
             });
         }
+
+        function bindPdfUpload(fileId, dataKey, nameKey, labelBn) {
+            var el = document.getElementById(fileId);
+            if (!el) return;
+            el.addEventListener("change", function () {
+                var file = this.files[0];
+                if (!file) {
+                    uploadedDocs[dataKey] = "";
+                    uploadedDocs[nameKey] = "";
+                    saveDraftToStorage(false);
+                    return;
+                }
+                var isPdf = (file.type === "application/pdf") || /\.pdf$/i.test(file.name);
+                if (!isPdf) {
+                    alert(labelBn + " অবশ্যই PDF ফাইল হতে হবে!");
+                    this.value = "";
+                    uploadedDocs[dataKey] = "";
+                    uploadedDocs[nameKey] = "";
+                    saveDraftToStorage(false);
+                    return;
+                }
+                if (file.size > MAX_PDF_BYTES) {
+                    alert(labelBn + " এর PDF ফাইল সর্বোচ্চ ২ MB এর মধ্যে হতে হবে!");
+                    this.value = "";
+                    uploadedDocs[dataKey] = "";
+                    uploadedDocs[nameKey] = "";
+                    saveDraftToStorage(false);
+                    return;
+                }
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    uploadedDocs[dataKey] = ev.target.result;
+                    uploadedDocs[nameKey] = file.name;
+                    saveDraftToStorage(false);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        bindStrictImageUpload("appPhotoFile", "appPhotoImg", PHOTO_RULES, "আবেদনকারীর ছবি", "entryAppPhotoImg", "lblEntryAppPhoto");
+        bindStrictImageUpload("nomPhotoFile", "nomPhotoImg", PHOTO_RULES, "নমিনির ছবি", "entryNomPhotoImg", "lblEntryNomPhoto");
+        bindStrictImageUpload("appNidFile", "appNidImg", PHOTO_RULES, "Applicant NID", null, null);
+        bindStrictImageUpload("nomNidFile", "nomNidImg", PHOTO_RULES, "Nominee NID", null, null);
+        bindStrictImageUpload("appSigFile", "appSigImg", SIG_RULES, "আবেদনকারীর স্বাক্ষর", "entryAppSigImg", null);
+        bindStrictImageUpload("nomSigFile", "nomSigImg", SIG_RULES, "নমিনির স্বাক্ষর", "entryNomSigImg", null);
+
+        bindPdfUpload("appTinPdfFile", "appTinPdfData", "appTinPdfName", "TIN সার্টিফিকেট");
+        bindPdfUpload("appReturnPdfFile", "appReturnPdfData", "appReturnPdfName", "লাস্ট রিটার্ন একনলেজমেন্ট");
 
         function updateCompletedButtonCount(count) {
             var btn = document.getElementById("tabCompletedBtn");
@@ -2557,7 +2686,7 @@
         function renderCompletedTable(list) {
             var sorted = getSortedRecords(list);
             updateCompletedButtonCount(sorted.length);
-            syncFormShareholderDisplay(v("formNo"), sorted);
+            syncFormAdminCodes(v("formNo"), sorted);
             var tbody = document.getElementById("completedListBody");
             if (!tbody) return;
 
@@ -2654,8 +2783,8 @@
 
             var appPhoto = (item.docs && item.docs.appPhotoImg) ? '<img src="' + item.docs.appPhotoImg + '" style="width:100%;height:100%;object-fit:cover;">' : 'Photo';
             var nomPhoto = (item.docs && item.docs.nomPhotoImg) ? '<img src="' + item.docs.nomPhotoImg + '" style="width:100%;height:100%;object-fit:cover;">' : 'Nominee';
-            var appSig = (item.docs && item.docs.appSigImg) ? '<img src="' + item.docs.appSigImg + '" style="max-height:24px;max-width:110px;">' : '';
-            var nomSig = (item.docs && item.docs.nomSigImg) ? '<img src="' + item.docs.nomSigImg + '" style="max-height:24px;max-width:110px;">' : '';
+            var appSig = (item.docs && item.docs.appSigImg) ? '<img src="' + item.docs.appSigImg + '" style="max-height:20px;max-width:100px;">' : '';
+            var nomSig = (item.docs && item.docs.nomSigImg) ? '<img src="' + item.docs.nomSigImg + '" style="max-height:20px;max-width:100px;">' : '';
 
             var showBn = (langMode === "both" || langMode === "bn");
             var showEn = (langMode === "both" || langMode === "en");
@@ -2695,22 +2824,23 @@
 
             return (
                 "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>Form " + escapeHtml(toBn(item.formNo)) + "</title>" +
-                "<style>@page{size:" + sz + " portrait;margin:8mm;}body{font-family:'Hind Siliguri','Inter',sans-serif;color:#0f172a;font-size:13.5px;line-height:1.45;}" +
-                ".head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}" +
-                ".co{display:inline-block;font-size:21px;font-weight:700;color:#0f294a;border-bottom:2px solid #0f294a;padding-bottom:2px;}" +
-                ".pbox{display:flex;gap:6px;}.pslot{width:62px;height:72px;border:1px solid #64748b;display:flex;align-items:center;justify-content:center;font-size:10px;overflow:hidden;}" +
-                ".bar{display:flex;justify-content:space-between;background:#f1f5f9;border:1px solid #94a3b8;padding:6px 9px;margin-bottom:8px;font-weight:700;flex-wrap:wrap;gap:8px;}" +
-                ".sec{background:#0f294a;color:#fff;padding:4px 9px;font-weight:700;margin:8px 0 5px 0;font-size:13.5px;}" +
-                ".grid{display:grid;grid-template-columns:" + (langMode === "both" ? "1fr 1fr" : "1fr") + ";gap:5px 12px;}.full{grid-column:1/-1;}" +
-                ".sigs{display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px;}.sitem{text-align:center;min-width:130px;border-top:1px solid #334155;padding-top:3px;font-weight:600;}" +
-                "</style></head><body>" +
-                "<div class='head'><div style='width:130px;'></div><div style='flex:1;text-align:center;'><span class='co'>ELTRON PRIVATE LIMITED</span></div><div class='pbox'><div class='pslot'>" + appPhoto + "</div><div class='pslot'>" + nomPhoto + "</div></div></div>" +
-                "<div class='bar'><span>ফরম নাম্বার: " + escapeHtml(toBn(item.formNo)) + "</span><span>" + escapeHtml(formatSheetShareholderNumberWithLabel(item.shareholderNo)) + "</span><span>সাবমিট ডেট: " + escapeHtml(submitDateStr) + "</span></div>" +
+                "<style>@page{size:" + sz + " portrait;margin:5mm;}body{font-family:'Hind Siliguri','Inter',sans-serif;color:#0f172a;font-size:11.5px;line-height:1.25;margin:0;}" +
+                ".page-wrap{display:flex;flex-direction:column;justify-content:space-between;}" +
+                ".head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}" +
+                ".co{display:inline-block;font-size:18px;font-weight:700;color:#0f294a;border-bottom:1.5px solid #0f294a;padding-bottom:1px;}" +
+                ".pbox{display:flex;gap:5px;}.pslot{width:48px;height:56px;border:1px solid #64748b;display:flex;align-items:center;justify-content:center;font-size:9px;overflow:hidden;}" +
+                ".bar{display:flex;justify-content:space-between;background:#f1f5f9;border:1px solid #94a3b8;padding:3px 7px;margin-bottom:4px;font-weight:700;flex-wrap:wrap;gap:6px;}" +
+                ".sec{background:#0f294a;color:#fff;padding:2px 8px;font-weight:700;margin:4px 0 3px 0;font-size:12px;}" +
+                ".grid{display:grid;grid-template-columns:" + (langMode === "both" ? "1fr 1fr" : "1fr") + ";gap:2.5px 10px;}.full{grid-column:1/-1;}" +
+                ".sigs{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;}.sitem{text-align:center;min-width:120px;border-top:1px solid #334155;padding-top:2px;font-weight:600;}" +
+                "</style></head><body><div class='page-wrap'>" +
+                "<div><div class='head'><div style='width:110px;'></div><div style='flex:1;text-align:center;'><span class='co'>ELTRON PRIVATE LIMITED</span></div><div class='pbox'><div class='pslot'>" + appPhoto + "</div><div class='pslot'>" + nomPhoto + "</div></div></div>" +
+                "<div class='bar'><span>ফরম নাম্বার: " + escapeHtml(toBn(item.formNo)) + "</span><span>শেয়ারহোল্ডার নাম্বার: " + escapeHtml(formatDisplayCodeBn(item.shareholderNo)) + "</span><span>আরজেএসসি ফোলিও নাম্বার: " + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo)) + "</span><span>সাবমিট ডেট: " + escapeHtml(submitDateStr) + "</span></div>" +
                 "<div class='bar'><span>লট সংখ্যা: " + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum) + lotWord) : "-") + "</span><span>শেয়ার সংখ্যা: " + (lotNum > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + "</span><span>দর: ১০০/-</span><span>মোট টাকা: " + (lotNum > 0 ? escapeHtml("টাকা= " + formatBD(totalVal) + "/-") : "-") + "</span></div>" +
                 "<div class='sec'>আবেদনকারী ইনফরমেশন</div><div class='grid'>" + appRows + "</div>" +
-                "<div class='sec'>নমিনি ইনফরমেশন</div><div class='grid'>" + nomRows + "</div>" +
-                "<div class='sigs'><div class='sitem'><div style='height:26px;'>" + appSig + "</div>আবেদনকারীর স্বাক্ষর</div><div class='sitem'><div style='height:26px;'>" + nomSig + "</div>নমিনির স্বাক্ষর</div><div class='sitem'><div style='height:26px;'></div>কর্তৃপক্ষের স্বাক্ষর</div></div>" +
-                "</body></html>"
+                "<div class='sec'>নমিনি ইনফরমেশন</div><div class='grid'>" + nomRows + "</div></div>" +
+                "<div class='sigs'><div class='sitem'><div style='height:20px;'>" + appSig + "</div>আবেদনকারীর স্বাক্ষর</div><div class='sitem'><div style='height:20px;'>" + nomSig + "</div>নমিনির স্বাক্ষর</div><div class='sitem'><div style='height:20px;'></div>কর্তৃপক্ষের স্বাক্ষর</div></div>" +
+                "</div></body></html>"
             );
         }
 
@@ -2724,7 +2854,8 @@
 
             document.getElementById("singleCompletedBody").innerHTML =
                 '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:7px 12px; background:#f8fafc; padding:12px; border:1px solid #cbd5e1; border-radius:6px;">' +
-                    '<div><strong>' + escapeHtml(formatSheetShareholderNumberWithLabel(item.shareholderNo)) + '</strong></div>' +
+                    '<div><strong>শেয়ারহোল্ডার নাম্বার:</strong> ' + escapeHtml(formatDisplayCodeBn(item.shareholderNo)) + '</div>' +
+                    '<div><strong>আরজেএসসি ফোলিও নাম্বার:</strong> ' + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo)) + '</div>' +
                     '<div><strong>সাবমিট ডেট:</strong> ' + escapeHtml(submitDateStr) + '</div>' +
                     '<div><strong>লট সংখ্যা:</strong> ' + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum)) : "-") + '</div>' +
                     '<div><strong>শেয়ার সংখ্যা:</strong> ' + (sharesVal > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + '</div>' +
@@ -2778,7 +2909,7 @@
             function applyNext(total) {
                 var nextNo = formatFormNoBn(total + 1);
                 if (formNoEl) formNoEl.value = nextNo;
-                syncFormShareholderDisplay(nextNo, localList);
+                syncFormAdminCodes(nextNo, localList);
                 if (done) done();
             }
 
@@ -2849,14 +2980,15 @@
             }
         }
 
-        function updateShareholderNoByFormNo(targetFormNoRaw, newShNo, callback) {
+        function updateCodesByFormNo(targetFormNoRaw, newShNo, newFolioNo, callback) {
             var targetNum = parseInt(toEn(targetFormNoRaw || "").replace(/[^0-9]/g, ""), 10);
             if (!targetNum || isNaN(targetNum)) {
                 if (callback) callback(false, "সঠিক ফরম নাম্বার দিন।");
                 return;
             }
 
-            var cleanSh = formatFormShareholderNumberOnly(newShNo);
+            var cleanSh = formatDisplayCodeBn(newShNo);
+            var cleanFolio = formatDisplayCodeBn(newFolioNo);
             var localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
             var matched = false;
 
@@ -2864,7 +2996,10 @@
                 var itemNum = parseInt(toEn(item.formNo || ""), 10) || Number(item.serialOrder) || (idx + 1);
                 if (itemNum === targetNum) {
                     matched = true;
-                    return Object.assign({}, item, { shareholderNo: cleanSh });
+                    var patch = {};
+                    if (newShNo !== "") patch.shareholderNo = cleanSh;
+                    if (newFolioNo !== "") patch.rjscFolioNo = cleanFolio;
+                    return Object.assign({}, item, patch);
                 }
                 return item;
             });
@@ -2873,7 +3008,7 @@
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedLocal));
             }
 
-            syncFormShareholderDisplay(v("formNo"), updatedLocal);
+            syncFormAdminCodes(v("formNo"), updatedLocal);
 
             if (useFirebase && db) {
                 db.collection("shareholders").get().then(function (snap) {
@@ -2884,14 +3019,17 @@
                         var dNum = parseInt(toEn(d.formNo || ""), 10) || Number(d.serialOrder) || 0;
                         if (dNum === targetNum) {
                             cloudMatched = true;
-                            batch.update(doc.ref, { shareholderNo: cleanSh });
+                            var patch = {};
+                            if (newShNo !== "") patch.shareholderNo = cleanSh;
+                            if (newFolioNo !== "") patch.rjscFolioNo = cleanFolio;
+                            batch.update(doc.ref, patch);
                         }
                     });
                     if (cloudMatched) {
                         batch.commit().then(function () {
                             refreshCompletedAndBadge();
                             loadShareholdersSheet();
-                            if (callback) callback(true, "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর শেয়ারহোল্ডার নাম্বার ইম্পোর্ট ও আপডেট হয়েছে।");
+                            if (callback) callback(true, "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য ইম্পোর্ট ও আপডেট হয়েছে।");
                         }).catch(function () {
                             refreshCompletedAndBadge();
                             loadShareholdersSheet();
@@ -2900,25 +3038,26 @@
                     } else {
                         refreshCompletedAndBadge();
                         loadShareholdersSheet();
-                        if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর শেয়ারহোল্ডার নাম্বার ইম্পোর্ট ও আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
+                        if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য ইম্পোর্ট ও আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
                     }
                 }).catch(function () {
                     refreshCompletedAndBadge();
                     loadShareholdersSheet();
-                    if (callback) callback(matched, matched ? "শেয়ারহোল্ডার নাম্বার আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
+                    if (callback) callback(matched, matched ? "তথ্য আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
                 });
             } else {
                 refreshCompletedAndBadge();
                 loadShareholdersSheet();
-                if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর শেয়ারহোল্ডার নাম্বার ইম্পোর্ট ও আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
+                if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য ইম্পোর্ট ও আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
             }
         }
 
         document.getElementById("quickUpdateShBtn").addEventListener("click", function () {
             var fNo = document.getElementById("quickFormNoInput").value.trim();
             var shNo = document.getElementById("quickShNoInput").value.trim();
+            var folioNo = document.getElementById("quickFolioNoInput").value.trim();
             var st = document.getElementById("quickShStatus");
-            updateShareholderNoByFormNo(fNo, shNo, function (ok, msg) {
+            updateCodesByFormNo(fNo, shNo, folioNo, function (ok, msg) {
                 if (st) {
                     st.innerText = msg;
                     st.style.color = ok ? "#047857" : "#b91c1c";
@@ -2944,11 +3083,11 @@
         function drawSheetRows(list) {
             var sorted = getSortedRecords(list);
             updateCompletedButtonCount(sorted.length);
-            syncFormShareholderDisplay(v("formNo"), sorted);
+            syncFormAdminCodes(v("formNo"), sorted);
             var tbody = document.getElementById("sheetBody");
 
             if (!sorted || sorted.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="35" style="text-align:center;">এখনো কোনো আবেদন জমা পড়েনি।</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="36" style="text-align:center;">এখনো কোনো আবেদন জমা পড়েনি।</td></tr>';
                 return;
             }
 
@@ -2965,7 +3104,8 @@
                 tr.innerHTML =
                     "<td><strong>" + serial + "</strong></td>" +
                     "<td><strong>" + toBn(item.formNo) + "</strong></td>" +
-                    "<td><strong>" + escapeHtml(formatSheetShareholderNumberWithLabel(item.shareholderNo)) + "</strong></td>" +
+                    "<td><strong>" + escapeHtml(formatDisplayCodeBn(item.shareholderNo) || "-") + "</strong></td>" +
+                    "<td><strong>" + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo) || "-") + "</strong></td>" +
                     "<td><strong>" + lotDisplay + "</strong></td>" +
                     "<td>শেয়ার সংখ্যা : " + (lotNum > 0 ? (formatBD(sharesVal) + " টি") : "") + "</td>" +
                     "<td>টাকা= ১০০/-</td>" +
@@ -3000,10 +3140,9 @@
                     '<td class="doc-cell"></td>';
 
                 var docCell = tr.querySelector(".doc-cell");
-                var docDefs = [
+                var imgDocDefs = [
                     { label: "ছবি", key: "appPhotoImg", title: "আবেদনকারীর ছবি - ফরম " + toBn(item.formNo) },
                     { label: "NID", key: "appNidImg", title: "Applicant NID - ফরম " + toBn(item.formNo) },
-                    { label: "TIN", key: "appTinImg", title: "Applicant TIN - ফরম " + toBn(item.formNo) },
                     { label: "স্বাক্ষর", key: "appSigImg", title: "আবেদনকারীর স্বাক্ষর - ফরম " + toBn(item.formNo) },
                     { label: "নমিনি ছবি", key: "nomPhotoImg", title: "নমিনির ছবি - ফরম " + toBn(item.formNo) },
                     { label: "Nominee NID", key: "nomNidImg", title: "Nominee NID - ফরম " + toBn(item.formNo) },
@@ -3011,7 +3150,7 @@
                 ];
 
                 var hasDoc = false;
-                docDefs.forEach(function (d) {
+                imgDocDefs.forEach(function (d) {
                     if (item.docs && item.docs[d.key]) {
                         hasDoc = true;
                         var btn = document.createElement("span");
@@ -3023,6 +3162,27 @@
                         docCell.appendChild(btn);
                     }
                 });
+
+                if (item.docs && item.docs.appTinPdfData) {
+                    hasDoc = true;
+                    var tinA = document.createElement("a");
+                    tinA.className = "doc-link";
+                    tinA.href = item.docs.appTinPdfData;
+                    tinA.download = item.docs.appTinPdfName || ("TIN_Certificate_" + toEn(item.formNo) + ".pdf");
+                    tinA.innerText = "TIN PDF";
+                    docCell.appendChild(tinA);
+                }
+
+                if (item.docs && item.docs.appReturnPdfData) {
+                    hasDoc = true;
+                    var retA = document.createElement("a");
+                    retA.className = "doc-link";
+                    retA.href = item.docs.appReturnPdfData;
+                    retA.download = item.docs.appReturnPdfName || ("Last_Return_Ack_" + toEn(item.formNo) + ".pdf");
+                    retA.innerText = "Return PDF";
+                    docCell.appendChild(retA);
+                }
+
                 if (!hasDoc) docCell.innerText = "-";
                 tbody.appendChild(tr);
             });
@@ -3050,14 +3210,6 @@
             document.getElementById("docModal").style.display = "flex";
         }
 
-        bindUpload("appPhotoFile", "appPhotoImg", "entryAppPhotoImg", "lblEntryAppPhoto");
-        bindUpload("nomPhotoFile", "nomPhotoImg", "entryNomPhotoImg", "lblEntryNomPhoto");
-        bindUpload("appNidFile", "appNidImg", null, null);
-        bindUpload("appTinFile", "appTinImg", null, null);
-        bindUpload("nomNidFile", "nomNidImg", null, null);
-        bindUpload("appSigFile", "appSigImg", "entryAppSigImg", null);
-        bindUpload("nomSigFile", "nomSigImg", "entryNomSigImg", null);
-
         document.getElementById("okBtn").addEventListener("click", function () {
             if (sameAsPresentActive) setAddressPairs(permPairs, true);
             if (sameAsAppPresentActive) setAddressPairs(nomPairs, true);
@@ -3066,10 +3218,12 @@
             var lotNum = cleanLotNumber(v("lotCount"));
             var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
             var lotPvText = lotNum > 0 ? ("লট সংখ্যা : " + padTwoBn(lotNum) + lotWord) : "লট সংখ্যা :";
-            var shOnly = formatFormShareholderNumberOnly(v("shareholderNoInput"));
+            var shOnly = formatDisplayCodeBn(v("shareholderNoInput"));
+            var folioOnly = formatDisplayCodeBn(v("rjscFolioNoInput"));
 
             document.getElementById("pvFormNo").innerText = toBn(v("formNo"));
             document.getElementById("pvShareholderNo").innerText = shOnly;
+            document.getElementById("pvRjscFolioNo").innerText = folioOnly;
             document.getElementById("pvLot").innerText = lotPvText;
             document.getElementById("pvShares").innerText = v("shareCount");
             document.getElementById("pvPrice").innerText = v("sharePrice");
@@ -3088,6 +3242,8 @@
                 buildRowHtml("Date of Birth", v("appDob"), false) +
                 buildRowHtml("Mobile Number", toEn(v("appMobile")), false) +
                 buildRowHtml("TIN Number", toEn(v("appTin")), false) +
+                buildRowHtml("TIN সার্টিফিকেট (PDF)", uploadedDocs.appTinPdfName || "-", false) +
+                buildRowHtml("লাস্ট রিটার্ন একনলেজমেন্ট (PDF)", uploadedDocs.appReturnPdfName || "-", false) +
                 buildRowHtml("Email", v("appEmail"), true);
 
             document.getElementById("pvAppPresentGrid").innerHTML =
@@ -3154,7 +3310,8 @@
 
             var lotNum = cleanLotNumber(v("lotCount"));
             var rawShares = lotNum * 500;
-            var shOnly = formatFormShareholderNumberOnly(v("shareholderNoInput"));
+            var shOnly = formatDisplayCodeBn(v("shareholderNoInput"));
+            var folioOnly = formatDisplayCodeBn(v("rjscFolioNoInput"));
 
             var presAddrBn = composeSingleLangAddress(v("appPresDetBn"), v("appPresUpzBn"), v("appPresDistBn"), v("appPresDivBn"));
             var presAddrEn = composeSingleLangAddress(v("appPresDetEn"), v("appPresUpzEn"), v("appPresDistEn"), v("appPresDivEn"));
@@ -3166,6 +3323,7 @@
             var record = {
                 formNo: toBn(v("formNo")),
                 shareholderNo: shOnly,
+                rjscFolioNo: folioOnly,
                 lot: lotNum,
                 shares: rawShares,
                 sharePrice: 100,
@@ -3215,7 +3373,7 @@
                 alert("ফরম নাম্বার " + assignedFormNo + " সাবমিট সাকসেসফুল হয়েছে!");
                 localStorage.removeItem(DRAFT_KEY);
                 document.getElementById("shareApplicationForm").reset();
-                document.querySelectorAll("textarea.auto-grow").forEach(function (ta) { ta.style.height = "32px"; });
+                document.querySelectorAll("textarea.auto-grow").forEach(function (ta) { ta.style.height = "28px"; });
                 sameAsPresentActive = false; sameBtn.classList.remove("active");
                 sameAsAppPresentActive = false; sameNomBtn.classList.remove("active");
                 Object.keys(uploadedDocs).forEach(function (k) { uploadedDocs[k] = ""; });
@@ -3258,9 +3416,9 @@
             var win = window.open("", "_blank");
             win.document.write(
                 "<!DOCTYPE html><html><head><title>" + title + "</title>" +
-                "<style>@page{size:" + sz + " portrait;margin:10mm;}body{font-family:'Hind Siliguri',sans-serif;text-align:center;margin:0;}" +
+                "<style>@page{size:" + sz + " portrait;margin:8mm;}body{font-family:'Hind Siliguri',sans-serif;text-align:center;margin:0;}" +
                 "h2{display:inline-block;margin-bottom:4px;color:#0f294a;border-bottom:2px solid #0f294a;}h4{margin-top:4px;color:#334155;}" +
-                "img{max-width:100%;max-height:250mm;border:1px solid #cbd5e1;margin-top:10px;}</style></head><body>" +
+                "img{max-width:100%;max-height:240mm;border:1px solid #cbd5e1;margin-top:8px;}</style></head><body>" +
                 "<div><h2>ELTRON PRIVATE LIMITED</h2></div><h4>" + title + "</h4>" +
                 '<img src="' + imgSrc + '" alt="Document">' +
                 "<script>window.onload=function(){window.print();window.close();};<\/script></body></html>"
