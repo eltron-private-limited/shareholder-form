@@ -980,15 +980,30 @@
         #shareholderTable {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13.5px;
+            font-size: 13px;
             white-space: nowrap;
         }
 
-        #shareholderTable td.addr-multiline {
+        #shareholderTable td.stacked-cell {
             white-space: normal;
-            min-width: 220px;
-            max-width: 290px;
-            line-height: 1.45;
+            min-width: 210px;
+            max-width: 310px;
+            line-height: 1.55;
+            padding: 8px 10px;
+        }
+
+        .sheet-line-row {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .sheet-line-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .sheet-line-label {
+            font-weight: 700;
+            color: var(--primary);
         }
 
         #shareholderTable th,
@@ -996,13 +1011,14 @@
             border: 1px solid #cbd5e1;
             padding: 7px 9px;
             text-align: left;
-            vertical-align: middle;
+            vertical-align: top;
         }
 
         #shareholderTable th {
             background: var(--primary);
             color: #fff;
             font-weight: 600;
+            vertical-align: middle;
         }
 
         #shareholderTable tr:nth-child(even) {
@@ -1082,15 +1098,46 @@
         }
 
         .single-form-modal-box {
-            max-width: 760px;
+            max-width: 820px;
             width: 95%;
-            max-height: 90vh;
+            max-height: 92vh;
             overflow-y: auto;
             text-align: left;
-            background: #fff;
-            padding: 18px 20px;
+            background: #f1f5f9;
+            padding: 14px 16px;
             border-radius: 8px;
-            font-size: 13.5px;
+            font-size: 13px;
+        }
+
+        .completed-form-sheet {
+            background: #fff;
+            border: 1.5px solid var(--primary);
+            border-radius: 6px;
+            padding: 12px 14px;
+            color: #0f172a;
+        }
+
+        .cf-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px 12px;
+            margin-bottom: 6px;
+        }
+
+        @media (max-width: 640px) {
+            .cf-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cf-item {
+            border-bottom: 1px dotted #cbd5e1;
+            padding: 2px 0;
+            line-height: 1.4;
+        }
+
+        .cf-item.full {
+            grid-column: 1 / -1;
         }
 
         @page {
@@ -1797,46 +1844,26 @@
         <table id="shareholderTable">
             <thead>
                 <tr>
-                    <th>সিরিয়াল</th>
-                    <th>ফরম নাম্বার</th>
-                    <th>শেয়ারহোল্ডার নাম্বার</th>
-                    <th>আরজেএসসি ফোলিও নাম্বার</th>
-                    <th>লট সংখ্যা</th>
-                    <th>শেয়ার সংখ্যা</th>
-                    <th>শেয়ার প্রতি মূল্য</th>
-                    <th>মোট টাকা</th>
+                    <th>ক্রমিক নাম্বার</th>
+                    <th>ফরম ও শেয়ার নম্বর</th>
+                    <th>শেয়ার হিসাব</th>
                     <th>আবেদনকারীর নাম (বাংলা)</th>
                     <th>Applicant Name (English)</th>
-                    <th>পিতার নাম (বাংলা)</th>
-                    <th>Father's Name (English)</th>
-                    <th>মাতার নাম (বাংলা)</th>
-                    <th>Mother's Name (English)</th>
-                    <th>স্বামী বা স্ত্রীর নাম (বাংলা)</th>
-                    <th>Spouse Name (English)</th>
-                    <th>NID Number</th>
-                    <th>Date of Birth</th>
-                    <th>Mobile Number</th>
-                    <th>TIN Number</th>
-                    <th>Email</th>
+                    <th>আবেদনকারীর তথ্য ও নম্বর</th>
                     <th>বর্তমান ঠিকানা (বাংলা)</th>
                     <th>Present Address (English)</th>
                     <th>স্থায়ী ঠিকানা (বাংলা)</th>
                     <th>Permanent Address (English)</th>
                     <th>নমিনির নাম (বাংলা)</th>
                     <th>Nominee Name (English)</th>
-                    <th>নমিনির পিতা (বাংলা)</th>
-                    <th>Nominee Father (English)</th>
-                    <th>নমিনির মাতা (বাংলা)</th>
-                    <th>Nominee Mother (English)</th>
-                    <th>Relation</th>
-                    <th>Nominee NID / Mobile / Email</th>
+                    <th>নমিনির তথ্য ও নম্বর</th>
                     <th>নমিনির ঠিকানা (বাংলা)</th>
                     <th>Nominee Address (English)</th>
                     <th>ডকুমেন্টস</th>
                 </tr>
             </thead>
             <tbody id="sheetBody">
-                <tr><td colspan="36" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>
+                <tr><td colspan="16" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>
             </tbody>
         </table>
     </div>
@@ -1888,8 +1915,8 @@
 
     <div id="singleCompletedModal" class="modal">
         <div class="single-form-modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
-                <h3 id="singleCompletedTitle" style="color:var(--primary); font-size:16px;">কমপ্লিটেড ফরম</h3>
+            <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 12px; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+                <h3 id="singleCompletedTitle" style="color:var(--primary); font-size:15px;">কমপ্লিটেড ফরম</h3>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     <button type="button" id="singleFormPrintBtn" class="btn-print" style="padding:6px 12px; font-size:12.5px;">প্রিন্ট</button>
                     <button type="button" id="singleFormDownloadBtn" class="btn-dl-pdf" style="padding:6px 12px; font-size:12.5px;">ডাউনলোড</button>
@@ -2247,6 +2274,10 @@
                 .replace(/>/g, "&gt;");
         }
 
+        function buildSheetLine(label, value) {
+            return '<span class="sheet-line-row"><span class="sheet-line-label">' + escapeHtml(label) + ':</span> ' + escapeHtml(value || "-") + '</span>';
+        }
+
         function formatFixedSubmitDate(isoOrDate) {
             var d = isoOrDate ? new Date(isoOrDate) : new Date();
             if (isNaN(d.getTime())) d = new Date();
@@ -2425,19 +2456,87 @@
             return parts.length ? parts.join(", ") : "-";
         }
 
-        function formatAddressLinesHtml(addrStr) {
-            if (!addrStr || addrStr === "-") return "-";
-            var items = String(addrStr).split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-            if (items.length === 0) return "-";
-            if (items.length <= 4) {
-                return items.map(function (ln) { return escapeHtml(ln); }).join("<br>");
+        function composeDetailedAddressBn(item, type) {
+            if (type === "pres") {
+                if (item.appPresDivBn || item.appPresDistBn || item.appPresUpzBn || item.appPresDetBn) {
+                    return [
+                        item.appPresDivBn ? ("বিভাগ: " + item.appPresDivBn) : "",
+                        item.appPresDistBn ? ("জেলা: " + item.appPresDistBn) : "",
+                        item.appPresUpzBn ? ("উপজেলা / সিটি কর্পোরেশন: " + item.appPresUpzBn) : "",
+                        item.appPresDetBn ? ("বিস্তারিত ঠিকানা: " + item.appPresDetBn) : ""
+                    ].filter(Boolean);
+                }
+                return [resolvePresAddrBn(item)];
             }
-            var lines = [];
-            var perLine = Math.ceil(items.length / 4);
-            for (var i = 0; i < items.length; i += perLine) {
-                lines.push(items.slice(i, i + perLine).join(", "));
+            if (type === "perm") {
+                if (item.appPermDivBn || item.appPermDistBn || item.appPermUpzBn || item.appPermDetBn) {
+                    return [
+                        item.appPermDivBn ? ("বিভাগ: " + item.appPermDivBn) : "",
+                        item.appPermDistBn ? ("জেলা: " + item.appPermDistBn) : "",
+                        item.appPermUpzBn ? ("উপজেলা / সিটি কর্পোরেশন: " + item.appPermUpzBn) : "",
+                        item.appPermDetBn ? ("বিস্তারিত ঠিকানা: " + item.appPermDetBn) : ""
+                    ].filter(Boolean);
+                }
+                return [resolvePermAddrBn(item)];
             }
-            return lines.slice(0, 4).map(function (ln) { return escapeHtml(ln); }).join("<br>");
+            if (item.nomDivBn || item.nomDistBn || item.nomUpzBn || item.nomDetBn) {
+                return [
+                    item.nomDivBn ? ("বিভাগ: " + item.nomDivBn) : "",
+                    item.nomDistBn ? ("জেলা: " + item.nomDistBn) : "",
+                    item.nomUpzBn ? ("উপজেলা / সিটি কর্পোরেশন: " + item.nomUpzBn) : "",
+                    item.nomDetBn ? ("বিস্তারিত ঠিকানা: " + item.nomDetBn) : ""
+                ].filter(Boolean);
+            }
+            return [resolveNomAddrBn(item)];
+        }
+
+        function composeDetailedAddressEn(item, type) {
+            if (type === "pres") {
+                if (item.appPresDivEn || item.appPresDistEn || item.appPresUpzEn || item.appPresDetEn) {
+                    return [
+                        item.appPresDivEn ? ("Division: " + item.appPresDivEn) : "",
+                        item.appPresDistEn ? ("District: " + item.appPresDistEn) : "",
+                        item.appPresUpzEn ? ("Upazila / City Corp.: " + item.appPresUpzEn) : "",
+                        item.appPresDetEn ? ("Detail Address: " + item.appPresDetEn) : ""
+                    ].filter(Boolean);
+                }
+                return [resolvePresAddrEn(item)];
+            }
+            if (type === "perm") {
+                if (item.appPermDivEn || item.appPermDistEn || item.appPermUpzEn || item.appPermDetEn) {
+                    return [
+                        item.appPermDivEn ? ("Division: " + item.appPermDivEn) : "",
+                        item.appPermDistEn ? ("District: " + item.appPermDistEn) : "",
+                        item.appPermUpzEn ? ("Upazila / City Corp.: " + item.appPermUpzEn) : "",
+                        item.appPermDetEn ? ("Detail Address: " + item.appPermDetEn) : ""
+                    ].filter(Boolean);
+                }
+                return [resolvePermAddrEn(item)];
+            }
+            if (item.nomDivEn || item.nomDistEn || item.nomUpzEn || item.nomDetEn) {
+                return [
+                    item.nomDivEn ? ("Division: " + item.nomDivEn) : "",
+                    item.nomDistEn ? ("District: " + item.nomDistEn) : "",
+                    item.nomUpzEn ? ("Upazila / City Corp.: " + item.nomUpzEn) : "",
+                    item.nomDetEn ? ("Detail Address: " + item.nomDetEn) : ""
+                ].filter(Boolean);
+            }
+            return [resolveNomAddrEn(item)];
+        }
+
+        function renderStackedLinesHtml(linesArr) {
+            var clean = (linesArr || []).filter(function (ln) { return ln && String(ln).trim() !== ""; });
+            if (clean.length === 0) return "-";
+            return clean.map(function (ln) {
+                var str = String(ln);
+                var idx = str.indexOf(":");
+                if (idx !== -1) {
+                    var k = str.slice(0, idx + 1);
+                    var val = str.slice(idx + 1).trim();
+                    return '<span class="sheet-line-row"><span class="sheet-line-label">' + escapeHtml(k) + '</span> ' + escapeHtml(val || "-") + '</span>';
+                }
+                return '<span class="sheet-line-row">' + escapeHtml(str) + '</span>';
+            }).join("");
         }
 
         var permPairs = [
@@ -2965,29 +3064,84 @@
                 "ক্রমিক: " + serialBn + " | ফরম নাম্বার: " + toBn(item.formNo) + " | সাবমিট ডেট: " + submitDateStr;
 
             var lotNum = Number(item.lot || 0);
+            var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
             var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
+            var totalVal = sharesVal * 100;
+
+            var appPhoto = (item.docs && item.docs.appPhotoImg)
+                ? '<img src="' + item.docs.appPhotoImg + '" style="width:100%;height:100%;object-fit:cover;">'
+                : '<span>Applicant Photo</span>';
+            var nomPhoto = (item.docs && item.docs.nomPhotoImg)
+                ? '<img src="' + item.docs.nomPhotoImg + '" style="width:100%;height:100%;object-fit:cover;">'
+                : '<span>Nominee Photo</span>';
+            var appSig = (item.docs && item.docs.appSigImg)
+                ? '<img src="' + item.docs.appSigImg + '" style="max-height:20px;max-width:100px;object-fit:contain;">'
+                : '';
+            var nomSig = (item.docs && item.docs.nomSigImg)
+                ? '<img src="' + item.docs.nomSigImg + '" style="max-height:20px;max-width:100px;object-fit:contain;">'
+                : '';
 
             document.getElementById("singleCompletedBody").innerHTML =
-                '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:7px 12px; background:#f8fafc; padding:12px; border:1px solid #cbd5e1; border-radius:6px;">' +
-                    '<div><strong>শেয়ারহোল্ডার নাম্বার:</strong> ' + escapeHtml(formatDisplayCodeBn(item.shareholderNo)) + '</div>' +
-                    '<div><strong>আরজেএসসি ফোলিও নাম্বার:</strong> ' + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo)) + '</div>' +
-                    '<div><strong>সাবমিট ডেট:</strong> ' + escapeHtml(submitDateStr) + '</div>' +
-                    '<div><strong>লট সংখ্যা:</strong> ' + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum)) : "-") + '</div>' +
-                    '<div><strong>শেয়ার সংখ্যা:</strong> ' + (sharesVal > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + '</div>' +
-                    '<div><strong>মোট টাকা:</strong> ' + escapeHtml(item.totalAmount || "-") + '</div>' +
-                    '<div><strong>আবেদনকারী (বাংলা):</strong> ' + escapeHtml(item.appNameBn) + '</div>' +
-                    '<div><strong>Applicant (English):</strong> ' + escapeHtml(item.appNameEn) + '</div>' +
-                    '<div><strong>NID:</strong> ' + escapeHtml(item.appNid) + '</div>' +
-                    '<div><strong>Mobile:</strong> ' + escapeHtml(item.appMobile) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>বর্তমান ঠিকানা (বাংলা):</strong> ' + escapeHtml(resolvePresAddrBn(item)) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>Present Address (English):</strong> ' + escapeHtml(resolvePresAddrEn(item)) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>স্থায়ী ঠিকানা (বাংলা):</strong> ' + escapeHtml(resolvePermAddrBn(item)) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>Permanent Address (English):</strong> ' + escapeHtml(resolvePermAddrEn(item)) + '</div>' +
-                    '<div><strong>নমিনি (বাংলা):</strong> ' + escapeHtml(item.nomNameBn) + '</div>' +
-                    '<div><strong>Nominee (English):</strong> ' + escapeHtml(item.nomNameEn) + '</div>' +
-                    '<div><strong>Relation:</strong> ' + escapeHtml(item.nomRelation) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>নমিনির ঠিকানা (বাংলা):</strong> ' + escapeHtml(resolveNomAddrBn(item)) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>Nominee Address (English):</strong> ' + escapeHtml(resolveNomAddrEn(item)) + '</div>' +
+                '<div class="completed-form-sheet">' +
+                    '<div class="form-top-header">' +
+                        '<div class="header-side-spacer"></div>' +
+                        '<div class="header-center"><div class="company-name">ELTRON PRIVATE LIMITED</div></div>' +
+                        '<div class="header-photos-box"><div class="photo-slot">' + appPhoto + '</div><div class="photo-slot">' + nomPhoto + '</div></div>' +
+                    '</div>' +
+                    '<div class="num-serial-line">' +
+                        '<div class="inline-num-group"><label>ফরম নাম্বার:</label><span>' + escapeHtml(toBn(item.formNo)) + '</span></div>' +
+                        '<div class="inline-num-group"><label>শেয়ারহোল্ডার নাম্বার:</label><span>' + escapeHtml(formatDisplayCodeBn(item.shareholderNo) || "-") + '</span></div>' +
+                        '<div class="inline-num-group"><label>আরজেএসসি ফোলিও নাম্বার:</label><span>' + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo) || "-") + '</span></div>' +
+                    '</div>' +
+                    '<div class="share-calc-strip keep-two-col">' +
+                        '<div class="calc-box"><strong>লট সংখ্যা : ' + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum) + lotWord) : "-") + '</strong></div>' +
+                        '<div class="calc-box"><strong>শেয়ার সংখ্যা : ' + (sharesVal > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + '</strong></div>' +
+                        '<div class="calc-box"><strong>টাকা= ১০০/-</strong></div>' +
+                        '<div class="calc-box"><strong>মোট টাকা : ' + (lotNum > 0 ? escapeHtml("টাকা= " + formatBD(totalVal) + "/-") : escapeHtml(item.totalAmount || "-")) + '</strong></div>' +
+                    '</div>' +
+                    '<div class="section-title">আবেদনকারী ইনফরমেশন</div>' +
+                    '<div class="cf-grid-2">' +
+                        '<div class="cf-item"><strong>আবেদনকারীর নাম:</strong> ' + escapeHtml(item.appNameBn) + '</div>' +
+                        '<div class="cf-item"><strong>Applicant Name:</strong> ' + escapeHtml(item.appNameEn) + '</div>' +
+                        '<div class="cf-item"><strong>পিতার নাম:</strong> ' + escapeHtml(item.appFatherBn) + '</div>' +
+                        '<div class="cf-item"><strong>Father\'s Name:</strong> ' + escapeHtml(item.appFatherEn) + '</div>' +
+                        '<div class="cf-item"><strong>মাতার নাম:</strong> ' + escapeHtml(item.appMotherBn) + '</div>' +
+                        '<div class="cf-item"><strong>Mother\'s Name:</strong> ' + escapeHtml(item.appMotherEn) + '</div>' +
+                        '<div class="cf-item"><strong>স্বামী বা স্ত্রীর নাম:</strong> ' + escapeHtml(item.appSpouseBn || "-") + '</div>' +
+                        '<div class="cf-item"><strong>Spouse Name:</strong> ' + escapeHtml(item.appSpouseEn || "-") + '</div>' +
+                        '<div class="cf-item"><strong>NID Number:</strong> ' + escapeHtml(item.appNid) + '</div>' +
+                        '<div class="cf-item"><strong>Date of Birth:</strong> ' + escapeHtml(item.appDob) + '</div>' +
+                        '<div class="cf-item"><strong>Mobile Number:</strong> ' + escapeHtml(item.appMobile) + '</div>' +
+                        '<div class="cf-item"><strong>TIN Number:</strong> ' + escapeHtml(item.appTin || "-") + '</div>' +
+                        '<div class="cf-item full"><strong>Email:</strong> ' + escapeHtml(item.appEmail || "-") + '</div>' +
+                        '<div class="cf-item"><strong>বর্তমান ঠিকানা:</strong> ' + escapeHtml(resolvePresAddrBn(item)) + '</div>' +
+                        '<div class="cf-item"><strong>Present Address:</strong> ' + escapeHtml(resolvePresAddrEn(item)) + '</div>' +
+                        '<div class="cf-item"><strong>স্থায়ী ঠিকানা:</strong> ' + escapeHtml(resolvePermAddrBn(item)) + '</div>' +
+                        '<div class="cf-item"><strong>Permanent Address:</strong> ' + escapeHtml(resolvePermAddrEn(item)) + '</div>' +
+                    '</div>' +
+                    '<div class="section-title">নমিনি ইনফরমেশন</div>' +
+                    '<div class="cf-grid-2">' +
+                        '<div class="cf-item"><strong>নমিনির নাম:</strong> ' + escapeHtml(item.nomNameBn) + '</div>' +
+                        '<div class="cf-item"><strong>Nominee Name:</strong> ' + escapeHtml(item.nomNameEn) + '</div>' +
+                        '<div class="cf-item"><strong>পিতার নাম:</strong> ' + escapeHtml(item.nomFatherBn) + '</div>' +
+                        '<div class="cf-item"><strong>Father\'s Name:</strong> ' + escapeHtml(item.nomFatherEn || "-") + '</div>' +
+                        '<div class="cf-item"><strong>মাতার নাম:</strong> ' + escapeHtml(item.nomMotherBn) + '</div>' +
+                        '<div class="cf-item"><strong>Mother\'s Name:</strong> ' + escapeHtml(item.nomMotherEn || "-") + '</div>' +
+                        '<div class="cf-item"><strong>স্বামী বা স্ত্রীর নাম:</strong> ' + escapeHtml(item.nomSpouseBn || "-") + '</div>' +
+                        '<div class="cf-item"><strong>Spouse Name:</strong> ' + escapeHtml(item.nomSpouseEn || "-") + '</div>' +
+                        '<div class="cf-item"><strong>Relation:</strong> ' + escapeHtml(item.nomRelation) + '</div>' +
+                        '<div class="cf-item"><strong>NID Number:</strong> ' + escapeHtml(item.nomNid) + '</div>' +
+                        '<div class="cf-item"><strong>Mobile Number:</strong> ' + escapeHtml(item.nomMobile || "-") + '</div>' +
+                        '<div class="cf-item"><strong>Email:</strong> ' + escapeHtml(item.nomEmail || "-") + '</div>' +
+                        '<div class="cf-item"><strong>নমিনির ঠিকানা:</strong> ' + escapeHtml(resolveNomAddrBn(item)) + '</div>' +
+                        '<div class="cf-item"><strong>Nominee Address:</strong> ' + escapeHtml(resolveNomAddrEn(item)) + '</div>' +
+                    '</div>' +
+                    '<div class="agreement-box"><span>✓ উপরের তথ্যগুলো সম্পূর্ণ সঠিক ও নির্ভুল—এই মর্মে সম্মতি প্রদান করা হয়েছে। (সাবমিট ডেট: ' + escapeHtml(submitDateStr) + ')</span></div>' +
+                    '<div class="signature-row">' +
+                        '<div class="sig-item"><div class="sig-img-wrap">' + appSig + '</div><div class="sig-line-label">আবেদনকারীর স্বাক্ষর</div></div>' +
+                        '<div class="sig-item"><div class="sig-img-wrap">' + nomSig + '</div><div class="sig-line-label">নমিনির স্বাক্ষর</div></div>' +
+                        '<div class="sig-item"><div class="sig-img-wrap"></div><div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div></div>' +
+                    '</div>' +
                 '</div>';
 
             document.getElementById("singleCompletedModal").style.display = "flex";
@@ -3168,7 +3322,7 @@
             var tbody = document.getElementById("sheetBody");
 
             if (!sorted || sorted.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="36" style="text-align:center;">এখনো কোনো আবেদন জমা পড়েনি।</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="16" style="text-align:center;">এখনো কোনো আবেদন জমা পড়েনি।</td></tr>';
                 return;
             }
 
@@ -3178,46 +3332,74 @@
                 var serial = formatFormNoBn(index + 1);
                 var lotNum = Number(item.lot || 0);
                 var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
-                var lotDisplay = lotNum > 0 ? ("লট সংখ্যা : " + padTwoBn(lotNum) + lotWord) : "লট সংখ্যা :";
+                var lotDisplay = lotNum > 0 ? (padTwoBn(lotNum) + lotWord) : "-";
                 var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
                 var totalVal = sharesVal * 100;
 
+                var formAndCodesHtml =
+                    buildSheetLine("ফরম নাম্বার", toBn(item.formNo)) +
+                    buildSheetLine("শেয়ারহোল্ডার নাম্বার", formatDisplayCodeBn(item.shareholderNo) || "-") +
+                    buildSheetLine("আরজেএসসি ফোলিও নাম্বার", formatDisplayCodeBn(item.rjscFolioNo) || "-");
+
+                var calcHtml =
+                    buildSheetLine("লট সংখ্যা", lotDisplay) +
+                    buildSheetLine("শেয়ার সংখ্যা", lotNum > 0 ? (formatBD(sharesVal) + " টি") : "-") +
+                    buildSheetLine("শেয়ার প্রতি মূল্য", "টাকা= ১০০/-") +
+                    buildSheetLine("মোট টাকা", lotNum > 0 ? ("টাকা= " + formatBD(totalVal) + "/-") : (item.totalAmount || "-"));
+
+                var appNamesBnHtml =
+                    buildSheetLine("নাম", item.appNameBn) +
+                    buildSheetLine("পিতা", item.appFatherBn) +
+                    buildSheetLine("মাতা", item.appMotherBn) +
+                    buildSheetLine("স্বামী বা স্ত্রী", item.appSpouseBn || "-");
+
+                var appNamesEnHtml =
+                    buildSheetLine("Name", item.appNameEn) +
+                    buildSheetLine("Father", item.appFatherEn) +
+                    buildSheetLine("Mother", item.appMotherEn) +
+                    buildSheetLine("Spouse", item.appSpouseEn || "-");
+
+                var appContactHtml =
+                    buildSheetLine("মোবাইল নাম্বার", item.appMobile) +
+                    buildSheetLine("NID নাম্বার", item.appNid) +
+                    buildSheetLine("TIN নাম্বার", item.appTin || "-") +
+                    buildSheetLine("জন্মতারিখ", item.appDob || "-") +
+                    buildSheetLine("Email", item.appEmail || "-");
+
+                var nomNamesBnHtml =
+                    buildSheetLine("নাম", item.nomNameBn) +
+                    buildSheetLine("পিতা", item.nomFatherBn) +
+                    buildSheetLine("মাতা", item.nomMotherBn) +
+                    buildSheetLine("স্বামী বা স্ত্রী", item.nomSpouseBn || "-");
+
+                var nomNamesEnHtml =
+                    buildSheetLine("Name", item.nomNameEn) +
+                    buildSheetLine("Father", item.nomFatherEn || "-") +
+                    buildSheetLine("Mother", item.nomMotherEn || "-") +
+                    buildSheetLine("Spouse", item.nomSpouseEn || "-");
+
+                var nomContactHtml =
+                    buildSheetLine("সম্পর্ক", item.nomRelation) +
+                    buildSheetLine("মোবাইল নাম্বার", item.nomMobile || "-") +
+                    buildSheetLine("NID নাম্বার", item.nomNid) +
+                    buildSheetLine("Email", item.nomEmail || "-");
+
                 tr.innerHTML =
                     "<td><strong>" + serial + "</strong></td>" +
-                    "<td><strong>" + toBn(item.formNo) + "</strong></td>" +
-                    "<td><strong>" + escapeHtml(formatDisplayCodeBn(item.shareholderNo) || "-") + "</strong></td>" +
-                    "<td><strong>" + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo) || "-") + "</strong></td>" +
-                    "<td><strong>" + lotDisplay + "</strong></td>" +
-                    "<td>শেয়ার সংখ্যা : " + (lotNum > 0 ? (formatBD(sharesVal) + " টি") : "") + "</td>" +
-                    "<td>টাকা= ১০০/-</td>" +
-                    "<td><strong>টাকা= " + (lotNum > 0 ? (formatBD(totalVal) + "/-") : "") + "</strong></td>" +
-                    "<td>" + escapeHtml(item.appNameBn) + "</td>" +
-                    "<td>" + escapeHtml(item.appNameEn) + "</td>" +
-                    "<td>" + escapeHtml(item.appFatherBn) + "</td>" +
-                    "<td>" + escapeHtml(item.appFatherEn) + "</td>" +
-                    "<td>" + escapeHtml(item.appMotherBn) + "</td>" +
-                    "<td>" + escapeHtml(item.appMotherEn) + "</td>" +
-                    "<td>" + escapeHtml(item.appSpouseBn || "-") + "</td>" +
-                    "<td>" + escapeHtml(item.appSpouseEn || "-") + "</td>" +
-                    "<td>" + escapeHtml(item.appNid) + "</td>" +
-                    "<td>" + escapeHtml(item.appDob) + "</td>" +
-                    "<td>" + escapeHtml(item.appMobile) + "</td>" +
-                    "<td>" + escapeHtml(item.appTin || "-") + "</td>" +
-                    "<td>" + escapeHtml(item.appEmail || "-") + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolvePresAddrBn(item)) + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolvePresAddrEn(item)) + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolvePermAddrBn(item)) + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolvePermAddrEn(item)) + "</td>" +
-                    "<td>" + escapeHtml(item.nomNameBn) + "</td>" +
-                    "<td>" + escapeHtml(item.nomNameEn) + "</td>" +
-                    "<td>" + escapeHtml(item.nomFatherBn) + "</td>" +
-                    "<td>" + escapeHtml(item.nomFatherEn || "-") + "</td>" +
-                    "<td>" + escapeHtml(item.nomMotherBn) + "</td>" +
-                    "<td>" + escapeHtml(item.nomMotherEn || "-") + "</td>" +
-                    "<td>" + escapeHtml(item.nomRelation) + "</td>" +
-                    "<td>NID: " + escapeHtml(item.nomNid) + "<br>Mobile: " + escapeHtml(item.nomMobile || "-") + "<br>Email: " + escapeHtml(item.nomEmail || "-") + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolveNomAddrBn(item)) + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolveNomAddrEn(item)) + "</td>" +
+                    '<td class="stacked-cell">' + formAndCodesHtml + "</td>" +
+                    '<td class="stacked-cell">' + calcHtml + "</td>" +
+                    '<td class="stacked-cell">' + appNamesBnHtml + "</td>" +
+                    '<td class="stacked-cell">' + appNamesEnHtml + "</td>" +
+                    '<td class="stacked-cell">' + appContactHtml + "</td>" +
+                    '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "pres")) + "</td>" +
+                    '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "pres")) + "</td>" +
+                    '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "perm")) + "</td>" +
+                    '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "perm")) + "</td>" +
+                    '<td class="stacked-cell">' + nomNamesBnHtml + "</td>" +
+                    '<td class="stacked-cell">' + nomNamesEnHtml + "</td>" +
+                    '<td class="stacked-cell">' + nomContactHtml + "</td>" +
+                    '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "nom")) + "</td>" +
+                    '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "nom")) + "</td>" +
                     '<td class="doc-cell"></td>';
 
                 var docCell = tr.querySelector(".doc-cell");
@@ -3410,6 +3592,25 @@
                 appMobile: toEn(v("appMobile")),
                 appTin: toEn(v("appTin")),
                 appEmail: v("appEmail"),
+
+                appPresDivBn: v("appPresDivBn"),
+                appPresDivEn: v("appPresDivEn"),
+                appPresDistBn: v("appPresDistBn"),
+                appPresDistEn: v("appPresDistEn"),
+                appPresUpzBn: v("appPresUpzBn"),
+                appPresUpzEn: v("appPresUpzEn"),
+                appPresDetBn: v("appPresDetBn"),
+                appPresDetEn: v("appPresDetEn"),
+
+                appPermDivBn: v("appPermDivBn"),
+                appPermDivEn: v("appPermDivEn"),
+                appPermDistBn: v("appPermDistBn"),
+                appPermDistEn: v("appPermDistEn"),
+                appPermUpzBn: v("appPermUpzBn"),
+                appPermUpzEn: v("appPermUpzEn"),
+                appPermDetBn: v("appPermDetBn"),
+                appPermDetEn: v("appPermDetEn"),
+
                 appPresentAddressBn: presAddrBn,
                 appPresentAddressEn: presAddrEn,
                 appPermanentAddressBn: permAddrBn,
@@ -3429,6 +3630,16 @@
                 nomNid: toEn(v("nomNid")),
                 nomMobile: toEn(v("nomMobile")),
                 nomEmail: v("nomEmail"),
+
+                nomDivBn: v("nomDivBn"),
+                nomDivEn: v("nomDivEn"),
+                nomDistBn: v("nomDistBn"),
+                nomDistEn: v("nomDistEn"),
+                nomUpzBn: v("nomUpzBn"),
+                nomUpzEn: v("nomUpzEn"),
+                nomDetBn: v("nomDetBn"),
+                nomDetEn: v("nomDetEn"),
+
                 nomAddressBn: nomAddrBn,
                 nomAddressEn: nomAddrEn,
                 nomAddress: nomAddrBn + " | " + nomAddrEn,
@@ -3499,7 +3710,7 @@
                 var cells = tr.querySelectorAll("th, td");
                 var rowArr = [];
                 for (var i = 0; i < cells.length - 1; i++) {
-                    var txt = cells[i].innerText.replace(/\n+/g, ", ").replace(/"/g, '""').trim();
+                    var txt = cells[i].innerText.replace(/\n+/g, " | ").replace(/"/g, '""').trim();
                     rowArr.push('"' + txt + '"');
                 }
                 lines.push(rowArr.join(","));
