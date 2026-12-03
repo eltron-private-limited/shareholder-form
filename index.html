@@ -1,3578 +1,1106 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELTRON PRIVATE LIMITED - Share Application</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary: #0f294a;
-            --secondary: #1e4b85;
-            --bg-light: #e2e8f0;
-            --border: #cbd5e1;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Hind Siliguri', 'Inter', sans-serif;
-            word-break: normal;
-            overflow-wrap: normal;
-        }
-
-        body {
-            background-color: var(--bg-light);
-            color: #1e293b;
-            padding: 10px 14px 28px 14px;
-            font-size: 14px;
-            line-height: 1.35;
-        }
-
-        body:not(.secret-admin-mode) .secret-admin-only {
-            display: none !important;
-        }
-
-        body:not(.admin-unlocked) .admin-only {
-            display: none !important;
-        }
-
-        .admin-center-strip {
-            width: 216mm;
-            max-width: 100%;
-            margin: 0 auto 10px auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .btn-admin-board {
-            background: linear-gradient(135deg, #0f294a, #1e4b85);
-            color: #ffffff;
-            border: 2px solid #93c5fd;
-            border-radius: 8px;
-            padding: 8px 20px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(15, 41, 74, 0.22);
-        }
-
-        .btn-admin-login-side {
-            background: #059669;
-            color: #ffffff;
-            border: 2px solid #a7f3d0;
-            border-radius: 8px;
-            padding: 8px 18px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
-        }
-
-        .btn-admin-logout {
-            background: #dc2626;
-            color: #ffffff;
-            border: 2px solid #fecaca;
-            border-radius: 8px;
-            padding: 8px 18px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
-        }
-
-        .admin-status-chip {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #0f294a;
-            background: #f1f5f9;
-            border: 1px solid #94a3b8;
-            padding: 5px 12px;
-            border-radius: 999px;
-        }
-
-        .nav-bar {
-            position: sticky;
-            top: 8px;
-            z-index: 200;
-            width: 216mm;
-            max-width: 100%;
-            margin: 0 auto 12px auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #ffffff;
-            padding: 9px 14px;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
-            box-shadow: 0 4px 16px rgba(15, 41, 74, 0.14);
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .nav-buttons {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .nav-buttons button {
-            padding: 7px 13px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 13.5px;
-            line-height: 1.3;
-        }
-
-        .btn-tab {
-            background: #e2e8f0;
-            color: #334155;
-        }
-
-        .btn-tab.active {
-            background: var(--primary);
-            color: #fff;
-        }
-
-        .completed-forms-btn {
-            background: #eef2ff;
-            color: var(--primary);
-            border: 1.5px solid #3b82f6 !important;
-            padding: 6px 12px !important;
-            border-radius: 5px;
-            font-size: 13.5px !important;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-
-        .print-controls {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-wrap: wrap;
-        }
-
-        .ctrl-select {
-            padding: 6px 9px;
-            border: 1px solid #94a3b8;
-            border-radius: 5px;
-            font-size: 13px;
-            font-weight: 600;
-            background: #f8fafc;
-            color: #0f172a;
-        }
-
-        .btn-print {
-            background: #059669;
-            color: #fff;
-            padding: 7px 13px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 13.5px;
-            line-height: 1.3;
-        }
-
-        .btn-dl-pdf {
-            background: #1e4b85;
-            color: #fff;
-            padding: 7px 13px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 13.5px;
-            line-height: 1.3;
-        }
-
-        .sheet-page-container {
-            width: 216mm;
-            min-height: 356mm;
-            margin: 0 auto;
-            background: #fff;
-            padding: 7mm 9.5mm;
-            box-shadow: 0 6px 24px rgba(15, 41, 74, 0.14);
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .sheet-page-container.size-a4 {
-            width: 210mm;
-            min-height: 297mm;
-            padding: 6mm 8.5mm;
-        }
-
-        .form-top-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding-bottom: 3px;
-            margin-bottom: 5px;
-            gap: 10px;
-        }
-
-        .header-side-spacer {
-            width: 128px;
-            flex-shrink: 0;
-        }
-
-        .header-center {
-            flex: 1;
-            text-align: center;
-        }
-
-        .company-name {
-            display: inline-block;
-            font-size: 21px;
-            font-weight: 700;
-            color: var(--primary);
-            text-transform: uppercase;
-            line-height: 1.15;
-            padding-bottom: 2px;
-            border-bottom: 2px solid var(--primary);
-        }
-
-        .header-photos-box {
-            display: flex;
-            gap: 6px;
-            flex-shrink: 0;
-            align-items: flex-start;
-        }
-
-        .photo-slot {
-            width: 58px;
-            height: 68px;
-            border: 1px solid #64748b;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            font-weight: 600;
-            color: #334155;
-            background: #f8fafc;
-            overflow: hidden;
-            text-align: center;
-            padding: 2px;
-        }
-
-        .photo-slot img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: none;
-        }
-
-        .num-serial-line {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #eef2ff;
-            border: 1.5px solid var(--primary);
-            padding: 5px 10px;
-            border-radius: 5px;
-            margin-bottom: 6px;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .inline-num-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .inline-num-group.form-no-group {
-            flex: 0 0 auto;
-        }
-
-        .inline-num-group.sh-mid-group {
-            flex: 1 1 auto;
-            justify-content: center;
-            min-width: 190px;
-        }
-
-        .inline-num-group.folio-right-group {
-            flex: 0 0 auto;
-            margin-left: auto;
-            justify-content: flex-end;
-        }
-
-        .inline-num-group label {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--primary);
-            white-space: nowrap;
-        }
-
-        .form-no-auto {
-            width: 58px;
-            padding: 3px 6px;
-            font-size: 12.5px;
-            font-weight: 700;
-            text-align: center;
-            background: #e2e8f0;
-            border: 1px solid #94a3b8;
-            border-radius: 4px;
-            color: var(--primary);
-        }
-
-        .sh-number-auto-display {
-            width: 112px;
-            padding: 3px 7px;
-            font-size: 12.5px;
-            font-weight: 700;
-            text-align: center;
-            background: #e2e8f0;
-            border: 1px solid #94a3b8;
-            border-radius: 4px;
-            color: var(--primary);
-            outline: none;
-        }
-
-        .share-calc-strip {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            background: #f8fafc;
-            border: 1.5px solid var(--primary);
-            padding: 5px 8px;
-            border-radius: 6px;
-            margin-bottom: 6px;
-            align-items: center;
-        }
-
-        .calc-box {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        .lot-box-inner {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            background: #fff;
-            border: 1.5px solid var(--secondary);
-            border-radius: 4px;
-            padding: 2px 6px;
-            gap: 3px;
-            min-height: 28px;
-        }
-
-        .lot-prefix-fixed {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--primary);
-            white-space: nowrap;
-            user-select: none;
-        }
-
-        .lot-box-inner input.lot-field {
-            width: 34px;
-            min-width: 26px;
-            border: none;
-            background: transparent;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #0f172a;
-            outline: none;
-            padding: 0;
-        }
-
-        .lot-inline-word {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--secondary);
-            white-space: nowrap;
-        }
-
-        .calc-box input.auto-field {
-            width: 100%;
-            padding: 2px 7px;
-            font-size: 12px;
-            font-weight: 700;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            background: #e2e8f0;
-            color: var(--primary);
-            min-height: 28px;
-        }
-
-        .section-title {
-            background: var(--primary);
-            color: #fff;
-            padding: 3px 9px;
-            font-size: 13px;
-            font-weight: 700;
-            border-radius: 4px;
-            margin: 5px 0 4px 0;
-            line-height: 1.3;
-        }
-
-        .address-sub-box {
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            border-radius: 5px;
-            padding: 5px 8px;
-            margin-bottom: 4px;
-        }
-
-        .address-dual-header {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 4px 10px;
-            border-bottom: 1px solid #cbd5e1;
-            padding-bottom: 2px;
-            margin-bottom: 4px;
-            align-items: center;
-        }
-
-        .addr-col-head-left {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--primary);
-            text-align: left;
-            white-space: nowrap;
-        }
-
-        .addr-col-head-right {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--primary);
-            text-align: left;
-            padding-left: 29%;
-            white-space: nowrap;
-        }
-
-        .addr-middle-divider {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 8px;
-            padding: 1px 2px;
-            margin: 2px 0 3px 0;
-        }
-
-        .addr-middle-divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            border-top: 1px dashed #94a3b8;
-        }
-
-        .same-addr-btn {
-            padding: 2px 9px;
-            font-size: 11.5px;
-            font-weight: 700;
-            border: 1.5px solid var(--secondary);
-            background: #e0f2fe;
-            color: var(--primary);
-            border-radius: 4px;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .same-addr-btn:hover,
-        .same-addr-btn.active {
-            background: var(--secondary);
-            color: #fff;
-        }
-
-        .two-col-rows {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 4px 10px;
-            margin-bottom: 3px;
-            align-items: start;
-        }
-
-        .inline-field {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 6px;
-            min-width: 0;
-        }
-
-        .inline-field.align-top {
-            align-items: flex-start;
-        }
-
-        .inline-field label {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #0f172a;
-            flex: 0 0 110px;
-            padding-top: 2px;
-            line-height: 1.25;
-            white-space: nowrap;
-        }
-
-        .inline-field input,
-        .inline-field textarea {
-            flex: 1;
-            min-width: 0;
-            padding: 3px 7px;
-            font-size: 12.5px;
-            font-weight: 500;
-            line-height: 1.3;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            background: #fff;
-            color: #0f172a;
-            outline: none;
-        }
-
-        .inline-field textarea {
-            resize: none;
-            overflow: hidden;
-            line-height: 1.3;
-            min-height: 28px;
-            white-space: pre-wrap;
-        }
-
-        .inline-field input:focus,
-        .inline-field textarea:focus {
-            border-color: var(--secondary);
-        }
-
-        .upload-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 5px 10px;
-            background: #f1f5f9;
-            padding: 6px 8px;
-            border-radius: 5px;
-            border: 1px dashed #94a3b8;
-            margin: 5px 0;
-        }
-
-        .upload-inline {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 6px;
-            min-width: 0;
-        }
-
-        .upload-inline label {
-            font-size: 12px;
-            font-weight: 700;
-            color: #0f172a;
-            flex: 0 0 132px;
-            white-space: nowrap;
-        }
-
-        .upload-inline input[type="file"] {
-            flex: 1;
-            min-width: 0;
-            font-size: 11px;
-        }
-
-        .upload-limit-hint {
-            grid-column: 1 / -1;
-            font-size: 11px;
-            font-weight: 600;
-            color: #334155;
-            line-height: 1.35;
-        }
-
-        .agreement-box {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            background: #fffbeb;
-            border: 1px solid #fcd34d;
-            padding: 5px 8px;
-            border-radius: 5px;
-            font-size: 12.5px;
-            font-weight: 500;
-            line-height: 1.3;
-            margin-top: 5px;
-        }
-
-        .signature-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-top: 14px;
-            gap: 10px;
-        }
-
-        .sig-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            min-width: 120px;
-        }
-
-        .sig-img-wrap {
-            height: 22px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            margin-bottom: 2px;
-        }
-
-        .sig-img-wrap img {
-            max-height: 20px;
-            max-width: 105px;
-            object-fit: contain;
-            display: none;
-        }
-
-        .sig-line-label {
-            border-top: 1px solid #334155;
-            padding: 2px 8px 0 8px;
-            font-size: 12px;
-            font-weight: 700;
-            color: #0f172a;
-            line-height: 1.25;
-            text-align: center;
-            white-space: nowrap;
-        }
-
-        .entry-ok-wrap {
-            margin-top: 10px;
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .btn-ok {
-            flex: 1;
-            min-width: 180px;
-            padding: 9px;
-            background: var(--primary);
-            color: #fff;
-            font-size: 14.5px;
-            font-weight: 700;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .btn-ok:hover {
-            background: var(--secondary);
-        }
-
-        .btn-draft-save {
-            padding: 9px 14px;
-            background: #f59e0b;
-            color: #fff;
-            font-size: 13.5px;
-            font-weight: 700;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .btn-draft-save:hover {
-            background: #d97706;
-        }
-
-        .btn-draft-clear {
-            padding: 9px 12px;
-            background: #e2e8f0;
-            color: #334155;
-            font-size: 13px;
-            font-weight: 700;
-            border: 1px solid #94a3b8;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .draft-status-note {
-            width: 100%;
-            font-size: 12px;
-            color: #047857;
-            font-weight: 600;
-            text-align: center;
-            margin-top: 2px;
-        }
-
-        body.lang-bn .only-en-field,
-        body.lang-bn .addr-col-head-right,
-        body.lang-bn .preview-dual-subhead span:last-child {
-            display: none !important;
-        }
-
-        body.lang-en .only-bn-field,
-        body.lang-en .addr-col-head-left,
-        body.lang-en .preview-dual-subhead span:first-child {
-            display: none !important;
-        }
-
-        body.lang-bn .two-col-rows:not(.keep-two-col),
-        body.lang-en .two-col-rows:not(.keep-two-col) {
-            grid-template-columns: 1fr;
-        }
-
-        body.lang-bn .address-dual-header,
-        body.lang-en .address-dual-header {
-            grid-template-columns: 1fr;
-        }
-
-        body.lang-bn .preview-summary-grid,
-        body.lang-en .preview-summary-grid {
-            grid-template-columns: 1fr;
-        }
-
-        #preview-page-view {
-            display: none;
-            border: 2px solid var(--secondary);
-        }
-
-        .preview-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #dbeafe;
-            border: 1px solid #3b82f6;
-            padding: 6px 10px;
-            border-radius: 5px;
-            margin-bottom: 6px;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--primary);
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .btn-back-edit {
-            padding: 4px 12px;
-            border: 1px solid var(--primary);
-            background: #fff;
-            color: var(--primary);
-            border-radius: 4px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 12.5px;
-        }
-
-        .preview-dual-subhead {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 4px 10px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--secondary);
-            border-bottom: 1px solid #cbd5e1;
-            padding-bottom: 2px;
-            margin: 4px 0 2px 0;
-        }
-
-        .preview-dual-subhead span:first-child {
-            text-align: left;
-        }
-
-        .preview-dual-subhead span:last-child {
-            text-align: left;
-            padding-left: 110px;
-        }
-
-        .preview-summary-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 3px 10px;
-            font-size: 12px;
-            margin-bottom: 3px;
-            align-items: start;
-        }
-
-        .preview-row {
-            display: flex;
-            align-items: flex-start;
-            border-bottom: 1px dotted #cbd5e1;
-            padding: 1.5px 0;
-            gap: 6px;
-            min-width: 0;
-        }
-
-        .preview-key {
-            font-weight: 700;
-            color: #334155;
-            min-width: 106px;
-            flex-shrink: 0;
-        }
-
-        .preview-val {
-            color: #0f172a;
-            flex: 1;
-            min-width: 0;
-            white-space: pre-wrap;
-            line-height: 1.3;
-        }
-
-        .preview-full-row {
-            grid-column: span 2;
-        }
-
-        .preview-submit-wrap {
-            margin-top: 8px;
-        }
-
-        .btn-final-submit {
-            width: 100%;
-            padding: 9px;
-            background: #059669;
-            color: #fff;
-            font-size: 14.5px;
-            font-weight: 700;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .completed-view-box {
-            display: none;
-            width: 216mm;
-            max-width: 100%;
-            margin: 0 auto;
-            background: #fff;
-            padding: 16px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(15, 41, 74, 0.12);
-            border: 1px solid #cbd5e1;
-        }
-
-        .completed-scroll-wrap {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .completed-list-table {
-            width: 100%;
-            min-width: 540px;
-            border-collapse: collapse;
-            font-size: 13.5px;
-            margin-top: 10px;
-        }
-
-        .completed-list-table th,
-        .completed-list-table td {
-            border: 1px solid #cbd5e1;
-            padding: 8px 11px;
-            text-align: left;
-            white-space: nowrap;
-            vertical-align: middle;
-        }
-
-        .completed-list-table th {
-            background: var(--primary);
-            color: #fff;
-        }
-
-        .btn-open-completed {
-            padding: 5px 12px;
-            background: var(--secondary);
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 12.5px;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .sheet-container {
-            display: none;
-            max-width: 100%;
-            background: #fff;
-            padding: 16px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .sheet-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .quick-sh-box {
-            background: #f0f9ff;
-            border: 1.5px solid #0284c7;
-            border-radius: 8px;
-            padding: 10px 12px;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .quick-sh-box label {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .quick-sh-box input {
-            padding: 6px 9px;
-            border: 1px solid #64748b;
-            border-radius: 4px;
-            font-size: 13px;
-            font-weight: 600;
-            background: #fff;
-        }
-
-        .btn-quick-update {
-            padding: 7px 14px;
-            background: #0284c7;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .admin-tools-card {
-            background: #f8fafc;
-            border: 1.5px solid #94a3b8;
-            border-radius: 8px;
-            padding: 12px 14px;
-            margin-bottom: 14px;
-        }
-
-        .link-copy-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-top: 6px;
-        }
-
-        .link-readonly-input {
-            flex: 1;
-            min-width: 220px;
-            padding: 6px 9px;
-            border: 1px solid #64748b;
-            border-radius: 4px;
-            font-size: 12.5px;
-            background: #fff;
-            color: #0f172a;
-        }
-
-        #shareholderTable {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13.5px;
-            white-space: nowrap;
-        }
-
-        #shareholderTable td.addr-multiline {
-            white-space: normal;
-            min-width: 220px;
-            max-width: 290px;
-            line-height: 1.45;
-        }
-
-        #shareholderTable th,
-        #shareholderTable td {
-            border: 1px solid #cbd5e1;
-            padding: 7px 9px;
-            text-align: left;
-            vertical-align: middle;
-        }
-
-        #shareholderTable th {
-            background: var(--primary);
-            color: #fff;
-            font-weight: 600;
-        }
-
-        #shareholderTable tr:nth-child(even) {
-            background: #f8fafc;
-        }
-
-        .doc-link {
-            display: inline-block;
-            padding: 2px 7px;
-            background: #e0f2fe;
-            color: #0369a1;
-            border-radius: 3px;
-            font-weight: 600;
-            margin: 1px 2px;
-            font-size: 12px;
-            cursor: pointer;
-            border: 1px solid #bae6fd;
-            text-decoration: none;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0; top: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.72);
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            max-width: 90%;
-            max-height: 90%;
-            text-align: center;
-            overflow: auto;
-        }
-
-        .modal-content img {
-            max-width: 100%;
-            max-height: 68vh;
-            border: 1px solid #cbd5e1;
-            margin-bottom: 14px;
-        }
-
-        .auth-modal-box {
-            max-width: 420px;
-            width: 94%;
-            background: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            text-align: left;
-            box-shadow: 0 12px 32px rgba(15, 41, 74, 0.3);
-        }
-
-        .auth-field {
-            margin-bottom: 10px;
-        }
-
-        .auth-field label {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 4px;
-        }
-
-        .auth-field input {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1px solid #64748b;
-            border-radius: 5px;
-            font-size: 13.5px;
-        }
-
-        .single-form-modal-box {
-            max-width: 760px;
-            width: 95%;
-            max-height: 90vh;
-            overflow-y: auto;
-            text-align: left;
-            background: #fff;
-            padding: 18px 20px;
-            border-radius: 8px;
-            font-size: 13.5px;
-        }
-
-        @page {
-            size: auto portrait;
-            margin: 4mm;
-        }
-
-        @media print {
-            html, body {
-                width: 100% !important;
-                height: auto !important;
-                background: #fff !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                overflow: hidden !important;
-                font-size: 11px !important;
-                line-height: 1.18 !important;
-            }
-            .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print {
-                display: none !important;
-            }
-
-            body:not(.printing-entry) #entry-view,
-            body:not(.printing-preview) #preview-page-view,
-            body:not(.printing-sheet) #sheet-view {
-                display: none !important;
-            }
-
-            body.printing-entry #entry-view,
-            body.printing-preview #preview-page-view {
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
-                width: 100% !important;
-                min-height: 0 !important;
-                max-height: 100% !important;
-                box-shadow: none !important;
-                border: none !important;
-                padding: 2mm 3mm !important;
-                margin: 0 !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-
-            body.printing-sheet #sheet-view {
-                display: block !important;
-                width: 100% !important;
-                box-shadow: none !important;
-                border: none !important;
-                padding: 2mm !important;
-                margin: 0 !important;
-            }
-
-            .form-top-header {
-                margin-bottom: 2px !important;
-                padding-bottom: 1px !important;
-            }
-            .company-name {
-                display: inline-block !important;
-                font-size: 17px !important;
-                border-bottom: 1.5px solid #0f294a !important;
-            }
-            .photo-slot {
-                width: 46px !important;
-                height: 54px !important;
-            }
-            .num-serial-line, .share-calc-strip {
-                padding: 2.5px 6px !important;
-                margin-bottom: 3px !important;
-            }
-            .section-title {
-                font-size: 11px !important;
-                padding: 2px 7px !important;
-                margin: 2.5px 0 2px 0 !important;
-            }
-            .address-sub-box {
-                padding: 2.5px 6px !important;
-                margin-bottom: 2.5px !important;
-            }
-            .two-col-rows {
-                gap: 2px 8px !important;
-                margin-bottom: 2px !important;
-            }
-            .inline-field label,
-            .inline-field input,
-            .inline-field textarea,
-            .preview-summary-grid,
-            .preview-dual-subhead,
-            .agreement-box {
-                font-size: 11px !important;
-                line-height: 1.18 !important;
-            }
-            .inline-field input,
-            .inline-field textarea {
-                padding: 1px 5px !important;
-                min-height: 18px !important;
-                border: 1px solid #cbd5e1 !important;
-                border-radius: 3px !important;
-                background: #fff !important;
-            }
-            .agreement-box {
-                padding: 2.5px 6px !important;
-                margin-top: 2.5px !important;
-            }
-            .signature-row {
-                margin-top: 6px !important;
-                padding-bottom: 1mm !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ELTRON PRIVATE LIMITED — Share Application Form</title>
+
+<!-- Firebase compat SDK (classic script so var firebase works cleanly) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --brand: #0b3b6f;
+    --brand-2: #12569e;
+    --ok: #15803d;
+    --warn: #b45309;
+    --err: #b91c1c;
+    --soft: #eef4fa;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 24px auto 64px;
+    padding: 0 16px;
+  }
+
+  .topbar {
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    color: #fff;
+    padding: 22px 24px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(11, 59, 111, 0.16);
+  }
+
+  .topbar h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    letter-spacing: 0.3px;
+  }
+
+  .topbar p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.92;
+  }
+
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  .chip.live { background: #16a34a; color: #fff; }
+  .chip.local { background: #d97706; color: #fff; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 18px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    color: var(--brand);
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .full { grid-column: 1 / -1; }
+
+  @media (max-width: 680px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #1e293b;
+  }
+
+  .req { color: var(--err); }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+  }
+
+  textarea { min-height: 76px; resize: vertical; }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--brand-2);
+    box-shadow: 0 0 0 3px rgba(18, 86, 158, 0.12);
+  }
+
+  .file-box {
+    border: 1px dashed #94a3b8;
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  .file-meta {
+    font-size: 12px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .file-meta.ok { color: var(--ok); }
+  .file-meta.err { color: var(--err); }
+
+  .preview-img {
+    margin-top: 8px;
+    max-width: 160px;
+    max-height: 160px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    display: none;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  .btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: var(--brand-2); }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+
+  .btn-danger {
+    background: #fee2e2;
+    color: var(--err);
+  }
+
+  .alert {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: none;
+  }
+
+  .alert.show { display: block; }
+  .alert.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+  .alert.err { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+  .alert.warn { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+
+  .admin-panel {
+    display: none;
+    margin-top: 24px;
+    border: 2px solid var(--brand);
+  }
+
+  .admin-panel.show { display: block; }
+
+  .admin-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 720px;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  .detail-box {
+    margin-top: 16px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: none;
+  }
+
+  .detail-box.show { display: block; }
+
+  .doc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .doc-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px;
+    background: #fff;
+    font-size: 12px;
+  }
+
+  .doc-card img {
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    background: #f1f5f9;
+    border-radius: 6px;
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>ELTRON PRIVATE LIMITED</h1>
+    <p>শেয়ার আবেদন ফরম (Share Application Form) — তথ্য ও প্রয়োজনীয় নথিপত্র জমা দিন</p>
+    <div class="status-row">
+      <span id="dbStatusChip" class="chip local">Checking Firebase...</span>
+      <span id="adminBadge" class="chip" style="display:none; background:#0f172a;">Admin Session Active</span>
+    </div>
+  </div>
 
-    <div class="admin-center-strip secret-admin-only no-print">
-        <button type="button" id="adminBoardBtn" class="btn-admin-board">অ্যাডমিন বোর্ড</button>
-        <button type="button" id="adminSideLoginBtn" class="btn-admin-login-side">লগইন</button>
-        <button type="button" id="adminLogoutBtn" class="btn-admin-logout" style="display:none;">লগআউট</button>
-        <span id="adminCredentialStatus" class="admin-status-chip">অ্যাডমিন লকড</span>
+  <form id="shareForm" novalidate>
+    <!-- ১. আবেদনকারীর তথ্য -->
+    <div class="card">
+      <h2>১. আবেদনকারীর তথ্য (Applicant Information)</h2>
+      <div class="grid">
+        <div>
+          <label for="applicantName">পূর্ণ নাম (Full Name) <span class="req">*</span></label>
+          <input id="applicantName" name="applicantName" type="text" required placeholder="আবেদনকারীর পূর্ণ নাম" />
+        </div>
+        <div>
+          <label for="nidNumber">জাতীয় পরিচয়পত্র নম্বর (NID) <span class="req">*</span></label>
+          <input id="nidNumber" name="nidNumber" type="text" required placeholder="NID নম্বর" />
+        </div>
+        <div>
+          <label for="fatherName">পিতার নাম <span class="req">*</span></label>
+          <input id="fatherName" name="fatherName" type="text" required />
+        </div>
+        <div>
+          <label for="motherName">মাতার নাম <span class="req">*</span></label>
+          <input id="motherName" name="motherName" type="text" required />
+        </div>
+        <div>
+          <label for="dob">জন্ম তারিখ (Date of Birth) <span class="req">*</span></label>
+          <input id="dob" name="dob" type="date" required />
+        </div>
+        <div>
+          <label for="phone">মোবাইল নম্বর <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" required placeholder="01XXXXXXXXX" />
+        </div>
+        <div>
+          <label for="email">ইমেইল ঠিকানা</label>
+          <input id="email" name="email" type="email" placeholder="example@mail.com" />
+        </div>
+        <div>
+          <label for="tinNumber">ই-টিআইএন (e-TIN) নম্বর</label>
+          <input id="tinNumber" name="tinNumber" type="text" placeholder="TIN নম্বর (যদি থাকে)" />
+        </div>
+        <div>
+          <label for="shareQty">আবেদিত শেয়ার সংখ্যা <span class="req">*</span></label>
+          <input id="shareQty" name="shareQty" type="number" min="1" step="1" required placeholder="যেমন: 100" />
+        </div>
+        <div>
+          <label for="shareAmount">মোট টাকার পরিমাণ (BDT)</label>
+          <input id="shareAmount" name="shareAmount" type="number" min="0" step="any" placeholder="পরিমাণ" />
+        </div>
+        <div class="full">
+          <label for="presentAddress">বর্তমান ঠিকানা <span class="req">*</span></label>
+          <textarea id="presentAddress" name="presentAddress" required></textarea>
+        </div>
+        <div class="full">
+          <label for="permanentAddress">স্থায়ী ঠিকানা <span class="req">*</span></label>
+          <textarea id="permanentAddress" name="permanentAddress" required></textarea>
+        </div>
+      </div>
     </div>
 
-    <div class="nav-bar admin-only no-print">
-        <div class="nav-buttons">
-            <button type="button" class="btn-tab active" id="tabFormBtn">শেয়ার আবেদন ফরম</button>
-            <button type="button" class="completed-forms-btn" id="tabCompletedBtn">কমপ্লিটেড ফরম: ০</button>
-            <button type="button" class="btn-tab" id="tabSheetBtn">শেয়ারহোল্ডার সিট</button>
+    <!-- ২. নমিনীর তথ্য -->
+    <div class="card">
+      <h2>২. নমিনীর তথ্য (Nominee Information)</h2>
+      <div class="grid">
+        <div>
+          <label for="nomineeName">নমিনীর পূর্ণ নাম <span class="req">*</span></label>
+          <input id="nomineeName" name="nomineeName" type="text" required />
         </div>
-        <div class="print-controls">
-            <select id="langModeSelect" class="ctrl-select">
-                <option value="both" selected>বাংলা + ইংলিশ</option>
-                <option value="bn">শুধু বাংলা</option>
-                <option value="en">শুধু ইংলিশ</option>
-            </select>
-            <select id="pageSizeSelect" class="ctrl-select">
-                <option value="legal" selected>Legal সাইজ</option>
-                <option value="a4">A4 সাইজ</option>
-            </select>
-            <button type="button" class="btn-print" id="printFormBtn">প্রিন্ট করুন</button>
-            <button type="button" class="btn-dl-pdf" id="downloadPdfBtn">ডাউনলোড (PDF)</button>
+        <div>
+          <label for="nomineeRelation">আবেদনকারীর সাথে সম্পর্ক <span class="req">*</span></label>
+          <input id="nomineeRelation" name="nomineeRelation" type="text" required placeholder="যেমন: স্ত্রী, সন্তান, পিতা/মাতা" />
         </div>
+        <div>
+          <label for="nomineeNidNo">নমিনীর NID নম্বর <span class="req">*</span></label>
+          <input id="nomineeNidNo" name="nomineeNidNo" type="text" required />
+        </div>
+        <div>
+          <label for="nomineePhone">নমিনীর মোবাইল নম্বর</label>
+          <input id="nomineePhone" name="nomineePhone" type="tel" />
+        </div>
+        <div class="full">
+          <label for="nomineeAddress">নমিনীর ঠিকানা</label>
+          <textarea id="nomineeAddress" name="nomineeAddress"></textarea>
+        </div>
+      </div>
     </div>
 
-    <div id="entry-view" class="sheet-page-container">
-        <div class="form-top-header">
-            <div class="header-side-spacer"></div>
-            <div class="header-center">
-                <div class="company-name">ELTRON PRIVATE LIMITED</div>
-            </div>
-            <div class="header-photos-box">
-                <div class="photo-slot">
-                    <span id="lblEntryAppPhoto">Applicant Photo</span>
-                    <img id="entryAppPhotoImg" alt="Applicant Photo">
-                </div>
-                <div class="photo-slot">
-                    <span id="lblEntryNomPhoto">Nominee Photo</span>
-                    <img id="entryNomPhotoImg" alt="Nominee Photo">
-                </div>
-            </div>
+    <!-- ৩. নথিপত্র আপলোড -->
+    <div class="card">
+      <h2>৩. নথিপত্র আপলোড (Documents Upload)</h2>
+      <div class="grid">
+        <!-- Applicant Photo: strict <= 200 KB & max 600x600 -->
+        <div class="file-box">
+          <label for="applicantPhoto">আবেদনকারীর ছবি <span class="req">*</span></label>
+          <input id="applicantPhoto" type="file" accept="image/jpeg,image/png,image/webp" required />
+          <div class="hint">সর্বোচ্চ ২০০ KB, JPG/PNG/WebP, সর্বোচ্চ ৬০০×৬০০ পিক্সেল।</div>
+          <div id="meta_applicantPhoto" class="file-meta"></div>
+          <img id="prev_applicantPhoto" class="preview-img" alt="Applicant Photo Preview" />
         </div>
 
-        <form id="shareApplicationForm" onsubmit="return false;">
-            <div class="num-serial-line">
-                <div class="inline-num-group form-no-group">
-                    <label for="formNo">ফরম নাম্বার:</label>
-                    <input type="text" id="formNo" value="০১" readonly tabindex="-1" class="form-no-auto">
-                </div>
-                <div class="inline-num-group sh-mid-group">
-                    <label for="shareholderNoInput">শেয়ারহোল্ডার নাম্বার:</label>
-                    <input type="text" id="shareholderNoInput" class="sh-number-auto-display" readonly tabindex="-1" value="">
-                </div>
-                <div class="inline-num-group folio-right-group">
-                    <label for="rjscFolioNoInput">আরজেএসসি ফোলিও নাম্বার:</label>
-                    <input type="text" id="rjscFolioNoInput" class="sh-number-auto-display" readonly tabindex="-1" value="">
-                </div>
-            </div>
+        <!-- Applicant Signature: strict <= 200 KB & max 600x300 -->
+        <div class="file-box">
+          <label for="applicantSign">আবেদনকারীর স্বাক্ষর <span class="req">*</span></label>
+          <input id="applicantSign" type="file" accept="image/jpeg,image/png,image/webp" required />
+          <div class="hint">সর্বোচ্চ ২০০ KB, JPG/PNG/WebP, সর্বোচ্চ ৬০০×৩০০ পিক্সেল।</div>
+          <div id="meta_applicantSign" class="file-meta"></div>
+          <img id="prev_applicantSign" class="preview-img" alt="Applicant Signature Preview" />
+        </div>
 
-            <div class="share-calc-strip keep-two-col">
-                <div class="calc-box">
-                    <div class="lot-box-inner">
-                        <span class="lot-prefix-fixed">লট সংখ্যা :</span>
-                        <input type="text" id="lotCount" inputmode="numeric" class="lot-field" required>
-                        <span id="lotInWords" class="lot-inline-word"></span>
-                    </div>
-                </div>
-                <div class="calc-box">
-                    <input type="text" id="shareCount" value="শেয়ার সংখ্যা :" readonly tabindex="-1" class="auto-field">
-                </div>
-                <div class="calc-box">
-                    <input type="text" id="sharePrice" value="টাকা= ১০০/-" readonly tabindex="-1" class="auto-field">
-                </div>
-                <div class="calc-box">
-                    <input type="text" id="totalAmount" value="টাকা=" readonly tabindex="-1" class="auto-field">
-                </div>
-            </div>
+        <!-- Applicant NID: free size -->
+        <div class="file-box">
+          <label for="applicantNid">আবেদনকারীর NID কপি <span class="req">*</span></label>
+          <input id="applicantNid" type="file" accept="image/*,application/pdf" required />
+          <div class="hint">ফ্রি-সাইজ (ছবি বা PDF গ্রহণযোগ্য)।</div>
+          <div id="meta_applicantNid" class="file-meta"></div>
+          <img id="prev_applicantNid" class="preview-img" alt="Applicant NID Preview" />
+        </div>
 
-            <div class="section-title">আবেদনকারী ইনফরমেশন</div>
+        <!-- Nominee Photo: strict <= 200 KB & max 600x600 -->
+        <div class="file-box">
+          <label for="nomineePhoto">নমিনীর ছবি <span class="req">*</span></label>
+          <input id="nomineePhoto" type="file" accept="image/jpeg,image/png,image/webp" required />
+          <div class="hint">সর্বোচ্চ ২০০ KB, JPG/PNG/WebP, সর্বোচ্চ ৬০০×৬০০ পিক্সেল।</div>
+          <div id="meta_nomineePhoto" class="file-meta"></div>
+          <img id="prev_nomineePhoto" class="preview-img" alt="Nominee Photo Preview" />
+        </div>
 
-            <div class="two-col-rows">
-                <div class="inline-field only-bn-field">
-                    <label for="appNameBn">আবেদনকারীর নাম</label>
-                    <input type="text" id="appNameBn" placeholder="বাংলা" required>
-                </div>
-                <div class="inline-field only-en-field">
-                    <label for="appNameEn">Applicant Name</label>
-                    <input type="text" id="appNameEn" placeholder="English" required>
-                </div>
+        <!-- Nominee NID: free size -->
+        <div class="file-box">
+          <label for="nomineeNid">নমিনীর NID কপি <span class="req">*</span></label>
+          <input id="nomineeNid" type="file" accept="image/*,application/pdf" required />
+          <div class="hint">ফ্রি-সাইজ (ছবি বা PDF গ্রহণযোগ্য)।</div>
+          <div id="meta_nomineeNid" class="file-meta"></div>
+          <img id="prev_nomineeNid" class="preview-img" alt="Nominee NID Preview" />
+        </div>
 
-                <div class="inline-field only-bn-field">
-                    <label for="appFatherBn">পিতার নাম</label>
-                    <input type="text" id="appFatherBn" placeholder="বাংলা" required>
-                </div>
-                <div class="inline-field only-en-field">
-                    <label for="appFatherEn">Father's Name</label>
-                    <input type="text" id="appFatherEn" placeholder="English" required>
-                </div>
+        <!-- Nominee Signature: free size -->
+        <div class="file-box">
+          <label for="nomineeSign">নমিনীর স্বাক্ষর <span class="req">*</span></label>
+          <input id="nomineeSign" type="file" accept="image/*,application/pdf" required />
+          <div class="hint">ফ্রি-সাইজ (ছবি বা PDF গ্রহণযোগ্য)।</div>
+          <div id="meta_nomineeSign" class="file-meta"></div>
+          <img id="prev_nomineeSign" class="preview-img" alt="Nominee Signature Preview" />
+        </div>
 
-                <div class="inline-field only-bn-field">
-                    <label for="appMotherBn">মাতার নাম</label>
-                    <input type="text" id="appMotherBn" placeholder="বাংলা" required>
-                </div>
-                <div class="inline-field only-en-field">
-                    <label for="appMotherEn">Mother's Name</label>
-                    <input type="text" id="appMotherEn" placeholder="English" required>
-                </div>
+        <!-- TIN Certificate: PDF only <= 2 MB -->
+        <div class="file-box">
+          <label for="tinPdf">TIN সার্টিফিকেট (শুধুমাত্র PDF)</label>
+          <input id="tinPdf" type="file" accept="application/pdf" />
+          <div class="hint">শুধুমাত্র PDF, সর্বোচ্চ ২ MB।</div>
+          <div id="meta_tinPdf" class="file-meta"></div>
+        </div>
 
-                <div class="inline-field only-bn-field">
-                    <label for="appSpouseBn">স্বামী বা স্ত্রীর নাম</label>
-                    <input type="text" id="appSpouseBn" placeholder="বাংলা">
-                </div>
-                <div class="inline-field only-en-field">
-                    <label for="appSpouseEn">Spouse Name</label>
-                    <input type="text" id="appSpouseEn" placeholder="English">
-                </div>
+        <!-- Tax Return: PDF only <= 2 MB -->
+        <div class="file-box">
+          <label for="returnPdf">আয়কর রিটার্ন কপি (শুধুমাত্র PDF)</label>
+          <input id="returnPdf" type="file" accept="application/pdf" />
+          <div class="hint">শুধুমাত্র PDF, সর্বোচ্চ ২ MB।</div>
+          <div id="meta_returnPdf" class="file-meta"></div>
+        </div>
+      </div>
 
-                <div class="inline-field">
-                    <label for="appNid">NID Number</label>
-                    <input type="text" id="appNid" class="english-digits-only" placeholder="NID Number" required>
-                </div>
-                <div class="inline-field">
-                    <label for="appDob">Date of Birth</label>
-                    <input type="text" id="appDob" placeholder="DD/MM/YYYY" required>
-                </div>
+      <div class="btns">
+        <button id="submitBtn" type="submit" class="btn-primary">আবেদন জমা দিন (Submit Application)</button>
+        <button id="resetBtn" type="reset" class="btn-secondary">ফরম রিসেট করুন</button>
+      </div>
 
-                <div class="inline-field">
-                    <label for="appMobile">Mobile Number</label>
-                    <input type="tel" id="appMobile" class="english-digits-only" placeholder="Mobile Number" required>
-                </div>
-                <div class="inline-field">
-                    <label for="appTin">TIN Number</label>
-                    <input type="text" id="appTin" class="english-digits-only" placeholder="Optional">
-                </div>
+      <div id="formAlert" class="alert"></div>
+    </div>
+  </form>
 
-                <div class="inline-field" style="grid-column: 1 / -1;">
-                    <label for="appEmail">Email</label>
-                    <input type="email" id="appEmail" placeholder="Optional">
-                </div>
-            </div>
-
-            <div class="address-sub-box">
-                <div class="address-dual-header">
-                    <div class="addr-col-head-left">বর্তমান ঠিকানা</div>
-                    <div class="addr-col-head-right">Present Address</div>
-                </div>
-                <div class="two-col-rows">
-                    <div class="inline-field only-bn-field">
-                        <label for="appPresDivBn">বিভাগ</label>
-                        <input type="text" id="appPresDivBn" placeholder="বিভাগ" required>
-                    </div>
-                    <div class="inline-field only-en-field">
-                        <label for="appPresDivEn">Division</label>
-                        <input type="text" id="appPresDivEn" placeholder="Division" required>
-                    </div>
-
-                    <div class="inline-field only-bn-field">
-                        <label for="appPresDistBn">জেলা</label>
-                        <input type="text" id="appPresDistBn" placeholder="জেলা" required>
-                    </div>
-                    <div class="inline-field only-en-field">
-                        <label for="appPresDistEn">District</label>
-                        <input type="text" id="appPresDistEn" placeholder="District" required>
-                    </div>
-
-                    <div class="inline-field only-bn-field">
-                        <label for="appPresUpzBn">উপজেলা / সিটি কর্পোরেশন</label>
-                        <input type="text" id="appPresUpzBn" placeholder="উপজেলা / সিটি কর্পোরেশন" required>
-                    </div>
-                    <div class="inline-field only-en-field">
-                        <label for="appPresUpzEn">Upazila / City Corp.</label>
-                        <input type="text" id="appPresUpzEn" placeholder="Upazila / City Corp." required>
-                    </div>
-
-                    <div class="inline-field align-top only-bn-field">
-                        <label for="appPresDetBn">বিস্তারিত ঠিকানা</label>
-                        <textarea id="appPresDetBn" rows="2" class="auto-grow" placeholder="বাসা, হোল্ডিং, রোড নং, গ্রাম/এলাকা" required></textarea>
-                    </div>
-                    <div class="inline-field align-top only-en-field">
-                        <label for="appPresDetEn">Detail Address</label>
-                        <textarea id="appPresDetEn" rows="2" class="auto-grow" placeholder="House, Holding, Road No., Village/Area" required></textarea>
-                    </div>
-                </div>
-            </div>
-
-            <div class="addr-middle-divider no-print">
-                <button type="button" class="same-addr-btn" id="sameAsPresentBtn">Same as Present Address</button>
-            </div>
-
-            <div class="address-sub-box">
-                <div class="address-dual-header">
-                    <div class="addr-col-head-left">স্থায়ী ঠিকানা</div>
-                    <div class="addr-col-head-right">Permanent Address</div>
-                </div>
-                <div class="two-col-rows">
-                    <div class="inline-field only-bn-field">
-                        <label for="appPermDivBn">বিভাগ</label>
-                        <input type="text" id="appPermDivBn" placeholder="বিভাগ" required>
-                    </div>
-                    <div class="inline-field only-en-field">
-                        <label for="appPermDivEn">Division</label>
-                        <input type="text" id="appPermDivEn" placeholder="Division" required>
-                    </div>
-
-                    <div class="inline-field only-bn-field">
-                        <label for="appPermDistBn">জেলা</label>
-                        <input type="text" id="appPermDistBn" placeholder="জেলা" required>
-                    </div>
-                    <div class="inline-field only-en-field">
-                        <label for="appPermDistEn">District</label>
-                        <input type="text" id="appPermDistEn" placeholder="District" required>
-                    </div>
-
-                    <div class="inline-field only-bn-field">
-                        <label for="appPermUpzBn">উপজেলা / সিটি কর্পোরেশন</label>
-                        <input type="text" id="appPermUpzBn" placeholder="উপজেলা / সিটি কর্পোরেশন" required>
-                    </div>
-                    <div class="inline-field only-en-field">
-                        <label for="appPermUpzEn">Upazila / City Corp.</label>
-                        <input type="text" id="appPermUpzEn" placeholder="Upazila / City Corp." required>
-                    </div>
-
-                    <div class="inline-field align-top only-bn-field">
-                        <label for="appPermDetBn">বিস্তারিত ঠিকানা</label>
-                        <textarea id="appPermDetBn" rows="2" class="auto-grow" placeholder="বাসা, হোল্ডিং, রোড নং, গ্রাম/এলাকা" required></textarea>
-                    </div>
-                    <div class="inline-field align-top only-en-field">
-                        <label for="appPermDetEn">Detail Address</label>
-                        <textarea id="appPermDetEn" rows="2" class="auto-grow" placeholder="House, Holding, Road No., Village/Area" required></textarea>
-                    </div>
-                </div>
-            </div>
-
-            <div class="upload-grid no-print">
-                <div class="upload-inline">
-                    <label for="appPhotoFile">আবেদনকারীর ছবি</label>
-                    <input type="file" id="appPhotoFile" accept="image/*" required>
-                </div>
-                <div class="upload-inline">
-                    <label for="appNidFile">NID Upload</label>
-                    <input type="file" id="appNidFile" accept="image/*" required>
-                </div>
-                <div class="upload-inline">
-                    <label for="appTinPdfFile">TIN সার্টিফিকেট (PDF)</label>
-                    <input type="file" id="appTinPdfFile" accept="application/pdf,.pdf">
-                </div>
-                <div class="upload-inline">
-                    <label for="appReturnPdfFile">লাস্ট রিটার্ন একনলেজমেন্ট (PDF)</label>
-                    <input type="file" id="appReturnPdfFile" accept="application/pdf,.pdf">
-                </div>
-                <div class="upload-inline" style="grid-column: 1 / -1;">
-                    <label for="appSigFile">আবেদনকারীর স্বাক্ষর</label>
-                    <input type="file" id="appSigFile" accept="image/*" required>
-                </div>
-                <div class="upload-limit-hint">
-                    * ছবি: ২০০ KB এর কম ও সাইজ ২১০–৪২০ × ২৭০–৫৪০ px | আবেদনকারীর স্বাক্ষর: ২০০ KB এর কম ও সাইজ ১৫০–৩০০ × ৫০–১০০ px | আবেদনকারী ও নমিনির NID এবং নমিনির স্বাক্ষর: ফ্রি সাইজ | TIN ও Last Return Acknowledgement: শুধু PDF।
-                </div>
-            </div>
-
-            <div class="section-title">নমিনি ইনফরমেশন</div>
-
-            <div class="two-col-rows">
-                <div class="inline-field only-bn-field">
-                    <label for="nomNameBn">নমিনির নাম</label>
-                    <input type="text" id="nomNameBn" placeholder="বাংলা" required>
-                </div>
-                <div class="inline-field only-en-field">
-                    <label for="nomNameEn">Nominee Name</label>
-                    <input type="text" id="nomNameEn" placeholder="English" required>
-                </div>
-
-                <div class="inline-field only-bn-field">
-                    <label for="nomFatherBn">পিতার নাম</label>
-                    <input type="text" id="nomFatherBn" placeholder="বাংলা" required>
-                </div>
-                <div class="inline-field only-en-field">
-                    <label for="nomFatherEn">Father's Name</label>
-                    <input type="text" id="nomFatherEn" placeholder="English" required>
-                </div>
-
-                <div class="inline-field only-bn-field">
-                    <label for="nomMotherBn">মাতার নাম</label>
-                    <input type="text" id="nomMotherBn" placeholder="বাংলা" required>
-                </div>
-                <div class="inline-field only-en-field">
-                    <label for="nomMotherEn">Mother's Name</label>
-                    <input type="text" id="nomMotherEn" placeholder="English" required>
-                </div>
-
-                <div class="inline-field only-bn-field">
-                    <label for="nomSpouseBn">স্বামী বা স্ত্রীর নাম</label>
-                    <input type="text" id="nomSpouseBn" placeholder="বাংলা">
-                </div>
-                <div class="inline-field only-en-field">
-                    <label for="nomSpouseEn">Spouse Name</label>
-                    <input type="text" id="nomSpouseEn" placeholder="English">
-                </div>
-
-                <div class="inline-field">
-                    <label for="nomRelation">Relation</label>
-                    <input type="text" id="nomRelation" placeholder="Relation with Applicant" required>
-                </div>
-                <div class="inline-field">
-                    <label for="nomNid">NID Number</label>
-                    <input type="text" id="nomNid" class="english-digits-only" placeholder="NID Number" required>
-                </div>
-
-                <div class="inline-field">
-                    <label for="nomMobile">Mobile Number</label>
-                    <input type="tel" id="nomMobile" class="english-digits-only" placeholder="Optional">
-                </div>
-                <div class="inline-field">
-                    <label for="nomEmail">Email</label>
-                    <input type="email" id="nomEmail" placeholder="Optional">
-                </div>
-            </div>
-
-            <div class="addr-middle-divider no-print">
-                <button type="button" class="same-addr-btn" id="sameAsAppPresentBtn">Same as Applicant Present Address</button>
-            </div>
-
-            <div class="address-sub-box">
-                <div class="address-dual-header">
-                    <div class="addr-col-head-left">নমিনির ঠিকানা</div>
-                    <div class="addr-col-head-right">Nominee Address</div>
-                </div>
-                <div class="two-col-rows">
-                    <div class="inline-field only-bn-field">
-                        <label for="nomDivBn">বিভাগ</label>
-                        <input type="text" id="nomDivBn" placeholder="বিভাগ" required>
-                    </div>
-                    <div class="inline-field only-en-field">
-                        <label for="nomDivEn">Division</label>
-                        <input type="text" id="nomDivEn" placeholder="Division" required>
-                    </div>
-
-                    <div class="inline-field only-bn-field">
-                        <label for="nomDistBn">জেলা</label>
-                        <input type="text" id="nomDistBn" placeholder="জেলা" required>
-                    </div>
-                    <div class="inline-field only-en-field">
-                        <label for="nomDistEn">District</label>
-                        <input type="text" id="nomDistEn" placeholder="District" required>
-                    </div>
-
-                    <div class="inline-field only-bn-field">
-                        <label for="nomUpzBn">উপজেলা / সিটি কর্পোরেশন</label>
-                        <input type="text" id="nomUpzBn" placeholder="উপজেলা / সিটি কর্পোরেশন" required>
-                    </div>
-                    <div class="inline-field only-en-field">
-                        <label for="nomUpzEn">Upazila / City Corp.</label>
-                        <input type="text" id="nomUpzEn" placeholder="Upazila / City Corp." required>
-                    </div>
-
-                    <div class="inline-field align-top only-bn-field">
-                        <label for="nomDetBn">বিস্তারিত ঠিকানা</label>
-                        <textarea id="nomDetBn" rows="2" class="auto-grow" placeholder="বাসা, হোল্ডিং, রোড নং, গ্রাম/এলাকা" required></textarea>
-                    </div>
-                    <div class="inline-field align-top only-en-field">
-                        <label for="nomDetEn">Detail Address</label>
-                        <textarea id="nomDetEn" rows="2" class="auto-grow" placeholder="House, Holding, Road No., Village/Area" required></textarea>
-                    </div>
-                </div>
-            </div>
-
-            <div class="upload-grid no-print">
-                <div class="upload-inline">
-                    <label for="nomPhotoFile">নমিনির ছবি</label>
-                    <input type="file" id="nomPhotoFile" accept="image/*" required>
-                </div>
-                <div class="upload-inline">
-                    <label for="nomNidFile">Nominee NID Upload</label>
-                    <input type="file" id="nomNidFile" accept="image/*" required>
-                </div>
-                <div class="upload-inline" style="grid-column: 1 / -1;">
-                    <label for="nomSigFile">নমিনির স্বাক্ষর আপলোড</label>
-                    <input type="file" id="nomSigFile" accept="image/*" required>
-                </div>
-            </div>
-
-            <div class="agreement-box">
-                <input type="checkbox" id="agreeCheck" required>
-                <label for="agreeCheck">
-                    উপরের তথ্যগুলো সম্পূর্ণ সঠিক ও নির্ভুল—এই মর্মে আমি সম্মতি প্রদান করছি।
-                </label>
-            </div>
-
-            <div class="signature-row">
-                <div class="sig-item">
-                    <div class="sig-img-wrap">
-                        <img id="entryAppSigImg" alt="Applicant Signature">
-                    </div>
-                    <div class="sig-line-label">আবেদনকারীর স্বাক্ষর</div>
-                </div>
-                <div class="sig-item">
-                    <div class="sig-img-wrap">
-                        <img id="entryNomSigImg" alt="Nominee Signature">
-                    </div>
-                    <div class="sig-line-label">নমিনির স্বাক্ষর</div>
-                </div>
-                <div class="sig-item">
-                    <div class="sig-img-wrap"></div>
-                    <div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div>
-                </div>
-            </div>
-
-            <div class="entry-ok-wrap no-print">
-                <button type="button" class="btn-ok" id="okBtn">Preview</button>
-                <button type="button" class="btn-draft-save" id="saveDraftBtn">ড্রাফট সেভ করুন</button>
-                <button type="button" class="btn-draft-clear" id="clearDraftBtn">ড্রাফট মুছুন</button>
-                <div id="draftStatusNote" class="draft-status-note"></div>
-            </div>
-        </form>
+  <!-- অ্যাডমিন প্যানেল (?admin=eltron_master দিয়ে খুলবে এবং sessionpersist করবে) -->
+  <div id="adminPanel" class="card admin-panel">
+    <div class="admin-head">
+      <div>
+        <h2 style="margin:0; border:none; padding:0;">অ্যাডমিন প্যানেল — জমা হওয়া আবেদনসমূহ</h2>
+        <div id="adminInfoText" class="hint"></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="refreshBtn" type="button" class="btn-secondary">রিফ্রেশ করুন</button>
+        <button id="adminLogoutBtn" type="button" class="btn-danger">লগআউট (Logout)</button>
+      </div>
     </div>
 
-    <div id="preview-page-view" class="sheet-page-container">
-        <div class="preview-top-bar no-print">
-            <span>Preview — ভুল থাকলে Back দিয়ে সংশোধন করুন, ঠিক থাকলে Submit দিন</span>
-            <button type="button" class="btn-back-edit" id="backToEditBtn">Back</button>
-        </div>
+    <div id="adminAlert" class="alert"></div>
 
-        <div class="form-top-header">
-            <div class="header-side-spacer"></div>
-            <div class="header-center">
-                <div class="company-name">ELTRON PRIVATE LIMITED</div>
-            </div>
-            <div class="header-photos-box">
-                <div class="photo-slot">
-                    <span id="lblPrevAppPhoto">Applicant Photo</span>
-                    <img id="prevPageAppPhoto" alt="Applicant Photo">
-                </div>
-                <div class="photo-slot">
-                    <span id="lblPrevNomPhoto">Nominee Photo</span>
-                    <img id="prevPageNomPhoto" alt="Nominee Photo">
-                </div>
-            </div>
-        </div>
-
-        <div class="num-serial-line">
-            <div class="inline-num-group form-no-group">
-                <label>ফরম নাম্বার:</label>
-                <span id="pvFormNo" style="font-weight:700; color:var(--primary);"></span>
-            </div>
-            <div class="inline-num-group sh-mid-group">
-                <label>শেয়ারহোল্ডার নাম্বার:</label>
-                <span id="pvShareholderNo" style="font-weight:700; color:#0f172a;"></span>
-            </div>
-            <div class="inline-num-group folio-right-group">
-                <label>আরজেএসসি ফোলিও নাম্বার:</label>
-                <span id="pvRjscFolioNo" style="font-weight:700; color:#0f172a;"></span>
-            </div>
-        </div>
-
-        <div class="share-calc-strip keep-two-col">
-            <div class="calc-box">
-                <div id="pvLot" style="font-weight:700; font-size:12px;"></div>
-            </div>
-            <div class="calc-box">
-                <div id="pvShares" style="font-weight:700; font-size:12px; color:var(--primary);"></div>
-            </div>
-            <div class="calc-box">
-                <div id="pvPrice" style="font-weight:700; font-size:12px;"></div>
-            </div>
-            <div class="calc-box">
-                <div id="pvTotal" style="font-weight:700; font-size:12px; color:var(--primary);"></div>
-            </div>
-        </div>
-
-        <div class="section-title">আবেদনকারী ইনফরমেশন</div>
-        <div class="preview-summary-grid" id="pvApplicantGrid"></div>
-
-        <div class="preview-dual-subhead">
-            <span>বর্তমান ঠিকানা</span>
-            <span>Present Address</span>
-        </div>
-        <div class="preview-summary-grid" id="pvAppPresentGrid"></div>
-
-        <div class="preview-dual-subhead">
-            <span>স্থায়ী ঠিকানা</span>
-            <span>Permanent Address</span>
-        </div>
-        <div class="preview-summary-grid" id="pvAppPermanentGrid"></div>
-
-        <div class="section-title">নমিনি ইনফরমেশন</div>
-        <div class="preview-summary-grid" id="pvNomineeGrid"></div>
-
-        <div class="preview-dual-subhead">
-            <span>নমিনির ঠিকানা</span>
-            <span>Nominee Address</span>
-        </div>
-        <div class="preview-summary-grid" id="pvNomineeAddrGrid"></div>
-
-        <div class="agreement-box">
-            <span>✓ উপরের তথ্যগুলো সম্পূর্ণ সঠিক ও নির্ভুল—এই মর্মে সম্মতি প্রদান করা হয়েছে।</span>
-        </div>
-
-        <div class="signature-row">
-            <div class="sig-item">
-                <div class="sig-img-wrap">
-                    <img id="prevPageAppSig" alt="Applicant Signature">
-                </div>
-                <div class="sig-line-label">আবেদনকারীর স্বাক্ষর</div>
-            </div>
-            <div class="sig-item">
-                <div class="sig-img-wrap">
-                    <img id="prevPageNomSig" alt="Nominee Signature">
-                </div>
-                <div class="sig-line-label">নমিনির স্বাক্ষর</div>
-            </div>
-            <div class="sig-item">
-                <div class="sig-img-wrap"></div>
-                <div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div>
-            </div>
-        </div>
-
-        <div class="preview-submit-wrap no-print">
-            <button type="button" class="btn-final-submit" id="finalSubmitBtn">Submit</button>
-        </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Serial</th>
+            <th>Tracking ID</th>
+            <th>আবেদনকারীর নাম</th>
+            <th>NID</th>
+            <th>মোবাইল</th>
+            <th>শেয়ার</th>
+            <th>জমার সময়</th>
+            <th>অ্যাকশন</th>
+          </tr>
+        </thead>
+        <tbody id="recordsTbody">
+          <tr><td colspan="8">কোনো রেকর্ড লোড হয়নি।</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <div id="completed-view" class="completed-view-box admin-only">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h2 style="color:var(--primary); font-size:18px;">কমপ্লিটেড ফরম লিস্ট</h2>
-            <span id="completedCountLabel" style="font-weight:700; color:#1e4b85;">মোট জমা: ০</span>
-        </div>
-        <div class="completed-scroll-wrap">
-            <table class="completed-list-table">
-                <thead>
-                    <tr>
-                        <th>ক্রমিক নাম্বার</th>
-                        <th>ফরম নাম্বার</th>
-                        <th>নাম</th>
-                        <th>সাবমিট ডেট</th>
-                        <th>অ্যাকশন</th>
-                    </tr>
-                </thead>
-                <tbody id="completedListBody">
-                    <tr><td colspan="5" style="text-align:center;">কোনো কমপ্লিটেড ফরম নেই।</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+    <div id="detailBox" class="detail-box"></div>
+  </div>
+</div>
 
-    <div id="sheet-view" class="sheet-container admin-only">
-        <div class="sheet-header">
-            <div>
-                <h2 style="color: var(--primary);">ELTRON PRIVATE LIMITED - শেয়ারহোল্ডার সিট</h2>
-                <p style="font-size: 13px; color: #64748b;">এখানে শেয়ারহোল্ডার নাম্বার ও আরজেএসসি ফোলিও নাম্বার ইম্পোর্ট/বসালে সিট ও ফরম উভয় জায়গায় আপডেট হবে</p>
-            </div>
-            <button type="button" class="btn-print" id="exportCsvBtn">Excel (CSV) ডাউনলোড</button>
-        </div>
+<script>
+(function () {
+  // =========================================================================
+  // ১. Firebase Configuration (ELTRON PRIVATE LIMITED - আপডেটেড মান)
+  // =========================================================================
+  var firebaseConfig = {
+    apiKey: "AIzaSyA7AG1ZNA6kJy-DGsn2F-8PZyPjJhg",
+    authDomain: "eltron-private-limited.firebaseapp.com",
+    databaseURL: "https://eltron-private-limited-default-rtdb.firebaseio.com",
+    projectId: "eltron-private-limited",
+    storageBucket: "eltron-private-limited.firebasestorage.app",
+    messagingSenderId: "735256366196",
+    appId: "1:735256366196:web:ba4f8b1742ac5ba5e537e1"
+  };
 
-        <div class="admin-tools-card no-print">
-            <strong style="color:var(--primary); font-size:14px;">স্বয়ংক্রিয় লিংকসমূহ (কপি করে ব্যবহার করুন)</strong>
-            <div class="link-copy-row">
-                <span style="font-size:12.5px; font-weight:700; min-width:130px;">শেয়ারহোল্ডার লিংক:</span>
-                <input type="text" id="publicFormLinkInput" class="link-readonly-input" readonly>
-                <button type="button" id="copyPublicLinkBtn" class="btn-open-completed">কপি করুন</button>
-            </div>
-            <div class="link-copy-row">
-                <span style="font-size:12.5px; font-weight:700; min-width:130px;">গোপন অ্যাডমিন লিংক:</span>
-                <input type="text" id="secretAdminLinkInput" class="link-readonly-input" readonly>
-                <button type="button" id="copyAdminLinkBtn" class="btn-open-completed">কপি করুন</button>
-            </div>
+  var DB_ROOT = "eltron_share_application";
+  var RECORDS_PATH = DB_ROOT + "/records";
+  var META_SEQ_PATH = DB_ROOT + "/meta/lastSeq";
+  var LOCAL_STORAGE_KEY = "eltron_share_records_v1";
+  var ADMIN_KEY = "eltron_master";
+  var ADMIN_SESSION_KEY = "eltron_admin_session_v1";
 
-            <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:10px;">
-                <strong style="color:var(--primary); font-size:13.5px;">নতুন অ্যাডমিন যোগ করুন (অন্য মোবাইল/পিসির জন্য)</strong>
-                <div class="link-copy-row">
-                    <input type="text" id="addStaffUserInput" placeholder="নতুন ইউজারনেম" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px;">
-                    <input type="password" id="addStaffPinInput" placeholder="নতুন পিন নাম্বার" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px;">
-                    <button type="button" id="addStaffAdminBtn" class="btn-print" style="padding:6px 12px;">অ্যাডমিন যোগ করুন</button>
-                    <span id="staffAdminListNote" style="font-size:12.5px; font-weight:600; color:#0369a1;"></span>
-                </div>
-            </div>
-        </div>
+  var db = null;
+  var isFirebaseReady = false;
+  var loadedRecords = [];
 
-        <div class="quick-sh-box no-print">
-            <label for="quickFormNoInput">ফরম নাম্বার:</label>
-            <input type="text" id="quickFormNoInput" placeholder="যেমন: ০১ বা 1" style="width:110px;">
-            <label for="quickShNoInput">শেয়ারহোল্ডার নাম্বার:</label>
-            <input type="text" id="quickShNoInput" placeholder="যেমন: SH-01" style="width:140px;">
-            <label for="quickFolioNoInput">আরজেএসসি ফোলিও নাম্বার:</label>
-            <input type="text" id="quickFolioNoInput" placeholder="যেমন: F-01" style="width:140px;">
-            <button type="button" class="btn-quick-update" id="quickUpdateShBtn">ইম্পোর্ট ও আপডেট করুন</button>
-            <span id="quickShStatus" style="font-size:13px; font-weight:700; color:#0369a1;"></span>
-        </div>
+  function initFirebase() {
+    try {
+      if (!firebaseConfig.apiKey || firebaseConfig.apiKey.indexOf("YOUR_") === 0) {
+        setDbStatus(false, "Local Mode (Config Missing)");
+        return;
+      }
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      db = firebase.database();
+      isFirebaseReady = true;
+      setDbStatus(true, "RTDB Live");
+    } catch (err) {
+      console.error("Firebase init error:", err);
+      isFirebaseReady = false;
+      setDbStatus(false, "Local Mode (Init Error)");
+    }
+  }
 
-        <table id="shareholderTable">
-            <thead>
-                <tr>
-                    <th>সিরিয়াল</th>
-                    <th>ফরম নাম্বার</th>
-                    <th>শেয়ারহোল্ডার নাম্বার</th>
-                    <th>আরজেএসসি ফোলিও নাম্বার</th>
-                    <th>লট সংখ্যা</th>
-                    <th>শেয়ার সংখ্যা</th>
-                    <th>শেয়ার প্রতি মূল্য</th>
-                    <th>মোট টাকা</th>
-                    <th>আবেদনকারীর নাম (বাংলা)</th>
-                    <th>Applicant Name (English)</th>
-                    <th>পিতার নাম (বাংলা)</th>
-                    <th>Father's Name (English)</th>
-                    <th>মাতার নাম (বাংলা)</th>
-                    <th>Mother's Name (English)</th>
-                    <th>স্বামী বা স্ত্রীর নাম (বাংলা)</th>
-                    <th>Spouse Name (English)</th>
-                    <th>NID Number</th>
-                    <th>Date of Birth</th>
-                    <th>Mobile Number</th>
-                    <th>TIN Number</th>
-                    <th>Email</th>
-                    <th>বর্তমান ঠিকানা (বাংলা)</th>
-                    <th>Present Address (English)</th>
-                    <th>স্থায়ী ঠিকানা (বাংলা)</th>
-                    <th>Permanent Address (English)</th>
-                    <th>নমিনির নাম (বাংলা)</th>
-                    <th>Nominee Name (English)</th>
-                    <th>নমিনির পিতা (বাংলা)</th>
-                    <th>Nominee Father (English)</th>
-                    <th>নমিনির মাতা (বাংলা)</th>
-                    <th>Nominee Mother (English)</th>
-                    <th>Relation</th>
-                    <th>Nominee NID / Mobile / Email</th>
-                    <th>নমিনির ঠিকানা (বাংলা)</th>
-                    <th>Nominee Address (English)</th>
-                    <th>ডকুমেন্টস</th>
-                </tr>
-            </thead>
-            <tbody id="sheetBody">
-                <tr><td colspan="36" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>
-            </tbody>
-        </table>
-    </div>
+  function setDbStatus(live, text) {
+    var chip = document.getElementById("dbStatusChip");
+    chip.textContent = text;
+    chip.className = "chip " + (live ? "live" : "local");
+  }
 
-    <div id="adminAuthModal" class="modal">
-        <div class="auth-modal-box">
-            <h3 id="authModalTitle" style="color:var(--primary); font-size:17px; margin-bottom:8px;">অ্যাডমিন বোর্ড</h3>
-            <p id="authModalDesc" style="font-size:13px; color:#475569; margin-bottom:12px;"></p>
+  // =========================================================================
+  // ২. Admin Session Persistence & Logout (?admin=eltron_master)
+  // =========================================================================
+  function checkAdminSession() {
+    var params = new URLSearchParams(window.location.search);
+    var adminParam = params.get("admin");
 
-            <div id="createMasterAdminSection">
-                <div class="auth-field">
-                    <label for="newAdminUser">মাস্টার অ্যাডমিন ইউজারনেম তৈরি করুন</label>
-                    <input type="text" id="newAdminUser" placeholder="যেমন: eltron_admin">
-                </div>
-                <div class="auth-field">
-                    <label for="newAdminPin">মাস্টার অ্যাডমিন পিন তৈরি করুন</label>
-                    <input type="password" id="newAdminPin" placeholder="আপনার পছন্দের পিন লিখুন">
-                </div>
-                <button type="button" id="saveMasterAdminBtn" class="btn-print" style="width:100%; margin-bottom:12px;">ইউজারনেম ও পিন সেভ করুন</button>
-            </div>
+    if (adminParam === ADMIN_KEY) {
+      localStorage.setItem(ADMIN_SESSION_KEY, "active");
+    }
 
-            <div id="loginAdminSection" style="border-top:1px solid #e2e8f0; padding-top:12px;">
-                <div class="auth-field">
-                    <label for="loginAdminUser">অ্যাডমিন ইউজারনেম</label>
-                    <input type="text" id="loginAdminUser" placeholder="ইউজারনেম লিখুন">
-                </div>
-                <div class="auth-field">
-                    <label for="loginAdminPin">অ্যাডমিন লগইন পিন নাম্বার</label>
-                    <input type="password" id="loginAdminPin" placeholder="পিন নাম্বার লিখুন">
-                </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" id="submitAdminLoginBtn" class="btn-ok" style="flex:1; padding:8px;">লগইন করুন</button>
-                    <button type="button" id="closeAuthModalBtn" class="btn-draft-clear" style="padding:8px 14px;">বন্ধ করুন</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    var isAdmin = localStorage.getItem(ADMIN_SESSION_KEY) === "active";
+    var panel = document.getElementById("adminPanel");
+    var badge = document.getElementById("adminBadge");
 
-    <div id="docModal" class="modal">
-        <div class="modal-content">
-            <h3 id="modalTitle" style="margin-bottom: 10px; color: var(--primary);">ডকুমেন্ট প্রিভিউ</h3>
-            <img id="modalImg" src="" alt="Document">
-            <br>
-            <a id="downloadDocBtn" href="" download="document.jpg" class="btn-print" style="text-decoration: none; margin-right: 8px;">ডাউনলোড করুন</a>
-            <button type="button" id="printModalDocBtn" class="btn-tab active" style="padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer;">প্রিন্ট করুন</button>
-            <button type="button" id="closeModalBtn" style="padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; margin-left: 8px; background: #e2e8f0;">বন্ধ করুন</button>
-        </div>
-    </div>
+    if (isAdmin) {
+      panel.classList.add("show");
+      badge.style.display = "inline-flex";
+      loadAdminRecords();
+    } else {
+      panel.classList.remove("show");
+      badge.style.display = "none";
+    }
+  }
 
-    <div id="singleCompletedModal" class="modal">
-        <div class="single-form-modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
-                <h3 id="singleCompletedTitle" style="color:var(--primary); font-size:16px;">কমপ্লিটেড ফরম</h3>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button type="button" id="singleFormPrintBtn" class="btn-print" style="padding:6px 12px; font-size:12.5px;">প্রিন্ট</button>
-                    <button type="button" id="singleFormDownloadBtn" class="btn-dl-pdf" style="padding:6px 12px; font-size:12.5px;">ডাউনলোড</button>
-                    <button type="button" id="singleFormBackBtn" class="btn-back-edit">ব্যাক</button>
-                </div>
-            </div>
-            <div id="singleCompletedBody"></div>
-        </div>
-    </div>
+  document.getElementById("adminLogoutBtn").addEventListener("click", function () {
+    localStorage.removeItem(ADMIN_SESSION_KEY);
+    var url = new URL(window.location.href);
+    url.searchParams.delete("admin");
+    window.history.replaceState({}, "", url.toString());
+    checkAdminSession();
+  });
 
-    <script>
-        (function () {
-            var lotInput = document.getElementById("lotCount");
-            var lotWordEl = document.getElementById("lotInWords");
-            var shareInput = document.getElementById("shareCount");
-            var priceInput = document.getElementById("sharePrice");
-            var totalInput = document.getElementById("totalAmount");
+  // =========================================================================
+  // ৩. File Validation Rules
+  // =========================================================================
+  var FILE_RULES = {
+    applicantPhoto: {
+      label: "আবেদনকারীর ছবি",
+      required: true,
+      mode: "strict_image",
+      maxBytes: 200 * 1024,
+      maxWidth: 600,
+      maxHeight: 600,
+      allowedTypes: ["image/jpeg", "image/png", "image/webp"]
+    },
+    applicantSign: {
+      label: "আবেদনকারীর স্বাক্ষর",
+      required: true,
+      mode: "strict_image",
+      maxBytes: 200 * 1024,
+      maxWidth: 600,
+      maxHeight: 300,
+      allowedTypes: ["image/jpeg", "image/png", "image/webp"]
+    },
+    applicantNid: {
+      label: "আবেদনকারীর NID কপি",
+      required: true,
+      mode: "free_any",
+      maxBytes: null,
+      allowedTypes: null
+    },
+    nomineePhoto: {
+      label: "নমিনীর ছবি",
+      required: true,
+      mode: "strict_image",
+      maxBytes: 200 * 1024,
+      maxWidth: 600,
+      maxHeight: 600,
+      allowedTypes: ["image/jpeg", "image/png", "image/webp"]
+    },
+    nomineeNid: {
+      label: "নমিনীর NID কপি",
+      required: true,
+      mode: "free_any",
+      maxBytes: null,
+      allowedTypes: null
+    },
+    nomineeSign: {
+      label: "নমিনীর স্বাক্ষর",
+      required: true,
+      mode: "free_any",
+      maxBytes: null,
+      allowedTypes: null
+    },
+    tinPdf: {
+      label: "TIN সার্টিফিকেট",
+      required: false,
+      mode: "pdf_only",
+      maxBytes: 2 * 1024 * 1024,
+      allowedTypes: ["application/pdf"]
+    },
+    returnPdf: {
+      label: "আয়কর রিটার্ন কপি",
+      required: false,
+      mode: "pdf_only",
+      maxBytes: 2 * 1024 * 1024,
+      allowedTypes: ["application/pdf"]
+    }
+  };
 
-            var enToBnDigits = { "0": "০", "1": "১", "2": "২", "3": "৩", "4": "৪", "5": "৫", "6": "৬", "7": "৭", "8": "৮", "9": "৯" };
-            var bnToEnDigits = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
+  var validatedFiles = {};
 
-            function toBanglaDigits(str) {
-                return String(str || "").replace(/[0-9]/g, function (d) { return enToBnDigits[d]; });
-            }
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  }
 
-            function toEnglishDigits(str) {
-                return String(str || "").replace(/[০-৯]/g, function (d) { return bnToEnDigits[d]; });
-            }
+  function readFileAsDataURL(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(reader.result); };
+      reader.onerror = function () { reject(new Error("ফাইল পড়া যায়নি।")); };
+      reader.readAsDataURL(file);
+    });
+  }
 
-            function formatCommaBangla(n) {
-                var s = String(Math.round(Number(n) || 0));
-                var formatted = "";
-                if (s.length <= 3) {
-                    formatted = s;
-                } else {
-                    var last3 = s.slice(-3);
-                    var rest = s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",");
-                    formatted = rest + "," + last3;
-                }
-                return toBanglaDigits(formatted);
-            }
+  function getImageDimensions(dataUrl) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve({ width: img.naturalWidth, height: img.naturalHeight }); };
+      img.onerror = function () { reject(new Error("ছবির ডাইমেনশন পড়া যায়নি।")); };
+      img.src = dataUrl;
+    });
+  }
 
-            function padTwoBn(num) {
-                var n = Math.floor(Number(num) || 0);
-                var padded = n < 10 ? ("0" + n) : String(n);
-                return toBanglaDigits(padded);
-            }
+  async function validateSingleFile(fieldId, file) {
+    var rule = FILE_RULES[fieldId];
+    var metaEl = document.getElementById("meta_" + fieldId);
+    var prevEl = document.getElementById("prev_" + fieldId);
 
-            function numberToBanglaWords(num) {
-                num = Math.floor(Number(num) || 0);
-                if (num === 0) return "";
-                if (num >= 10000000) {
-                    var crore = Math.floor(num / 10000000);
-                    var remCrore = num % 10000000;
-                    return (numberToBanglaWords(crore) + " কোটি " + numberToBanglaWords(remCrore)).trim();
-                }
-                if (num >= 100000) {
-                    var lakh = Math.floor(num / 100000);
-                    var remLakh = num % 100000;
-                    return (numberToBanglaWords(lakh) + " লাখ " + numberToBanglaWords(remLakh)).trim();
-                }
-                if (num >= 1000) {
-                    var thousand = Math.floor(num / 1000);
-                    var remThousand = num % 1000;
-                    return (numberToBanglaWords(thousand) + " হাজার " + numberToBanglaWords(remThousand)).trim();
-                }
-                if (num >= 100) {
-                    var hundred = Math.floor(num / 100);
-                    var remHundred = num % 100;
-                    return (numberToBanglaWords(hundred) + " শত " + numberToBanglaWords(remHundred)).trim();
-                }
+    delete validatedFiles[fieldId];
+    metaEl.textContent = "";
+    metaEl.className = "file-meta";
+    if (prevEl) {
+      prevEl.style.display = "none";
+      prevEl.src = "";
+    }
 
-                var words0to99 = {
-                    1: "এক", 2: "দুই", 3: "তিন", 4: "চার", 5: "পাঁচ",
-                    6: "ছয়", 7: "সাত", 8: "আট", 9: "নয়", 10: "দশ",
-                    11: "এগারো", 12: "বারো", 13: "তেরো", 14: "চৌদ্দ", 15: "পনেরো",
-                    16: "ষোল", 17: "সতেরো", 18: "আঠারো", 19: "উনিশ", 20: "বিশ",
-                    21: "একুশ", 22: "বাইশ", 23: "তেইশ", 24: "চব্বিশ", 25: "পঁচিশ",
-                    26: "ছাব্বিশ", 27: "সাতাশ", 28: "আঠাশ", 29: "উনত্রিশ", 30: "ত্রিশ",
-                    31: "একত্রিশ", 32: "বত্রিশ", 33: "তেত্রিশ", 34: "চৌত্রিশ", 35: "পঁয়ত্রিশ",
-                    36: "ছত্রিশ", 37: "সাঁইত্রিশ", 38: "আড়ত্রিশ", 39: "উনচল্লিশ", 40: "চল্লিশ",
-                    41: "একচল্লিশ", 42: "বিয়াল্লিশ", 43: "তেতাল্লিশ", 44: "চুয়াল্লিশ", 45: "পঁয়তাল্লিশ",
-                    46: "ছেচল্লিশ", 47: "সাতচল্লিশ", 48: "আটচল্লিশ", 49: "উনপঞ্চাশ", 50: "পঞ্চাশ",
-                    51: "একান্ন", 52: "বাহান্ন", 53: "তিপ্পান্ন", 54: "চুয়ান্ন", 55: "পঞ্চান্ন",
-                    56: "ছাপ্পান্ন", 57: "সাতান্ন", 58: "আটান্ন", 59: "উনষাট", 60: "ষাট",
-                    61: "একষট্টি", 62: "বাষট্টি", 63: "তেষট্টি", 64: "চৌষট্টি", 65: "পঁয়ষট্টি",
-                    66: "ছেষট্টি", 67: "সাতষট্টি", 68: "আটষট্টি", 69: "উনসত্তর", 70: "সত্তর",
-                    71: "একাত্তর", 72: "বাহাত্তর", 73: "তিয়াত্তর", 74: "চুয়াত্তর", 75: "পঁচাত্তর",
-                    76: "ছিয়াত্তর", 77: "সাতাত্তর", 78: "আটাত্তর", 79: "উনআশি", 80: "আশি",
-                    81: "একাশি", 82: "বিরাশি", 83: "তিরাশি", 84: "চুরাশি", 85: "পঁচাশি",
-                    86: "ছিয়াশি", 87: "সাতাশি", 88: "আটাশি", 89: "উননব্বই", 90: "নব্বই",
-                    91: "একানব্বই", 92: "বিরানব্বই", 93: "তিরানব্বই", 94: "চুরানব্বই", 95: "পঁচানব্বই",
-                    96: "ছিয়ানব্বই", 97: "সাতানব্বই", 98: "আটানব্বই", 99: "নিরানব্বই"
-                };
+    if (!file) {
+      if (rule.required) {
+        metaEl.textContent = rule.label + " আবশ্যক।";
+        metaEl.className = "file-meta err";
+        return { ok: false, error: rule.label + " আবশ্যক।" };
+      }
+      return { ok: true, fileData: null };
+    }
 
-                return words0to99[num] || String(num);
-            }
+    if (rule.mode === "pdf_only") {
+      var isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+      if (!isPdf) {
+        var msgPdf = rule.label + " শুধুমাত্র PDF ফরম্যাটে হতে হবে।";
+        metaEl.textContent = msgPdf;
+        metaEl.className = "file-meta err";
+        return { ok: false, error: msgPdf };
+      }
+      if (file.size > rule.maxBytes) {
+        var msgSize = rule.label + " সর্বোচ্চ ২ MB হতে পারবে (বর্তমান: " + formatBytes(file.size) + ")।";
+        metaEl.textContent = msgSize;
+        metaEl.className = "file-meta err";
+        return { ok: false, error: msgSize };
+      }
+      var pdfDataUrl = await readFileAsDataURL(file);
+      metaEl.textContent = "OK: " + file.name + " (" + formatBytes(file.size) + ")";
+      metaEl.className = "file-meta ok";
+      var pdfObj = { name: file.name, type: "application/pdf", size: file.size, dataUrl: pdfDataUrl };
+      validatedFiles[fieldId] = pdfObj;
+      return { ok: true, fileData: pdfObj };
+    }
 
-            function doCalc() {
-                var cleanEn = toEnglishDigits(lotInput.value || "").replace(/[^0-9]/g, "");
-                priceInput.value = "টাকা= ১০০/-";
+    if (rule.mode === "strict_image") {
+      if (rule.allowedTypes.indexOf(file.type) === -1) {
+        var msgType = rule.label + " অবশ্যই JPG, PNG বা WebP হতে হবে।";
+        metaEl.textContent = msgType;
+        metaEl.className = "file-meta err";
+        return { ok: false, error: msgType };
+      }
+      if (file.size > rule.maxBytes) {
+        var msgImgSize = rule.label + " সর্বোচ্চ ২০০ KB হতে পারবে (বর্তমান: " + formatBytes(file.size) + ")।";
+        metaEl.textContent = msgImgSize;
+        metaEl.className = "file-meta err";
+        return { ok: false, error: msgImgSize };
+      }
+      var imgDataUrl = await readFileAsDataURL(file);
+      var dims = await getImageDimensions(imgDataUrl);
+      if (dims.width > rule.maxWidth || dims.height > rule.maxHeight) {
+        var msgDim = rule.label + " সর্বোচ্চ " + rule.maxWidth + "×" + rule.maxHeight + " px হতে পারবে (বর্তমান: " + dims.width + "×" + dims.height + " px)।";
+        metaEl.textContent = msgDim;
+        metaEl.className = "file-meta err";
+        return { ok: false, error: msgDim };
+      }
+      metaEl.textContent = "OK: " + file.name + " (" + formatBytes(file.size) + ", " + dims.width + "×" + dims.height + ")";
+      metaEl.className = "file-meta ok";
+      if (prevEl) {
+        prevEl.src = imgDataUrl;
+        prevEl.style.display = "block";
+      }
+      var imgObj = {
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        width: dims.width,
+        height: dims.height,
+        dataUrl: imgDataUrl
+      };
+      validatedFiles[fieldId] = imgObj;
+      return { ok: true, fileData: imgObj };
+    }
 
-                if (!cleanEn) {
-                    if (lotInput.value !== "") lotInput.value = "";
-                    if (lotWordEl) lotWordEl.textContent = "";
-                    shareInput.value = "শেয়ার সংখ্যা :";
-                    totalInput.value = "টাকা=";
-                    return;
-                }
-
-                var lot = parseInt(cleanEn, 10) || 0;
-                if (lot <= 0) {
-                    lotInput.value = "";
-                    if (lotWordEl) lotWordEl.textContent = "";
-                    shareInput.value = "শেয়ার সংখ্যা :";
-                    totalInput.value = "টাকা=";
-                    return;
-                }
-
-                var bnLotStr = padTwoBn(lot);
-                if (lotInput.value !== bnLotStr) {
-                    lotInput.value = bnLotStr;
-                }
-
-                var lotWords = numberToBanglaWords(lot);
-                if (lotWordEl) {
-                    lotWordEl.textContent = lotWords ? "(" + lotWords + ")" : "";
-                }
-
-                var shares = lot * 500;
-                var total = shares * 100;
-
-                shareInput.value = "শেয়ার সংখ্যা : " + formatCommaBangla(shares) + " টি";
-                totalInput.value = "টাকা= " + formatCommaBangla(total) + "/-";
-            }
-
-            lotInput.addEventListener("input", doCalc);
-            lotInput.addEventListener("keyup", doCalc);
-            lotInput.addEventListener("change", doCalc);
-
-            window.eltronDoCalc = doCalc;
-            window.eltronToBnDigits = toBanglaDigits;
-            window.eltronToEnDigits = toEnglishDigits;
-            window.eltronFormatCommaBangla = formatCommaBangla;
-            window.eltronPadTwoBn = padTwoBn;
-            window.eltronLotWords = numberToBanglaWords;
-            doCalc();
-        })();
-    </script>
-
-    <!-- Firebase Realtime Database SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
-
-    <script>
-        var firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-            databaseURL: "https://eltron-private-limited-default-rtdb.firebaseio.com",
-            projectId: "eltron-private-limited",
-            storageBucket: "eltron-private-limited.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
-        };
-
-        var rtdb = null;
-        var useRealtimeDb = firebaseConfig.apiKey !== "YOUR_API_KEY" &&
-            firebaseConfig.databaseURL &&
-            firebaseConfig.databaseURL.indexOf("YOUR_PROJECT_ID") === -1;
-
-        var RTDB_ROOT = "eltron_share_application";
-        var RTDB_RECORDS_PATH = RTDB_ROOT + "/records";
-        var RTDB_COUNTER_PATH = RTDB_ROOT + "/meta/lastSeq";
-
-        if (useRealtimeDb && typeof firebase !== "undefined") {
-            try {
-                firebase.initializeApp(firebaseConfig);
-                rtdb = firebase.database();
-            } catch (e) {
-                useRealtimeDb = false;
-            }
+    // free_any (NIDs & Nominee Signature - free size)
+    var freeDataUrl = await readFileAsDataURL(file);
+    var freeInfo = "OK: " + file.name + " (" + formatBytes(file.size) + ")";
+    if (file.type && file.type.indexOf("image/") === 0) {
+      try {
+        var fDims = await getImageDimensions(freeDataUrl);
+        freeInfo += " — " + fDims.width + "×" + fDims.height + " px";
+        if (prevEl) {
+          prevEl.src = freeDataUrl;
+          prevEl.style.display = "block";
         }
+      } catch (_) {}
+    }
+    metaEl.textContent = freeInfo;
+    metaEl.className = "file-meta ok";
+    var freeObj = { name: file.name, type: file.type || "application/octet-stream", size: file.size, dataUrl: freeDataUrl };
+    validatedFiles[fieldId] = freeObj;
+    return { ok: true, fileData: freeObj };
+  }
 
-        var STORAGE_KEY = "eltron_shareholders_v23";
-        var DRAFT_KEY = "eltron_share_form_draft_v7";
-        var ADMIN_USERS_KEY = "eltron_admin_accounts_v1";
-        var ADMIN_SESSION_KEY = "eltron_admin_session_v1";
-        var SECRET_ADMIN_PARAM = "eltron_master";
-        var isAdminUnlocked = false;
+  Object.keys(FILE_RULES).forEach(function (fieldId) {
+    var input = document.getElementById(fieldId);
+    input.addEventListener("change", function () {
+      var f = input.files && input.files[0] ? input.files[0] : null;
+      validateSingleFile(fieldId, f);
+    });
+  });
 
-        var MAX_IMAGE_BYTES = 200 * 1024;
-        var PHOTO_RULES = { minW: 210, maxW: 420, minH: 270, maxH: 540, maxBytes: MAX_IMAGE_BYTES };
-        var SIG_RULES = { minW: 150, maxW: 300, minH: 50, maxH: 100, maxBytes: MAX_IMAGE_BYTES };
-        var MAX_PDF_BYTES = 2 * 1024 * 1024;
+  // =========================================================================
+  // ৪. Form Submit & Firebase / Local Storage Save
+  // =========================================================================
+  function showAlert(elId, type, html) {
+    var el = document.getElementById(elId);
+    el.className = "alert show " + type;
+    el.innerHTML = html;
+  }
 
-        function setAdminSessionState(active, userName) {
-            isAdminUnlocked = !!active;
-            if (active) {
-                document.body.classList.add("admin-unlocked");
-                try {
-                    localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
-                        loggedIn: true,
-                        user: userName || "",
-                        at: new Date().toISOString()
-                    }));
-                } catch (e) {}
-            } else {
-                document.body.classList.remove("admin-unlocked", "lang-bn", "lang-en");
-                var langSel = document.getElementById("langModeSelect");
-                if (langSel) langSel.value = "both";
-                try {
-                    localStorage.removeItem(ADMIN_SESSION_KEY);
-                } catch (e) {}
-            }
-            var logoutBtn = document.getElementById("adminLogoutBtn");
-            var loginBtn = document.getElementById("adminSideLoginBtn");
-            if (logoutBtn) logoutBtn.style.display = isAdminUnlocked ? "inline-block" : "none";
-            if (loginBtn) loginBtn.style.display = isAdminUnlocked ? "none" : "inline-block";
-            updateAdminStatusChip();
+  function clearAlert(elId) {
+    var el = document.getElementById(elId);
+    el.className = "alert";
+    el.innerHTML = "";
+  }
+
+  async function getNextSequenceNumber() {
+    if (isFirebaseReady && db) {
+      var seqRef = db.ref(META_SEQ_PATH);
+      var txResult = await seqRef.transaction(function (current) {
+        return (current || 0) + 1;
+      });
+      if (txResult.committed && typeof txResult.snapshot.val() === "number") {
+        return txResult.snapshot.val();
+      }
+    }
+    var localList = getLocalRecords();
+    var maxSeq = 0;
+    localList.forEach(function (r) {
+      if (typeof r.serial === "number" && r.serial > maxSeq) maxSeq = r.serial;
+    });
+    return maxSeq + 1;
+  }
+
+  function getLocalRecords() {
+    try {
+      var raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveLocalRecord(record) {
+    var list = getLocalRecords();
+    list.push(record);
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+  }
+
+  document.getElementById("shareForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    clearAlert("formAlert");
+
+    var requiredTextIds = [
+      "applicantName", "nidNumber", "fatherName", "motherName",
+      "dob", "phone", "shareQty", "presentAddress", "permanentAddress",
+      "nomineeName", "nomineeRelation", "nomineeNidNo"
+    ];
+
+    for (var i = 0; i < requiredTextIds.length; i++) {
+      var id = requiredTextIds[i];
+      var val = (document.getElementById(id).value || "").trim();
+      if (!val) {
+        document.getElementById(id).focus();
+        showAlert("formAlert", "err", "অনুগ্রহ করে সকল আবশ্যক (<span class='req'>*</span>) তথ্য পূরণ করুন।");
+        return;
+      }
+    }
+
+    var fileKeys = Object.keys(FILE_RULES);
+    for (var j = 0; j < fileKeys.length; j++) {
+      var fKey = fileKeys[j];
+      var fInput = document.getElementById(fKey);
+      var fileObj = fInput.files && fInput.files[0] ? fInput.files[0] : null;
+      var res = await validateSingleFile(fKey, fileObj);
+      if (!res.ok) {
+        fInput.focus();
+        showAlert("formAlert", "err", res.error);
+        return;
+      }
+    }
+
+    var submitBtn = document.getElementById("submitBtn");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "জমা হচ্ছে...";
+
+    try {
+      var seq = await getNextSequenceNumber();
+      var paddedSeq = String(seq).padStart(4, "0");
+      var trackingId = "ELT-SH-" + paddedSeq;
+      var submittedAt = new Date().toISOString();
+
+      var payload = {
+        serial: seq,
+        trackingId: trackingId,
+        submittedAt: submittedAt,
+        company: "ELTRON PRIVATE LIMITED",
+        applicant: {
+          name: document.getElementById("applicantName").value.trim(),
+          nid: document.getElementById("nidNumber").value.trim(),
+          fatherName: document.getElementById("fatherName").value.trim(),
+          motherName: document.getElementById("motherName").value.trim(),
+          dob: document.getElementById("dob").value,
+          phone: document.getElementById("phone").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          tinNumber: document.getElementById("tinNumber").value.trim(),
+          shareQty: Number(document.getElementById("shareQty").value),
+          shareAmount: Number(document.getElementById("shareAmount").value || 0),
+          presentAddress: document.getElementById("presentAddress").value.trim(),
+          permanentAddress: document.getElementById("permanentAddress").value.trim()
+        },
+        nominee: {
+          name: document.getElementById("nomineeName").value.trim(),
+          relation: document.getElementById("nomineeRelation").value.trim(),
+          nid: document.getElementById("nomineeNidNo").value.trim(),
+          phone: document.getElementById("nomineePhone").value.trim(),
+          address: document.getElementById("nomineeAddress").value.trim()
+        },
+        documents: validatedFiles
+      };
+
+      if (isFirebaseReady && db) {
+        await db.ref(RECORDS_PATH + "/" + trackingId).set(payload);
+        showAlert(
+          "formAlert",
+          "ok",
+          "<strong>আবেদন সফলভাবে সংরক্ষিত হয়েছে!</strong><br>Tracking ID: <strong>" + trackingId + "</strong> (Serial #" + seq + ")"
+        );
+      } else {
+        saveLocalRecord(payload);
+        showAlert(
+          "formAlert",
+          "warn",
+          "<strong>Local Mode-এ সংরক্ষিত হয়েছে:</strong> Tracking ID <strong>" + trackingId + "</strong> (Serial #" + seq + ")। Firebase Live সংযোগ সক্রিয় না থাকায় ডাটা ব্রাউজারে সেভ হয়েছে।"
+        );
+      }
+
+      document.getElementById("shareForm").reset();
+      validatedFiles = {};
+      fileKeys.forEach(function (k) {
+        var m = document.getElementById("meta_" + k);
+        var p = document.getElementById("prev_" + k);
+        if (m) { m.textContent = ""; m.className = "file-meta"; }
+        if (p) { p.style.display = "none"; p.src = ""; }
+      });
+
+      if (localStorage.getItem(ADMIN_SESSION_KEY) === "active") {
+        loadAdminRecords();
+      }
+    } catch (err) {
+      console.error("Submit error:", err);
+      showAlert("formAlert", "err", "জমা দিতে সমস্যা হয়েছে: " + (err.message || err));
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "আবেদন জমা দিন (Submit Application)";
+    }
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    clearAlert("formAlert");
+    validatedFiles = {};
+    Object.keys(FILE_RULES).forEach(function (k) {
+      var m = document.getElementById("meta_" + k);
+      var p = document.getElementById("prev_" + k);
+      if (m) { m.textContent = ""; m.className = "file-meta"; }
+      if (p) { p.style.display = "none"; p.src = ""; }
+    });
+  });
+
+  // =========================================================================
+  // ৫. Admin Records View
+  // =========================================================================
+  async function loadAdminRecords() {
+    clearAlert("adminAlert");
+    var tbody = document.getElementById("recordsTbody");
+    var infoEl = document.getElementById("adminInfoText");
+    tbody.innerHTML = "<tr><td colspan='8'>লোড হচ্ছে...</td></tr>";
+
+    try {
+      var list = [];
+      if (isFirebaseReady && db) {
+        var snap = await db.ref(RECORDS_PATH).once("value");
+        var val = snap.val();
+        if (val && typeof val === "object") {
+          Object.keys(val).forEach(function (key) {
+            list.push(val[key]);
+          });
         }
-
-        function restoreAdminSession() {
-            try {
-                var raw = localStorage.getItem(ADMIN_SESSION_KEY);
-                if (!raw) return;
-                var sess = JSON.parse(raw);
-                var accounts = getAdminAccounts();
-                if (sess && sess.loggedIn && accounts.length > 0) {
-                    setAdminSessionState(true, sess.user || "");
-                }
-            } catch (e) {}
-        }
-
-        function initAutoLinks() {
-            var baseUrl = window.location.origin + window.location.pathname;
-            var publicUrl = baseUrl;
-            var adminUrl = baseUrl + "?admin=" + SECRET_ADMIN_PARAM;
-
-            var pubEl = document.getElementById("publicFormLinkInput");
-            var admEl = document.getElementById("secretAdminLinkInput");
-            if (pubEl) pubEl.value = publicUrl;
-            if (admEl) admEl.value = adminUrl;
-
-            var params = new URLSearchParams(window.location.search);
-            if (params.get("admin") === SECRET_ADMIN_PARAM) {
-                document.body.classList.add("secret-admin-mode");
-            }
-        }
-
-        function copyTextValue(inputId) {
-            var el = document.getElementById(inputId);
-            if (!el) return;
-            el.select();
-            el.setSelectionRange(0, 99999);
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(el.value).then(function () {
-                    alert("লিংক কপি হয়েছে:\n" + el.value);
-                }).catch(function () {
-                    document.execCommand("copy");
-                    alert("লিংক কপি হয়েছে:\n" + el.value);
-                });
-            } else {
-                document.execCommand("copy");
-                alert("লিংক কপি হয়েছে:\n" + el.value);
-            }
-        }
-
-        document.getElementById("copyPublicLinkBtn").addEventListener("click", function () {
-            copyTextValue("publicFormLinkInput");
-        });
-
-        document.getElementById("copyAdminLinkBtn").addEventListener("click", function () {
-            copyTextValue("secretAdminLinkInput");
-        });
-
-        function toBn(val) {
-            return window.eltronToBnDigits ? window.eltronToBnDigits(val) : String(val || "");
-        }
-
-        function toEn(val) {
-            return window.eltronToEnDigits ? window.eltronToEnDigits(val) : String(val || "");
-        }
-
-        function formatBD(num) {
-            return window.eltronFormatCommaBangla ? window.eltronFormatCommaBangla(num) : String(num || "");
-        }
-
-        function padTwoBn(num) {
-            return window.eltronPadTwoBn ? window.eltronPadTwoBn(num) : toBn(num);
-        }
-
-        function formatFormNoBn(seq) {
-            var n = Math.max(1, Number(seq) || 1);
-            return padTwoBn(n);
-        }
-
-        function formatDisplayCodeBn(rawVal) {
-            var clean = String(rawVal || "").trim();
-            if (!clean) return "";
-            return toBn(clean);
-        }
-
-        function getLocalRecords() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function saveLocalRecords(list) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(list || []));
-            } catch (e) {}
-        }
-
-        function syncFormAdminCodes(formNoVal, listOverride) {
-            var shInput = document.getElementById("shareholderNoInput");
-            var folioInput = document.getElementById("rjscFolioNoInput");
-            var targetNum = parseInt(toEn(formNoVal || "").replace(/[^0-9]/g, ""), 10);
-            var list = Array.isArray(listOverride) ? listOverride : getLocalRecords();
-            var foundSh = "";
-            var foundFolio = "";
-
-            if (targetNum && !isNaN(targetNum)) {
-                list.forEach(function (item, idx) {
-                    var itemNum = parseInt(toEn(item.formNo || ""), 10) || Number(item.serialOrder) || (idx + 1);
-                    if (itemNum === targetNum) {
-                        if (item.shareholderNo) foundSh = formatDisplayCodeBn(item.shareholderNo);
-                        if (item.rjscFolioNo) foundFolio = formatDisplayCodeBn(item.rjscFolioNo);
-                    }
-                });
-            }
-
-            if (shInput) shInput.value = foundSh;
-            if (folioInput) folioInput.value = foundFolio;
-        }
-
-        function cleanLotNumber(val) {
-            var en = toEn(val || "").replace(/[^0-9]/g, "");
-            if (en === "") return 0;
-            var n = parseInt(en, 10);
-            return isNaN(n) ? 0 : n;
-        }
-
-        function v(id) {
-            var el = document.getElementById(id);
-            return el ? el.value.trim() : "";
-        }
-
-        function escapeHtml(str) {
-            return String(str || "-")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;");
-        }
-
-        function formatFixedSubmitDate(isoOrDate) {
-            var d = isoOrDate ? new Date(isoOrDate) : new Date();
-            if (isNaN(d.getTime())) d = new Date();
-            var dd = padTwoBn(d.getDate());
-            var mm = padTwoBn(d.getMonth() + 1);
-            var yyyy = toBn(d.getFullYear());
-            return dd + "/" + mm + "/" + yyyy;
-        }
-
-        function getAdminAccounts() {
-            try {
-                return JSON.parse(localStorage.getItem(ADMIN_USERS_KEY) || "[]");
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function saveAdminAccounts(list) {
-            localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(list));
-        }
-
-        function updateAdminStatusChip() {
-            var chip = document.getElementById("adminCredentialStatus");
-            var accounts = getAdminAccounts();
-            var dbState = useRealtimeDb ? "RTDB Live" : "Local Mode";
-            if (isAdminUnlocked) {
-                chip.innerText = "অ্যাডমিন সক্রিয় (" + dbState + ")";
-            } else if (accounts.length > 0) {
-                chip.innerText = "মাস্টার অ্যাডমিন সেট (" + dbState + ")";
-            } else {
-                chip.innerText = "ইউজারনেম ও পিন সেট করুন (" + dbState + ")";
-            }
-
-            var staffNote = document.getElementById("staffAdminListNote");
-            if (staffNote) {
-                staffNote.innerText = "মোট অ্যাডমিন অ্যাকাউন্ট: " + toBn(accounts.length);
-            }
-        }
-
-        function openAuthModal(focusMode) {
-            var accounts = getAdminAccounts();
-            var hasMaster = accounts.length > 0;
-            var createSec = document.getElementById("createMasterAdminSection");
-            var descEl = document.getElementById("authModalDesc");
-            var titleEl = document.getElementById("authModalTitle");
-
-            if (!hasMaster) {
-                createSec.style.display = "block";
-                titleEl.innerText = "অ্যাডমিন বোর্ড — ইউজারনেম ও পিন তৈরি করুন";
-                descEl.innerText = "প্রথমবার আপনার ইউজারনেম ও পিন তৈরি করে সেভ করুন। সেভ হওয়ার পর আর কেউ নতুন মাস্টার অ্যাডমিন তৈরি করতে পারবে না।";
-            } else {
-                createSec.style.display = "none";
-                titleEl.innerText = "অ্যাডমিন লগইন";
-                descEl.innerText = "মাস্টার অ্যাডমিন ইতিমধ্যে সেট করা আছে। আপনার ইউজারনেম ও পিন দিয়ে লগইন করুন।";
-            }
-
-            document.getElementById("loginAdminUser").value = "";
-            document.getElementById("loginAdminPin").value = "";
-            document.getElementById("adminAuthModal").style.display = "flex";
-            if (focusMode === "login" && hasMaster) {
-                document.getElementById("loginAdminUser").focus();
-            }
-        }
-
-        document.getElementById("adminBoardBtn").addEventListener("click", function () {
-            if (isAdminUnlocked) {
-                switchToPage("entry-view");
-                return;
-            }
-            openAuthModal("board");
-        });
-
-        document.getElementById("adminSideLoginBtn").addEventListener("click", function () {
-            if (isAdminUnlocked) return;
-            openAuthModal("login");
-        });
-
-        document.getElementById("adminLogoutBtn").addEventListener("click", function () {
-            setAdminSessionState(false, "");
-            switchToPage("entry-view");
-        });
-
-        document.getElementById("saveMasterAdminBtn").addEventListener("click", function () {
-            var accounts = getAdminAccounts();
-            if (accounts.length > 0) {
-                alert("মাস্টার অ্যাডমিন ইতিমধ্যে তৈরি করা আছে।");
-                return;
-            }
-            var u = document.getElementById("newAdminUser").value.trim();
-            var p = document.getElementById("newAdminPin").value.trim();
-            if (!u || !p) {
-                alert("দয়া করে ইউজারনেম এবং পিন নাম্বার দুটোই লিখুন।");
-                return;
-            }
-            accounts.push({ username: u, pin: p, role: "master" });
-            saveAdminAccounts(accounts);
-            document.getElementById("createMasterAdminSection").style.display = "none";
-            document.getElementById("authModalTitle").innerText = "অ্যাডমিন লগইন";
-            document.getElementById("authModalDesc").innerText = "ইউজারনেম ও পিন সেভ হয়েছে! এখন লগইন করুন।";
-            updateAdminStatusChip();
-        });
-
-        document.getElementById("submitAdminLoginBtn").addEventListener("click", function () {
-            var accounts = getAdminAccounts();
-            if (accounts.length === 0) {
-                alert("আগে উপরে ইউজারনেম ও পিন তৈরি করে সেভ করুন।");
-                return;
-            }
-            var u = document.getElementById("loginAdminUser").value.trim();
-            var p = document.getElementById("loginAdminPin").value.trim();
-            var matched = accounts.some(function (acc) {
-                return acc.username === u && acc.pin === p;
-            });
-
-            if (matched) {
-                setAdminSessionState(true, u);
-                document.getElementById("adminAuthModal").style.display = "none";
-                applyRealtimeRecordsList(getLocalRecords());
-            } else {
-                alert("ইউজারনেম বা পিন নাম্বার সঠিক নয়।");
-            }
-        });
-
-        document.getElementById("addStaffAdminBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            var u = document.getElementById("addStaffUserInput").value.trim();
-            var p = document.getElementById("addStaffPinInput").value.trim();
-            if (!u || !p) {
-                alert("নতুন অ্যাডমিনের ইউজারনেম ও পিন লিখুন।");
-                return;
-            }
-            var accounts = getAdminAccounts();
-            accounts.push({ username: u, pin: p, role: "staff" });
-            saveAdminAccounts(accounts);
-            document.getElementById("addStaffUserInput").value = "";
-            document.getElementById("addStaffPinInput").value = "";
-            updateAdminStatusChip();
-            alert("নতুন অ্যাডমিন (" + u + ") যোগ করা হয়েছে। তাকে গোপন অ্যাডমিন লিংকটি দিন।");
-        });
-
-        document.getElementById("closeAuthModalBtn").addEventListener("click", function () {
-            document.getElementById("adminAuthModal").style.display = "none";
-        });
-
-        document.getElementById("adminAuthModal").addEventListener("click", function (e) {
-            if (e.target === this) this.style.display = "none";
-        });
-
-        document.getElementById("langModeSelect").addEventListener("change", function () {
-            document.body.classList.remove("lang-bn", "lang-en");
-            if (this.value === "bn") document.body.classList.add("lang-bn");
-            if (this.value === "en") document.body.classList.add("lang-en");
-        });
-
-        function autoResizeTextarea(el) {
-            if (!el) return;
-            el.style.height = "auto";
-            el.style.height = Math.max(28, el.scrollHeight) + "px";
-        }
-
-        document.querySelectorAll("textarea.auto-grow").forEach(function (ta) {
-            ta.addEventListener("input", function () {
-                autoResizeTextarea(this);
-            });
-        });
-
-        document.querySelectorAll("input.english-digits-only").forEach(function (inp) {
-            inp.addEventListener("input", function () {
-                var converted = toEn(this.value);
-                if (this.value !== converted) this.value = converted;
-            });
-        });
-
-        function composeSingleLangAddress(det, upz, dist, div) {
-            var parts = [det, upz, dist, div].filter(Boolean);
-            return parts.length ? parts.join(", ") : "-";
-        }
-
-        function formatAddressLinesHtml(addrStr) {
-            if (!addrStr || addrStr === "-") return "-";
-            var items = String(addrStr).split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-            if (items.length === 0) return "-";
-            if (items.length <= 4) {
-                return items.map(function (ln) { return escapeHtml(ln); }).join("<br>");
-            }
-            var lines = [];
-            var perLine = Math.ceil(items.length / 4);
-            for (var i = 0; i < items.length; i += perLine) {
-                lines.push(items.slice(i, i + perLine).join(", "));
-            }
-            return lines.slice(0, 4).map(function (ln) { return escapeHtml(ln); }).join("<br>");
-        }
-
-        var permPairs = [
-            ["appPresDivBn", "appPermDivBn"],
-            ["appPresDivEn", "appPermDivEn"],
-            ["appPresDistBn", "appPermDistBn"],
-            ["appPresDistEn", "appPermDistEn"],
-            ["appPresUpzBn", "appPermUpzBn"],
-            ["appPresUpzEn", "appPermUpzEn"],
-            ["appPresDetBn", "appPermDetBn"],
-            ["appPresDetEn", "appPermDetEn"]
-        ];
-
-        var nomPairs = [
-            ["appPresDivBn", "nomDivBn"],
-            ["appPresDivEn", "nomDivEn"],
-            ["appPresDistBn", "nomDistBn"],
-            ["appPresDistEn", "nomDistEn"],
-            ["appPresUpzBn", "nomUpzBn"],
-            ["appPresUpzEn", "nomUpzEn"],
-            ["appPresDetBn", "nomDetBn"],
-            ["appPresDetEn", "nomDetEn"]
-        ];
-
-        function setAddressPairs(pairs, copyMode) {
-            pairs.forEach(function (pair) {
-                var src = document.getElementById(pair[0]);
-                var dst = document.getElementById(pair[1]);
-                if (src && dst) {
-                    dst.value = copyMode ? src.value : "";
-                    if (dst.tagName === "TEXTAREA") autoResizeTextarea(dst);
-                }
-            });
-            saveDraftToStorage();
-        }
-
-        var sameAsPresentActive = false;
-        var sameBtn = document.getElementById("sameAsPresentBtn");
-        sameBtn.addEventListener("click", function () {
-            sameAsPresentActive = !sameAsPresentActive;
-            this.classList.toggle("active", sameAsPresentActive);
-            setAddressPairs(permPairs, sameAsPresentActive);
-        });
-
-        var sameAsAppPresentActive = false;
-        var sameNomBtn = document.getElementById("sameAsAppPresentBtn");
-        sameNomBtn.addEventListener("click", function () {
-            sameAsAppPresentActive = !sameAsAppPresentActive;
-            this.classList.toggle("active", sameAsAppPresentActive);
-            setAddressPairs(nomPairs, sameAsAppPresentActive);
-        });
-
-        ["appPresDivBn", "appPresDivEn", "appPresDistBn", "appPresDistEn", "appPresUpzBn", "appPresUpzEn", "appPresDetBn", "appPresDetEn"].forEach(function (id) {
-            var el = document.getElementById(id);
-            if (el) {
-                el.addEventListener("input", function () {
-                    if (sameAsPresentActive) setAddressPairs(permPairs, true);
-                    if (sameAsAppPresentActive) setAddressPairs(nomPairs, true);
-                });
-            }
-        });
-
-        function applyPageSize(sizeVal) {
-            document.querySelectorAll(".sheet-page-container").forEach(function (pg) {
-                if (sizeVal === "a4") pg.classList.add("size-a4");
-                else pg.classList.remove("size-a4");
-            });
-        }
-
-        document.getElementById("pageSizeSelect").addEventListener("change", function () {
-            applyPageSize(this.value);
-        });
-
-        var uploadedDocs = {
-            appPhotoImg: "",
-            appNidImg: "",
-            appTinPdfData: "",
-            appTinPdfName: "",
-            appReturnPdfData: "",
-            appReturnPdfName: "",
-            appSigImg: "",
-            nomPhotoImg: "",
-            nomNidImg: "",
-            nomSigImg: ""
-        };
-
-        var draftFieldIds = [
-            "lotCount",
-            "appNameBn", "appNameEn", "appFatherBn", "appFatherEn",
-            "appMotherBn", "appMotherEn", "appSpouseBn", "appSpouseEn",
-            "appNid", "appDob", "appMobile", "appTin", "appEmail",
-            "appPresDivBn", "appPresDivEn", "appPresDistBn", "appPresDistEn",
-            "appPresUpzBn", "appPresUpzEn", "appPresDetBn", "appPresDetEn",
-            "appPermDivBn", "appPermDivEn", "appPermDistBn", "appPermDistEn",
-            "appPermUpzBn", "appPermUpzEn", "appPermDetBn", "appPermDetEn",
-            "nomNameBn", "nomNameEn", "nomFatherBn", "nomFatherEn",
-            "nomMotherBn", "nomMotherEn", "nomSpouseBn", "nomSpouseEn",
-            "nomRelation", "nomNid", "nomMobile", "nomEmail",
-            "nomDivBn", "nomDivEn", "nomDistBn", "nomDistEn",
-            "nomUpzBn", "nomUpzEn", "nomDetBn", "nomDetEn"
-        ];
-
-        function saveDraftToStorage(showMsg) {
-            try {
-                var data = {};
-                draftFieldIds.forEach(function (id) {
-                    var el = document.getElementById(id);
-                    if (el) data[id] = el.value;
-                });
-                data.agreeCheck = !!document.getElementById("agreeCheck").checked;
-                data.sameAsPresentActive = sameAsPresentActive;
-                data.sameAsAppPresentActive = sameAsAppPresentActive;
-                data.docs = Object.assign({}, uploadedDocs);
-                localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
-                if (showMsg) {
-                    var note = document.getElementById("draftStatusNote");
-                    if (note) note.innerText = "ড্রাফট সেভ হয়েছে। পরে এসে বাকি অংশ পূরণ করে সাবমিট করতে পারবেন।";
-                }
-            } catch (e) {}
-        }
-
-        function restoreDraftFromStorage() {
-            try {
-                var raw = localStorage.getItem(DRAFT_KEY);
-                if (!raw) return;
-                var data = JSON.parse(raw);
-                if (!data) return;
-
-                draftFieldIds.forEach(function (id) {
-                    var el = document.getElementById(id);
-                    if (el && typeof data[id] === "string") {
-                        el.value = el.classList.contains("english-digits-only") ? toEn(data[id]) : data[id];
-                        if (el.tagName === "TEXTAREA") autoResizeTextarea(el);
-                    }
-                });
-
-                if (typeof data.agreeCheck === "boolean") {
-                    document.getElementById("agreeCheck").checked = data.agreeCheck;
-                }
-                sameAsPresentActive = !!data.sameAsPresentActive;
-                sameBtn.classList.toggle("active", sameAsPresentActive);
-                sameAsAppPresentActive = !!data.sameAsAppPresentActive;
-                sameNomBtn.classList.toggle("active", sameAsAppPresentActive);
-
-                if (data.docs) {
-                    Object.keys(uploadedDocs).forEach(function (k) {
-                        if (typeof data.docs[k] === "string") uploadedDocs[k] = data.docs[k];
-                    });
-                    setImgDisplay("entryAppPhotoImg", "lblEntryAppPhoto", uploadedDocs.appPhotoImg);
-                    setImgDisplay("entryNomPhotoImg", "lblEntryNomPhoto", uploadedDocs.nomPhotoImg);
-                    setImgDisplay("entryAppSigImg", null, uploadedDocs.appSigImg);
-                    setImgDisplay("entryNomSigImg", null, uploadedDocs.nomSigImg);
-                }
-
-                if (window.eltronDoCalc) window.eltronDoCalc();
-            } catch (e) {}
-        }
-
-        document.getElementById("shareApplicationForm").addEventListener("input", function () {
-            saveDraftToStorage(false);
-        });
-
-        document.getElementById("saveDraftBtn").addEventListener("click", function () {
-            saveDraftToStorage(true);
-        });
-
-        document.getElementById("clearDraftBtn").addEventListener("click", function () {
-            document.getElementById("shareApplicationForm").reset();
-            document.querySelectorAll("textarea.auto-grow").forEach(function (ta) { ta.style.height = "28px"; });
-            sameAsPresentActive = false; sameBtn.classList.remove("active");
-            sameAsAppPresentActive = false; sameNomBtn.classList.remove("active");
-            Object.keys(uploadedDocs).forEach(function (k) { uploadedDocs[k] = ""; });
-            setImgDisplay("entryAppPhotoImg", "lblEntryAppPhoto", "");
-            setImgDisplay("entryNomPhotoImg", "lblEntryNomPhoto", "");
-            setImgDisplay("entryAppSigImg", null, "");
-            setImgDisplay("entryNomSigImg", null, "");
-            document.getElementById("lotCount").value = "";
-            if (window.eltronDoCalc) window.eltronDoCalc();
-            syncFormAdminCodes(v("formNo"));
-            localStorage.removeItem(DRAFT_KEY);
-            var note = document.getElementById("draftStatusNote");
-            if (note) note.innerText = "ড্রাফট মুছে ফেলা হয়েছে।";
-        });
-
-        function setImgDisplay(imgId, lblId, dataUrl) {
-            var img = document.getElementById(imgId);
-            var lbl = lblId ? document.getElementById(lblId) : null;
-            if (!img) return;
-            if (dataUrl) {
-                img.src = dataUrl;
-                img.style.display = "block";
-                if (lbl) lbl.style.display = "none";
-            } else {
-                img.src = "";
-                img.style.display = "none";
-                if (lbl) lbl.style.display = "block";
-            }
-        }
-
-        function bindStrictImageUpload(fileId, docKey, rule, labelBn, entryImgId, entryLblId) {
-            var el = document.getElementById(fileId);
-            if (!el) return;
-            el.addEventListener("change", function () {
-                var inputEl = this;
-                var file = inputEl.files[0];
-                if (!file) {
-                    uploadedDocs[docKey] = "";
-                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
-                    saveDraftToStorage(false);
-                    return;
-                }
-                if (file.size >= rule.maxBytes) {
-                    alert(labelBn + " অবশ্যই ২০০ KB এর কম হতে হবে! (বর্তমান সাইজ: " + toBn((file.size / 1024).toFixed(1)) + " KB)");
-                    inputEl.value = "";
-                    uploadedDocs[docKey] = "";
-                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
-                    saveDraftToStorage(false);
-                    return;
-                }
-                var reader = new FileReader();
-                reader.onload = function (ev) {
-                    var dataUrl = ev.target.result;
-                    var img = new Image();
-                    img.onload = function () {
-                        var w = img.naturalWidth || img.width;
-                        var h = img.naturalHeight || img.height;
-                        if (w < rule.minW || w > rule.maxW || h < rule.minH || h > rule.maxH) {
-                            alert(
-                                labelBn + " এর সাইজ নিয়ম অনুযায়ী হতে হবে: " +
-                                toBn(rule.minW) + "–" + toBn(rule.maxW) + " × " +
-                                toBn(rule.minH) + "–" + toBn(rule.maxH) + " px। " +
-                                "(আপনার ফাইলের সাইজ: " + toBn(w) + " × " + toBn(h) + " px)"
-                            );
-                            inputEl.value = "";
-                            uploadedDocs[docKey] = "";
-                            if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
-                            saveDraftToStorage(false);
-                            return;
-                        }
-                        uploadedDocs[docKey] = dataUrl;
-                        if (entryImgId) setImgDisplay(entryImgId, entryLblId, dataUrl);
-                        saveDraftToStorage(false);
-                    };
-                    img.src = dataUrl;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        function bindFreeSizeImageUpload(fileId, docKey, labelBn, entryImgId, entryLblId) {
-            var el = document.getElementById(fileId);
-            if (!el) return;
-            el.addEventListener("change", function () {
-                var inputEl = this;
-                var file = inputEl.files[0];
-                if (!file) {
-                    uploadedDocs[docKey] = "";
-                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
-                    saveDraftToStorage(false);
-                    return;
-                }
-                if (!file.type || file.type.indexOf("image/") !== 0) {
-                    alert(labelBn + " এর জন্য একটি সঠিক ছবি ফাইল নির্বাচন করুন।");
-                    inputEl.value = "";
-                    uploadedDocs[docKey] = "";
-                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
-                    saveDraftToStorage(false);
-                    return;
-                }
-                var reader = new FileReader();
-                reader.onload = function (ev) {
-                    var dataUrl = ev.target.result;
-                    uploadedDocs[docKey] = dataUrl;
-                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, dataUrl);
-                    saveDraftToStorage(false);
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        function bindPdfUpload(fileId, dataKey, nameKey, labelBn) {
-            var el = document.getElementById(fileId);
-            if (!el) return;
-            el.addEventListener("change", function () {
-                var file = this.files[0];
-                if (!file) {
-                    uploadedDocs[dataKey] = "";
-                    uploadedDocs[nameKey] = "";
-                    saveDraftToStorage(false);
-                    return;
-                }
-                var isPdf = (file.type === "application/pdf") || /\.pdf$/i.test(file.name);
-                if (!isPdf) {
-                    alert(labelBn + " অবশ্যই PDF ফাইল হতে হবে!");
-                    this.value = "";
-                    uploadedDocs[dataKey] = "";
-                    uploadedDocs[nameKey] = "";
-                    saveDraftToStorage(false);
-                    return;
-                }
-                if (file.size > MAX_PDF_BYTES) {
-                    alert(labelBn + " এর PDF ফাইল সর্বোচ্চ ২ MB এর মধ্যে হতে হবে!");
-                    this.value = "";
-                    uploadedDocs[dataKey] = "";
-                    uploadedDocs[nameKey] = "";
-                    saveDraftToStorage(false);
-                    return;
-                }
-                var reader = new FileReader();
-                reader.onload = function (ev) {
-                    uploadedDocs[dataKey] = ev.target.result;
-                    uploadedDocs[nameKey] = file.name;
-                    saveDraftToStorage(false);
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        bindStrictImageUpload("appPhotoFile", "appPhotoImg", PHOTO_RULES, "আবেদনকারীর ছবি", "entryAppPhotoImg", "lblEntryAppPhoto");
-        bindStrictImageUpload("nomPhotoFile", "nomPhotoImg", PHOTO_RULES, "নমিনির ছবি", "entryNomPhotoImg", "lblEntryNomPhoto");
-        bindFreeSizeImageUpload("appNidFile", "appNidImg", "Applicant NID", null, null);
-        bindFreeSizeImageUpload("nomNidFile", "nomNidImg", "Nominee NID", null, null);
-        bindStrictImageUpload("appSigFile", "appSigImg", SIG_RULES, "আবেদনকারীর স্বাক্ষর", "entryAppSigImg", null);
-        bindFreeSizeImageUpload("nomSigFile", "nomSigImg", "নমিনির স্বাক্ষর", "entryNomSigImg", null);
-
-        bindPdfUpload("appTinPdfFile", "appTinPdfData", "appTinPdfName", "TIN সার্টিফিকেট");
-        bindPdfUpload("appReturnPdfFile", "appReturnPdfData", "appReturnPdfName", "লাস্ট রিটার্ন একনলেজমেন্ট");
-
-        function updateCompletedButtonCount(count) {
-            var btn = document.getElementById("tabCompletedBtn");
-            if (btn) btn.innerText = "কমপ্লিটেড ফরম: " + toBn(Number(count) || 0);
-            var lbl = document.getElementById("completedCountLabel");
-            if (lbl) lbl.innerText = "মোট জমা: " + toBn(Number(count) || 0);
-        }
-
-        function getSortedRecords(list) {
-            return (list || []).slice().sort(function (a, b) {
-                var sa = Number(a.serialOrder || parseInt(toEn(a.formNo), 10) || 0);
-                var sb = Number(b.serialOrder || parseInt(toEn(b.formNo), 10) || 0);
-                return sa - sb;
-            });
-        }
-
-        function renderCompletedTable(list) {
-            var sorted = getSortedRecords(list);
-            updateCompletedButtonCount(sorted.length);
-            var tbody = document.getElementById("completedListBody");
-            if (!tbody) return;
-
-            if (sorted.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">কোনো কমপ্লিটেড ফরম নেই।</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = "";
-            sorted.forEach(function (item, idx) {
-                var serialBn = formatFormNoBn(idx + 1);
-                var formNoBn = toBn(item.formNo || serialBn);
-                var fixedSubmitDate = item.submitDateFormatted || formatFixedSubmitDate(item.submittedAt || item.createdAt);
-
-                var tr = document.createElement("tr");
-                tr.innerHTML =
-                    "<td><strong>" + escapeHtml(serialBn) + "</strong></td>" +
-                    "<td><strong>" + escapeHtml(formNoBn) + "</strong></td>" +
-                    "<td>" + escapeHtml(item.appNameBn || item.appNameEn || "-") + "</td>" +
-                    "<td>" + escapeHtml(fixedSubmitDate) + "</td>" +
-                    '<td><button type="button" class="btn-open-completed">ওপেন</button></td>';
-
-                tr.querySelector(".btn-open-completed").addEventListener("click", function () {
-                    openCompletedFormModal(item, serialBn, fixedSubmitDate);
-                });
-                tbody.appendChild(tr);
-            });
-        }
-
-        function applyRealtimeRecordsList(list) {
-            var sorted = getSortedRecords(list || []);
-            saveLocalRecords(sorted);
-            renderCompletedTable(sorted);
-            drawSheetRows(sorted);
-            var formNoEl = document.getElementById("formNo");
-            var nextNo = formatFormNoBn(sorted.length + 1);
-            if (formNoEl) formNoEl.value = nextNo;
-            syncFormAdminCodes(nextNo, sorted);
-        }
-
-        function startRealtimeDatabaseListener() {
-            applyRealtimeRecordsList(getLocalRecords());
-            if (!useRealtimeDb || !rtdb) return;
-
-            rtdb.ref(RTDB_RECORDS_PATH).on("value", function (snap) {
-                var val = snap.val();
-                var arr = [];
-                if (val && typeof val === "object") {
-                    Object.keys(val).forEach(function (key) {
-                        var rec = val[key];
-                        if (rec && typeof rec === "object") {
-                            if (!rec.rtdbKey) rec.rtdbKey = key;
-                            arr.push(rec);
-                        }
-                    });
-                }
-                if (arr.length > 0) {
-                    applyRealtimeRecordsList(arr);
-                }
-            }, function () {});
-        }
-
-        var currentOpenedCompletedItem = null;
-
-        function resolvePresAddrBn(item) {
-            if (item.appPresentAddressBn) return item.appPresentAddressBn;
-            if (item.appPresentAddress && item.appPresentAddress.indexOf(" | ") !== -1) return item.appPresentAddress.split(" | ")[0];
-            return item.appPresentAddress || "-";
-        }
-        function resolvePresAddrEn(item) {
-            if (item.appPresentAddressEn) return item.appPresentAddressEn;
-            if (item.appPresentAddress && item.appPresentAddress.indexOf(" | ") !== -1) return item.appPresentAddress.split(" | ")[1];
-            return "-";
-        }
-        function resolvePermAddrBn(item) {
-            if (item.appPermanentAddressBn) return item.appPermanentAddressBn;
-            if (item.appPermanentAddress && item.appPermanentAddress.indexOf(" | ") !== -1) return item.appPermanentAddress.split(" | ")[0];
-            return item.appPermanentAddress || "-";
-        }
-        function resolvePermAddrEn(item) {
-            if (item.appPermanentAddressEn) return item.appPermanentAddressEn;
-            if (item.appPermanentAddress && item.appPermanentAddress.indexOf(" | ") !== -1) return item.appPermanentAddress.split(" | ")[1];
-            return "-";
-        }
-        function resolveNomAddrBn(item) {
-            if (item.nomAddressBn) return item.nomAddressBn;
-            if (item.nomAddress && item.nomAddress.indexOf(" | ") !== -1) return item.nomAddress.split(" | ")[0];
-            return item.nomAddress || "-";
-        }
-        function resolveNomAddrEn(item) {
-            if (item.nomAddressEn) return item.nomAddressEn;
-            if (item.nomAddress && item.nomAddress.indexOf(" | ") !== -1) return item.nomAddress.split(" | ")[1];
-            return "-";
-        }
-
-        function buildPrintableFormHtml(item) {
-            var langMode = document.getElementById("langModeSelect").value || "both";
-            var sz = document.getElementById("pageSizeSelect").value === "a4" ? "A4" : "legal";
-            var lotNum = Number(item.lot || 0);
-            var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
-            var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
-            var totalVal = sharesVal * 100;
-            var submitDateStr = item.submitDateFormatted || formatFixedSubmitDate(item.submittedAt || item.createdAt);
-
-            var presBn = resolvePresAddrBn(item);
-            var presEn = resolvePresAddrEn(item);
-            var permBn = resolvePermAddrBn(item);
-            var permEn = resolvePermAddrEn(item);
-            var nomBn = resolveNomAddrBn(item);
-            var nomEn = resolveNomAddrEn(item);
-
-            var appPhoto = (item.docs && item.docs.appPhotoImg) ? '<img src="' + item.docs.appPhotoImg + '" style="width:100%;height:100%;object-fit:cover;">' : 'Photo';
-            var nomPhoto = (item.docs && item.docs.nomPhotoImg) ? '<img src="' + item.docs.nomPhotoImg + '" style="width:100%;height:100%;object-fit:cover;">' : 'Nominee';
-            var appSig = (item.docs && item.docs.appSigImg) ? '<img src="' + item.docs.appSigImg + '" style="max-height:18px;max-width:95px;">' : '';
-            var nomSig = (item.docs && item.docs.nomSigImg) ? '<img src="' + item.docs.nomSigImg + '" style="max-height:18px;max-width:95px;">' : '';
-
-            var showBn = (langMode === "both" || langMode === "bn");
-            var showEn = (langMode === "both" || langMode === "en");
-
-            var appRows = "";
-            if (showBn) appRows += "<div class='fbox'><strong>আবেদনকারীর নাম:</strong> " + escapeHtml(item.appNameBn) + "</div>";
-            if (showEn) appRows += "<div class='fbox'><strong>Applicant Name:</strong> " + escapeHtml(item.appNameEn) + "</div>";
-            if (showBn) appRows += "<div class='fbox'><strong>পিতার নাম:</strong> " + escapeHtml(item.appFatherBn) + "</div>";
-            if (showEn) appRows += "<div class='fbox'><strong>Father's Name:</strong> " + escapeHtml(item.appFatherEn) + "</div>";
-            if (showBn) appRows += "<div class='fbox'><strong>মাতার নাম:</strong> " + escapeHtml(item.appMotherBn) + "</div>";
-            if (showEn) appRows += "<div class='fbox'><strong>Mother's Name:</strong> " + escapeHtml(item.appMotherEn) + "</div>";
-            if (showBn) appRows += "<div class='fbox'><strong>স্বামী বা স্ত্রীর নাম:</strong> " + escapeHtml(item.appSpouseBn || "-") + "</div>";
-            if (showEn) appRows += "<div class='fbox'><strong>Spouse Name:</strong> " + escapeHtml(item.appSpouseEn || "-") + "</div>";
-            appRows += "<div class='fbox'><strong>NID Number:</strong> " + escapeHtml(item.appNid) + "</div>";
-            appRows += "<div class='fbox'><strong>Date of Birth:</strong> " + escapeHtml(item.appDob) + "</div>";
-            appRows += "<div class='fbox'><strong>Mobile Number:</strong> " + escapeHtml(item.appMobile) + "</div>";
-            appRows += "<div class='fbox'><strong>TIN Number:</strong> " + escapeHtml(item.appTin || "-") + "</div>";
-            appRows += "<div class='fbox full'><strong>Email:</strong> " + escapeHtml(item.appEmail || "-") + "</div>";
-            if (showBn) appRows += "<div class='fbox full'><strong>বর্তমান ঠিকানা:</strong> " + escapeHtml(presBn) + "</div>";
-            if (showEn) appRows += "<div class='fbox full'><strong>Present Address:</strong> " + escapeHtml(presEn) + "</div>";
-            if (showBn) appRows += "<div class='fbox full'><strong>স্থায়ী ঠিকানা:</strong> " + escapeHtml(permBn) + "</div>";
-            if (showEn) appRows += "<div class='fbox full'><strong>Permanent Address:</strong> " + escapeHtml(permEn) + "</div>";
-
-            var nomRows = "";
-            if (showBn) nomRows += "<div class='fbox'><strong>নমিনির নাম:</strong> " + escapeHtml(item.nomNameBn) + "</div>";
-            if (showEn) nomRows += "<div class='fbox'><strong>Nominee Name:</strong> " + escapeHtml(item.nomNameEn) + "</div>";
-            if (showBn) nomRows += "<div class='fbox'><strong>পিতার নাম:</strong> " + escapeHtml(item.nomFatherBn) + "</div>";
-            if (showEn) nomRows += "<div class='fbox'><strong>Father's Name:</strong> " + escapeHtml(item.nomFatherEn || "-") + "</div>";
-            if (showBn) nomRows += "<div class='fbox'><strong>মাতার নাম:</strong> " + escapeHtml(item.nomMotherBn) + "</div>";
-            if (showEn) nomRows += "<div class='fbox'><strong>Mother's Name:</strong> " + escapeHtml(item.nomMotherEn || "-") + "</div>";
-            nomRows += "<div class='fbox'><strong>Relation:</strong> " + escapeHtml(item.nomRelation) + "</div>";
-            nomRows += "<div class='fbox'><strong>NID Number:</strong> " + escapeHtml(item.nomNid) + "</div>";
-            nomRows += "<div class='fbox'><strong>Mobile Number:</strong> " + escapeHtml(item.nomMobile || "-") + "</div>";
-            nomRows += "<div class='fbox'><strong>Email:</strong> " + escapeHtml(item.nomEmail || "-") + "</div>";
-            if (showBn) nomRows += "<div class='fbox full'><strong>নমিনির ঠিকানা:</strong> " + escapeHtml(nomBn) + "</div>";
-            if (showEn) nomRows += "<div class='fbox full'><strong>Nominee Address:</strong> " + escapeHtml(nomEn) + "</div>";
-
-            return (
-                "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>Form " + escapeHtml(toBn(item.formNo)) + "</title>" +
-                "<style>@page{size:" + sz + " portrait;margin:4mm;}body{font-family:'Hind Siliguri','Inter',sans-serif;color:#0f172a;font-size:11px;line-height:1.18;margin:0;}" +
-                ".page-wrap{display:flex;flex-direction:column;justify-content:space-between;}" +
-                ".head{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;}" +
-                ".co{display:inline-block;font-size:17px;font-weight:700;color:#0f294a;border-bottom:1.5px solid #0f294a;padding-bottom:1px;}" +
-                ".pbox{display:flex;gap:5px;}.pslot{width:46px;height:54px;border:1px solid #64748b;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;overflow:hidden;}" +
-                ".bar{display:flex;justify-content:space-between;background:#eef2ff;border:1px solid #0f294a;border-radius:4px;padding:3px 7px;margin-bottom:3px;font-weight:700;flex-wrap:wrap;gap:6px;}" +
-                ".sec{background:#0f294a;color:#fff;padding:2px 8px;border-radius:3px;font-weight:700;margin:3px 0 2px 0;font-size:11px;}" +
-                ".grid{display:grid;grid-template-columns:" + (langMode === "both" ? "1fr 1fr" : "1fr") + ";gap:2px 8px;}.full{grid-column:1/-1;}" +
-                ".fbox{border:1px solid #cbd5e1;border-radius:3px;padding:2px 6px;background:#fff;}" +
-                ".sigs{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px;}.sitem{text-align:center;min-width:115px;border-top:1px solid #334155;padding-top:2px;font-weight:600;}" +
-                "</style></head><body><div class='page-wrap'>" +
-                "<div><div class='head'><div style='width:105px;'></div><div style='flex:1;text-align:center;'><span class='co'>ELTRON PRIVATE LIMITED</span></div><div class='pbox'><div class='pslot'>" + appPhoto + "</div><div class='pslot'>" + nomPhoto + "</div></div></div>" +
-                "<div class='bar'><span>ফরম নাম্বার: " + escapeHtml(toBn(item.formNo)) + "</span><span>শেয়ারহোল্ডার নাম্বার: " + escapeHtml(formatDisplayCodeBn(item.shareholderNo)) + "</span><span>আরজেএসসি ফোলিও নাম্বার: " + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo)) + "</span><span>সাবমিট ডেট: " + escapeHtml(submitDateStr) + "</span></div>" +
-                "<div class='bar'><span>লট সংখ্যা: " + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum) + lotWord) : "-") + "</span><span>শেয়ার সংখ্যা: " + (lotNum > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + "</span><span>দর: ১০০/-</span><span>মোট টাকা: " + (lotNum > 0 ? escapeHtml("টাকা= " + formatBD(totalVal) + "/-") : "-") + "</span></div>" +
-                "<div class='sec'>আবেদনকারী ইনফরমেশন</div><div class='grid'>" + appRows + "</div>" +
-                "<div class='sec'>নমিনি ইনফরমেশন</div><div class='grid'>" + nomRows + "</div></div>" +
-                "<div class='sigs'><div class='sitem'><div style='height:18px;'>" + appSig + "</div>আবেদনকারীর স্বাক্ষর</div><div class='sitem'><div style='height:18px;'>" + nomSig + "</div>নমিনির স্বাক্ষর</div><div class='sitem'><div style='height:18px;'></div>কর্তৃপক্ষের স্বাক্ষর</div></div>" +
-                "</div></body></html>"
-            );
-        }
-
-        function openCompletedFormModal(item, serialBn, submitDateStr) {
-            currentOpenedCompletedItem = item;
-            document.getElementById("singleCompletedTitle").innerText =
-                "ক্রমিক: " + serialBn + " | ফরম নাম্বার: " + toBn(item.formNo) + " | সাবমিট ডেট: " + submitDateStr;
-
-            var lotNum = Number(item.lot || 0);
-            var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
-
-            document.getElementById("singleCompletedBody").innerHTML =
-                '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:7px 12px; background:#f8fafc; padding:12px; border:1px solid #cbd5e1; border-radius:6px;">' +
-                    '<div><strong>শেয়ারহোল্ডার নাম্বার:</strong> ' + escapeHtml(formatDisplayCodeBn(item.shareholderNo)) + '</div>' +
-                    '<div><strong>আরজেএসসি ফোলিও নাম্বার:</strong> ' + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo)) + '</div>' +
-                    '<div><strong>সাবমিট ডেট:</strong> ' + escapeHtml(submitDateStr) + '</div>' +
-                    '<div><strong>লট সংখ্যা:</strong> ' + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum)) : "-") + '</div>' +
-                    '<div><strong>শেয়ার সংখ্যা:</strong> ' + (sharesVal > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + '</div>' +
-                    '<div><strong>মোট টাকা:</strong> ' + escapeHtml(item.totalAmount || "-") + '</div>' +
-                    '<div><strong>আবেদনকারী (বাংলা):</strong> ' + escapeHtml(item.appNameBn) + '</div>' +
-                    '<div><strong>Applicant (English):</strong> ' + escapeHtml(item.appNameEn) + '</div>' +
-                    '<div><strong>NID:</strong> ' + escapeHtml(item.appNid) + '</div>' +
-                    '<div><strong>Mobile:</strong> ' + escapeHtml(item.appMobile) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>বর্তমান ঠিকানা (বাংলা):</strong> ' + escapeHtml(resolvePresAddrBn(item)) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>Present Address (English):</strong> ' + escapeHtml(resolvePresAddrEn(item)) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>স্থায়ী ঠিকানা (বাংলা):</strong> ' + escapeHtml(resolvePermAddrBn(item)) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>Permanent Address (English):</strong> ' + escapeHtml(resolvePermAddrEn(item)) + '</div>' +
-                    '<div><strong>নমিনি (বাংলা):</strong> ' + escapeHtml(item.nomNameBn) + '</div>' +
-                    '<div><strong>Nominee (English):</strong> ' + escapeHtml(item.nomNameEn) + '</div>' +
-                    '<div><strong>Relation:</strong> ' + escapeHtml(item.nomRelation) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>নমিনির ঠিকানা (বাংলা):</strong> ' + escapeHtml(resolveNomAddrBn(item)) + '</div>' +
-                    '<div style="grid-column:1/-1;"><strong>Nominee Address (English):</strong> ' + escapeHtml(resolveNomAddrEn(item)) + '</div>' +
-                '</div>';
-
-            document.getElementById("singleCompletedModal").style.display = "flex";
-        }
-
-        document.getElementById("singleFormBackBtn").addEventListener("click", function () {
-            currentOpenedCompletedItem = null;
-            document.getElementById("singleCompletedModal").style.display = "none";
-        });
-
-        document.getElementById("singleFormPrintBtn").addEventListener("click", function () {
-            if (!currentOpenedCompletedItem) return;
-            var htmlStr = buildPrintableFormHtml(currentOpenedCompletedItem)
-                .replace("</body></html>", "<script>window.onload=function(){window.print();window.close();};<\/script></body></html>");
-            var win = window.open("", "_blank");
-            win.document.write(htmlStr);
-            win.document.close();
-        });
-
-        document.getElementById("singleFormDownloadBtn").addEventListener("click", function () {
-            if (!currentOpenedCompletedItem) return;
-            var htmlStr = buildPrintableFormHtml(currentOpenedCompletedItem)
-                .replace("</body></html>", "<script>window.onload=function(){window.print();};<\/script></body></html>");
-            var win = window.open("", "_blank");
-            win.document.write(htmlStr);
-            win.document.close();
-        });
-
-        function allocateNextFormNoAndSaveToRtdb(record, onComplete) {
-            var localList = getLocalRecords();
-            var nowIso = new Date().toISOString();
-            record.submittedAt = nowIso;
-            record.submitDateFormatted = formatFixedSubmitDate(nowIso);
-
-            if (useRealtimeDb && rtdb) {
-                var counterRef = rtdb.ref(RTDB_COUNTER_PATH);
-                var recordsRef = rtdb.ref(RTDB_RECORDS_PATH);
-                var newRef = recordsRef.push();
-
-                counterRef.transaction(function (currentSeq) {
-                    var base = Number(currentSeq || localList.length || 0);
-                    return base + 1;
-                }, function (error, committed, snapshot) {
-                    if (error || !committed || !snapshot) {
-                        var fbSeq = localList.length + 1;
-                        var fbNo = formatFormNoBn(fbSeq);
-                        record.formNo = fbNo;
-                        record.serialOrder = fbSeq;
-                        record.rtdbKey = newRef.key || ("local_" + Date.now());
-                        localList.push(record);
-                        saveLocalRecords(localList);
-                        onComplete(fbNo);
-                        return;
-                    }
-
-                    var assignedSeq = Number(snapshot.val() || (localList.length + 1));
-                    var assignedFormNo = formatFormNoBn(assignedSeq);
-                    record.formNo = assignedFormNo;
-                    record.serialOrder = assignedSeq;
-                    record.rtdbKey = newRef.key;
-                    record.updatedAtRealtime = nowIso;
-
-                    newRef.set(record).then(function () {
-                        localList.push(record);
-                        saveLocalRecords(localList);
-                        onComplete(assignedFormNo);
-                    }).catch(function () {
-                        localList.push(record);
-                        saveLocalRecords(localList);
-                        onComplete(assignedFormNo);
-                    });
-                });
-            } else {
-                var nextSeq = localList.length + 1;
-                var assignedNo = formatFormNoBn(nextSeq);
-                record.formNo = assignedNo;
-                record.serialOrder = nextSeq;
-                record.rtdbKey = "form_" + nextSeq;
-                localList.push(record);
-                saveLocalRecords(localList);
-                onComplete(assignedNo);
-            }
-        }
-
-        function updateCodesByFormNo(targetFormNoRaw, newShNo, newFolioNo, callback) {
-            var targetNum = parseInt(toEn(targetFormNoRaw || "").replace(/[^0-9]/g, ""), 10);
-            if (!targetNum || isNaN(targetNum)) {
-                if (callback) callback(false, "সঠিক ফরম নাম্বার দিন।");
-                return;
-            }
-
-            var cleanSh = formatDisplayCodeBn(newShNo);
-            var cleanFolio = formatDisplayCodeBn(newFolioNo);
-            var localList = getLocalRecords();
-            var matched = false;
-
-            var updatedLocal = localList.map(function (item, idx) {
-                var itemNum = parseInt(toEn(item.formNo || ""), 10) || Number(item.serialOrder) || (idx + 1);
-                if (itemNum === targetNum) {
-                    matched = true;
-                    var patch = {};
-                    if (newShNo !== "") patch.shareholderNo = cleanSh;
-                    if (newFolioNo !== "") patch.rjscFolioNo = cleanFolio;
-                    return Object.assign({}, item, patch);
-                }
-                return item;
-            });
-
-            if (matched) {
-                saveLocalRecords(updatedLocal);
-                applyRealtimeRecordsList(updatedLocal);
-            }
-
-            if (useRealtimeDb && rtdb) {
-                rtdb.ref(RTDB_RECORDS_PATH).once("value").then(function (snap) {
-                    var val = snap.val();
-                    var cloudMatched = false;
-                    var updates = {};
-                    if (val && typeof val === "object") {
-                        Object.keys(val).forEach(function (key) {
-                            var d = val[key];
-                            if (!d) return;
-                            var dNum = parseInt(toEn(d.formNo || ""), 10) || Number(d.serialOrder) || 0;
-                            if (dNum === targetNum) {
-                                cloudMatched = true;
-                                if (newShNo !== "") updates[key + "/shareholderNo"] = cleanSh;
-                                if (newFolioNo !== "") updates[key + "/rjscFolioNo"] = cleanFolio;
-                            }
-                        });
-                    }
-                    if (cloudMatched) {
-                        rtdb.ref(RTDB_RECORDS_PATH).update(updates).then(function () {
-                            if (callback) callback(true, "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য Realtime Database ও সিটে আপডেট হয়েছে।");
-                        }).catch(function () {
-                            if (callback) callback(matched, matched ? "লোকাল ডাটা আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
-                        });
-                    } else {
-                        if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
-                    }
-                }).catch(function () {
-                    if (callback) callback(matched, matched ? "তথ্য আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
-                });
-            } else {
-                if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য ইম্পোর্ট ও আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
-            }
-        }
-
-        document.getElementById("quickUpdateShBtn").addEventListener("click", function () {
-            var fNo = document.getElementById("quickFormNoInput").value.trim();
-            var shNo = document.getElementById("quickShNoInput").value.trim();
-            var folioNo = document.getElementById("quickFolioNoInput").value.trim();
-            var st = document.getElementById("quickShStatus");
-            updateCodesByFormNo(fNo, shNo, folioNo, function (ok, msg) {
-                if (st) {
-                    st.innerText = msg;
-                    st.style.color = ok ? "#047857" : "#b91c1c";
-                }
-            });
-        });
-
-        function buildRowHtml(label, val, fullWidth) {
-            var cls = fullWidth ? "preview-row preview-full-row" : "preview-row";
-            var safeVal = val ? escapeHtml(val) : "-";
-            return '<div class="' + cls + '"><span class="preview-key">' + label + ':</span><span class="preview-val">' + safeVal + '</span></div>';
-        }
-
-        function switchToPage(targetId) {
-            document.getElementById("entry-view").style.display = "none";
-            document.getElementById("preview-page-view").style.display = "none";
-            document.getElementById("completed-view").style.display = "none";
-            document.getElementById("sheet-view").style.display = "none";
-            document.getElementById(targetId).style.display = (targetId === "entry-view" || targetId === "preview-page-view") ? "flex" : "block";
-            window.scrollTo({ top: 0, behavior: "instant" });
-        }
-
-        function drawSheetRows(list) {
-            var sorted = getSortedRecords(list);
-            var tbody = document.getElementById("sheetBody");
-
-            if (!sorted || sorted.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="36" style="text-align:center;">এখনো কোনো আবেদন জমা পড়েনি।</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = "";
-            sorted.forEach(function (item, index) {
-                var tr = document.createElement("tr");
-                var serial = formatFormNoBn(index + 1);
-                var lotNum = Number(item.lot || 0);
-                var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
-                var lotDisplay = lotNum > 0 ? ("লট সংখ্যা : " + padTwoBn(lotNum) + lotWord) : "লট সংখ্যা :";
-                var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
-                var totalVal = sharesVal * 100;
-
-                tr.innerHTML =
-                    "<td><strong>" + serial + "</strong></td>" +
-                    "<td><strong>" + toBn(item.formNo) + "</strong></td>" +
-                    "<td><strong>" + escapeHtml(formatDisplayCodeBn(item.shareholderNo) || "-") + "</strong></td>" +
-                    "<td><strong>" + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo) || "-") + "</strong></td>" +
-                    "<td><strong>" + lotDisplay + "</strong></td>" +
-                    "<td>শেয়ার সংখ্যা : " + (lotNum > 0 ? (formatBD(sharesVal) + " টি") : "") + "</td>" +
-                    "<td>টাকা= ১০০/-</td>" +
-                    "<td><strong>টাকা= " + (lotNum > 0 ? (formatBD(totalVal) + "/-") : "") + "</strong></td>" +
-                    "<td>" + escapeHtml(item.appNameBn) + "</td>" +
-                    "<td>" + escapeHtml(item.appNameEn) + "</td>" +
-                    "<td>" + escapeHtml(item.appFatherBn) + "</td>" +
-                    "<td>" + escapeHtml(item.appFatherEn) + "</td>" +
-                    "<td>" + escapeHtml(item.appMotherBn) + "</td>" +
-                    "<td>" + escapeHtml(item.appMotherEn) + "</td>" +
-                    "<td>" + escapeHtml(item.appSpouseBn || "-") + "</td>" +
-                    "<td>" + escapeHtml(item.appSpouseEn || "-") + "</td>" +
-                    "<td>" + escapeHtml(item.appNid) + "</td>" +
-                    "<td>" + escapeHtml(item.appDob) + "</td>" +
-                    "<td>" + escapeHtml(item.appMobile) + "</td>" +
-                    "<td>" + escapeHtml(item.appTin || "-") + "</td>" +
-                    "<td>" + escapeHtml(item.appEmail || "-") + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolvePresAddrBn(item)) + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolvePresAddrEn(item)) + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolvePermAddrBn(item)) + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolvePermAddrEn(item)) + "</td>" +
-                    "<td>" + escapeHtml(item.nomNameBn) + "</td>" +
-                    "<td>" + escapeHtml(item.nomNameEn) + "</td>" +
-                    "<td>" + escapeHtml(item.nomFatherBn) + "</td>" +
-                    "<td>" + escapeHtml(item.nomFatherEn || "-") + "</td>" +
-                    "<td>" + escapeHtml(item.nomMotherBn) + "</td>" +
-                    "<td>" + escapeHtml(item.nomMotherEn || "-") + "</td>" +
-                    "<td>" + escapeHtml(item.nomRelation) + "</td>" +
-                    "<td>NID: " + escapeHtml(item.nomNid) + "<br>Mobile: " + escapeHtml(item.nomMobile || "-") + "<br>Email: " + escapeHtml(item.nomEmail || "-") + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolveNomAddrBn(item)) + "</td>" +
-                    '<td class="addr-multiline">' + formatAddressLinesHtml(resolveNomAddrEn(item)) + "</td>" +
-                    '<td class="doc-cell"></td>';
-
-                var docCell = tr.querySelector(".doc-cell");
-                var imgDocDefs = [
-                    { label: "ছবি", key: "appPhotoImg", title: "আবেদনকারীর ছবি - ফরম " + toBn(item.formNo) },
-                    { label: "NID", key: "appNidImg", title: "Applicant NID - ফরম " + toBn(item.formNo) },
-                    { label: "স্বাক্ষর", key: "appSigImg", title: "আবেদনকারীর স্বাক্ষর - ফরম " + toBn(item.formNo) },
-                    { label: "নমিনি ছবি", key: "nomPhotoImg", title: "নমিনির ছবি - ফরম " + toBn(item.formNo) },
-                    { label: "Nominee NID", key: "nomNidImg", title: "Nominee NID - ফরম " + toBn(item.formNo) },
-                    { label: "নমিনি স্বাক্ষর", key: "nomSigImg", title: "নমিনির স্বাক্ষর - ফরম " + toBn(item.formNo) }
-                ];
-
-                var hasDoc = false;
-                imgDocDefs.forEach(function (d) {
-                    if (item.docs && item.docs[d.key]) {
-                        hasDoc = true;
-                        var btn = document.createElement("span");
-                        btn.className = "doc-link";
-                        btn.innerText = d.label;
-                        btn.addEventListener("click", function () {
-                            openDocModal(d.title, item.docs[d.key]);
-                        });
-                        docCell.appendChild(btn);
-                    }
-                });
-
-                if (item.docs && item.docs.appTinPdfData) {
-                    hasDoc = true;
-                    var tinA = document.createElement("a");
-                    tinA.className = "doc-link";
-                    tinA.href = item.docs.appTinPdfData;
-                    tinA.download = item.docs.appTinPdfName || ("TIN_Certificate_" + toEn(item.formNo) + ".pdf");
-                    tinA.innerText = "TIN PDF";
-                    docCell.appendChild(tinA);
-                }
-
-                if (item.docs && item.docs.appReturnPdfData) {
-                    hasDoc = true;
-                    var retA = document.createElement("a");
-                    retA.className = "doc-link";
-                    retA.href = item.docs.appReturnPdfData;
-                    retA.download = item.docs.appReturnPdfName || ("Last_Return_Ack_" + toEn(item.formNo) + ".pdf");
-                    retA.innerText = "Return PDF";
-                    docCell.appendChild(retA);
-                }
-
-                if (!hasDoc) docCell.innerText = "-";
-                tbody.appendChild(tr);
-            });
-        }
-
-        function openDocModal(title, dataUrl) {
-            document.getElementById("modalTitle").innerText = title;
-            document.getElementById("modalImg").src = dataUrl;
-            var dlBtn = document.getElementById("downloadDocBtn");
-            dlBtn.href = dataUrl;
-            dlBtn.download = title.replace(/\s+/g, "_") + ".jpg";
-            document.getElementById("docModal").style.display = "flex";
-        }
-
-        document.getElementById("okBtn").addEventListener("click", function () {
-            if (sameAsPresentActive) setAddressPairs(permPairs, true);
-            if (sameAsAppPresentActive) setAddressPairs(nomPairs, true);
-            if (window.eltronDoCalc) window.eltronDoCalc();
-
-            var lotNum = cleanLotNumber(v("lotCount"));
-            var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
-            var lotPvText = lotNum > 0 ? ("লট সংখ্যা : " + padTwoBn(lotNum) + lotWord) : "লট সংখ্যা :";
-            var shOnly = formatDisplayCodeBn(v("shareholderNoInput"));
-            var folioOnly = formatDisplayCodeBn(v("rjscFolioNoInput"));
-
-            document.getElementById("pvFormNo").innerText = toBn(v("formNo"));
-            document.getElementById("pvShareholderNo").innerText = shOnly;
-            document.getElementById("pvRjscFolioNo").innerText = folioOnly;
-            document.getElementById("pvLot").innerText = lotPvText;
-            document.getElementById("pvShares").innerText = v("shareCount");
-            document.getElementById("pvPrice").innerText = v("sharePrice");
-            document.getElementById("pvTotal").innerText = v("totalAmount");
-
-            document.getElementById("pvApplicantGrid").innerHTML =
-                buildRowHtml("আবেদনকারীর নাম", v("appNameBn"), false) +
-                buildRowHtml("Applicant Name", v("appNameEn"), false) +
-                buildRowHtml("পিতার নাম", v("appFatherBn"), false) +
-                buildRowHtml("Father's Name", v("appFatherEn"), false) +
-                buildRowHtml("মাতার নাম", v("appMotherBn"), false) +
-                buildRowHtml("Mother's Name", v("appMotherEn"), false) +
-                buildRowHtml("স্বামী বা স্ত্রীর নাম", v("appSpouseBn"), false) +
-                buildRowHtml("Spouse Name", v("appSpouseEn"), false) +
-                buildRowHtml("NID Number", toEn(v("appNid")), false) +
-                buildRowHtml("Date of Birth", v("appDob"), false) +
-                buildRowHtml("Mobile Number", toEn(v("appMobile")), false) +
-                buildRowHtml("TIN Number", toEn(v("appTin")), false) +
-                buildRowHtml("TIN সার্টিফিকেট (PDF)", uploadedDocs.appTinPdfName || "-", false) +
-                buildRowHtml("লাস্ট রিটার্ন একনলেজমেন্ট (PDF)", uploadedDocs.appReturnPdfName || "-", false) +
-                buildRowHtml("Email", v("appEmail"), true);
-
-            document.getElementById("pvAppPresentGrid").innerHTML =
-                buildRowHtml("বিভাগ", v("appPresDivBn"), false) +
-                buildRowHtml("Division", v("appPresDivEn"), false) +
-                buildRowHtml("জেলা", v("appPresDistBn"), false) +
-                buildRowHtml("District", v("appPresDistEn"), false) +
-                buildRowHtml("উপজেলা / সিটি কর্পোরেশন", v("appPresUpzBn"), false) +
-                buildRowHtml("Upazila / City Corp.", v("appPresUpzEn"), false) +
-                buildRowHtml("বিস্তারিত ঠিকানা", v("appPresDetBn"), false) +
-                buildRowHtml("Detail Address", v("appPresDetEn"), false);
-
-            document.getElementById("pvAppPermanentGrid").innerHTML =
-                buildRowHtml("বিভাগ", v("appPermDivBn"), false) +
-                buildRowHtml("Division", v("appPermDivEn"), false) +
-                buildRowHtml("জেলা", v("appPermDistBn"), false) +
-                buildRowHtml("District", v("appPermDistEn"), false) +
-                buildRowHtml("উপজেলা / সিটি কর্পোরেশন", v("appPermUpzBn"), false) +
-                buildRowHtml("Upazila / City Corp.", v("appPermUpzEn"), false) +
-                buildRowHtml("বিস্তারিত ঠিকানা", v("appPermDetBn"), false) +
-                buildRowHtml("Detail Address", v("appPermDetEn"), false);
-
-            document.getElementById("pvNomineeGrid").innerHTML =
-                buildRowHtml("নমিনির নাম", v("nomNameBn"), false) +
-                buildRowHtml("Nominee Name", v("nomNameEn"), false) +
-                buildRowHtml("পিতার নাম", v("nomFatherBn"), false) +
-                buildRowHtml("Father's Name", v("nomFatherEn"), false) +
-                buildRowHtml("মাতার নাম", v("nomMotherBn"), false) +
-                buildRowHtml("Mother's Name", v("nomMotherEn"), false) +
-                buildRowHtml("স্বামী বা স্ত্রীর নাম", v("nomSpouseBn"), false) +
-                buildRowHtml("Spouse Name", v("nomSpouseEn"), false) +
-                buildRowHtml("Relation", v("nomRelation"), false) +
-                buildRowHtml("NID Number", toEn(v("nomNid")), false) +
-                buildRowHtml("Mobile Number", toEn(v("nomMobile")), false) +
-                buildRowHtml("Email", v("nomEmail"), false);
-
-            document.getElementById("pvNomineeAddrGrid").innerHTML =
-                buildRowHtml("বিভাগ", v("nomDivBn"), false) +
-                buildRowHtml("Division", v("nomDivEn"), false) +
-                buildRowHtml("জেলা", v("nomDistBn"), false) +
-                buildRowHtml("District", v("nomDistEn"), false) +
-                buildRowHtml("উপজেলা / সিটি কর্পোরেশন", v("nomUpzBn"), false) +
-                buildRowHtml("Upazila / City Corp.", v("nomUpzEn"), false) +
-                buildRowHtml("বিস্তারিত ঠিকানা", v("nomDetBn"), false) +
-                buildRowHtml("Detail Address", v("nomDetEn"), false);
-
-            setImgDisplay("prevPageAppPhoto", "lblPrevAppPhoto", uploadedDocs.appPhotoImg);
-            setImgDisplay("prevPageNomPhoto", "lblPrevNomPhoto", uploadedDocs.nomPhotoImg);
-            setImgDisplay("prevPageAppSig", null, uploadedDocs.appSigImg);
-            setImgDisplay("prevPageNomSig", null, uploadedDocs.nomSigImg);
-
-            switchToPage("preview-page-view");
-        });
-
-        document.getElementById("backToEditBtn").addEventListener("click", function () {
-            switchToPage("entry-view");
-        });
-
-        document.getElementById("finalSubmitBtn").addEventListener("click", function () {
-            if (window.eltronDoCalc) window.eltronDoCalc();
-            var submitBtn = this;
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Submitting...";
-
-            var lotNum = cleanLotNumber(v("lotCount"));
-            var rawShares = lotNum * 500;
-            var shOnly = formatDisplayCodeBn(v("shareholderNoInput"));
-            var folioOnly = formatDisplayCodeBn(v("rjscFolioNoInput"));
-
-            var presAddrBn = composeSingleLangAddress(v("appPresDetBn"), v("appPresUpzBn"), v("appPresDistBn"), v("appPresDivBn"));
-            var presAddrEn = composeSingleLangAddress(v("appPresDetEn"), v("appPresUpzEn"), v("appPresDistEn"), v("appPresDivEn"));
-            var permAddrBn = composeSingleLangAddress(v("appPermDetBn"), v("appPermUpzBn"), v("appPermDistBn"), v("appPermDivBn"));
-            var permAddrEn = composeSingleLangAddress(v("appPermDetEn"), v("appPermUpzEn"), v("appPermDistEn"), v("appPermDivEn"));
-            var nomAddrBn = composeSingleLangAddress(v("nomDetBn"), v("nomUpzBn"), v("nomDistBn"), v("nomDivBn"));
-            var nomAddrEn = composeSingleLangAddress(v("nomDetEn"), v("nomUpzEn"), v("nomDistEn"), v("nomDivEn"));
-
-            var record = {
-                formNo: toBn(v("formNo")),
-                shareholderNo: shOnly,
-                rjscFolioNo: folioOnly,
-                lot: lotNum,
-                shares: rawShares,
-                sharePrice: 100,
-                totalAmount: v("totalAmount"),
-
-                appNameBn: v("appNameBn"),
-                appNameEn: v("appNameEn"),
-                appFatherBn: v("appFatherBn"),
-                appFatherEn: v("appFatherEn"),
-                appMotherBn: v("appMotherBn"),
-                appMotherEn: v("appMotherEn"),
-                appSpouseBn: v("appSpouseBn"),
-                appSpouseEn: v("appSpouseEn"),
-                appNid: toEn(v("appNid")),
-                appDob: v("appDob"),
-                appMobile: toEn(v("appMobile")),
-                appTin: toEn(v("appTin")),
-                appEmail: v("appEmail"),
-                appPresentAddressBn: presAddrBn,
-                appPresentAddressEn: presAddrEn,
-                appPermanentAddressBn: permAddrBn,
-                appPermanentAddressEn: permAddrEn,
-                appPresentAddress: presAddrBn + " | " + presAddrEn,
-                appPermanentAddress: permAddrBn + " | " + permAddrEn,
-
-                nomNameBn: v("nomNameBn"),
-                nomNameEn: v("nomNameEn"),
-                nomFatherBn: v("nomFatherBn"),
-                nomFatherEn: v("nomFatherEn"),
-                nomMotherBn: v("nomMotherBn"),
-                nomMotherEn: v("nomMotherEn"),
-                nomSpouseBn: v("nomSpouseBn"),
-                nomSpouseEn: v("nomSpouseEn"),
-                nomRelation: v("nomRelation"),
-                nomNid: toEn(v("nomNid")),
-                nomMobile: toEn(v("nomMobile")),
-                nomEmail: v("nomEmail"),
-                nomAddressBn: nomAddrBn,
-                nomAddressEn: nomAddrEn,
-                nomAddress: nomAddrBn + " | " + nomAddrEn,
-
-                docs: Object.assign({}, uploadedDocs),
-                createdAt: new Date().toISOString()
-            };
-
-            allocateNextFormNoAndSaveToRtdb(record, function (assignedFormNo) {
-                alert("ফরম নাম্বার " + assignedFormNo + " সাবমিট সাকসেসফুল হয়েছে!");
-                localStorage.removeItem(DRAFT_KEY);
-                document.getElementById("shareApplicationForm").reset();
-                document.querySelectorAll("textarea.auto-grow").forEach(function (ta) { ta.style.height = "28px"; });
-                sameAsPresentActive = false; sameBtn.classList.remove("active");
-                sameAsAppPresentActive = false; sameNomBtn.classList.remove("active");
-                Object.keys(uploadedDocs).forEach(function (k) { uploadedDocs[k] = ""; });
-
-                setImgDisplay("entryAppPhotoImg", "lblEntryAppPhoto", "");
-                setImgDisplay("entryNomPhotoImg", "lblEntryNomPhoto", "");
-                setImgDisplay("entryAppSigImg", null, "");
-                setImgDisplay("entryNomSigImg", null, "");
-                setImgDisplay("prevPageAppPhoto", "lblPrevAppPhoto", "");
-                setImgDisplay("prevPageNomPhoto", "lblPrevNomPhoto", "");
-                setImgDisplay("prevPageAppSig", null, "");
-                setImgDisplay("prevPageNomSig", null, "");
-
-                document.getElementById("lotCount").value = "";
-                var note = document.getElementById("draftStatusNote");
-                if (note) note.innerText = "";
-                if (window.eltronDoCalc) window.eltronDoCalc();
-
-                applyRealtimeRecordsList(getLocalRecords());
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Submit";
-                switchToPage("entry-view");
-            });
-        });
-
-        document.getElementById("closeModalBtn").addEventListener("click", function () {
-            document.getElementById("docModal").style.display = "none";
-        });
-
-        document.getElementById("docModal").addEventListener("click", function (e) {
-            if (e.target === this) this.style.display = "none";
-        });
-
-        document.getElementById("printModalDocBtn").addEventListener("click", function () {
-            var title = document.getElementById("modalTitle").innerText;
-            var imgSrc = document.getElementById("modalImg").src;
-            var sz = document.getElementById("pageSizeSelect").value === "a4" ? "A4" : "legal";
-            var win = window.open("", "_blank");
-            win.document.write(
-                "<!DOCTYPE html><html><head><title>" + title + "</title>" +
-                "<style>@page{size:" + sz + " portrait;margin:8mm;}body{font-family:'Hind Siliguri',sans-serif;text-align:center;margin:0;}" +
-                "h2{display:inline-block;margin-bottom:4px;color:#0f294a;border-bottom:2px solid #0f294a;}h4{margin-top:4px;color:#334155;}" +
-                "img{max-width:100%;max-height:240mm;border:1px solid #cbd5e1;margin-top:8px;}</style></head><body>" +
-                "<div><h2>ELTRON PRIVATE LIMITED</h2></div><h4>" + title + "</h4>" +
-                '<img src="' + imgSrc + '" alt="Document">' +
-                "<script>window.onload=function(){window.print();window.close();};<\/script></body></html>"
-            );
-            win.document.close();
-        });
-
-        document.getElementById("exportCsvBtn").addEventListener("click", function () {
-            var rows = document.querySelectorAll("#shareholderTable tr");
-            var lines = [];
-            rows.forEach(function (tr) {
-                var cells = tr.querySelectorAll("th, td");
-                var rowArr = [];
-                for (var i = 0; i < cells.length - 1; i++) {
-                    var txt = cells[i].innerText.replace(/\n+/g, ", ").replace(/"/g, '""').trim();
-                    rowArr.push('"' + txt + '"');
-                }
-                lines.push(rowArr.join(","));
-            });
-            var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement("a");
-            a.href = url;
-            a.download = "ELTRON_Shareholders_Sheet.csv";
-            a.click();
-            URL.revokeObjectURL(url);
-        });
-
-        function setActiveNavTab(btnId) {
-            ["tabFormBtn", "tabCompletedBtn", "tabSheetBtn"].forEach(function (id) {
-                var el = document.getElementById(id);
-                if (el) {
-                    if (id === "tabCompletedBtn") {
-                        el.style.background = (id === btnId) ? "#0f294a" : "#eef2ff";
-                        el.style.color = (id === btnId) ? "#fff" : "#0f294a";
-                    } else {
-                        el.classList.toggle("active", id === btnId);
-                    }
-                }
-            });
-        }
-
-        document.getElementById("tabFormBtn").addEventListener("click", function () {
-            setActiveNavTab("tabFormBtn");
-            switchToPage("entry-view");
-        });
-
-        document.getElementById("tabCompletedBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            setActiveNavTab("tabCompletedBtn");
-            switchToPage("completed-view");
-            renderCompletedTable(getLocalRecords());
-        });
-
-        document.getElementById("tabSheetBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            setActiveNavTab("tabSheetBtn");
-            switchToPage("sheet-view");
-            drawSheetRows(getLocalRecords());
-        });
-
-        document.getElementById("printFormBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
-            if (document.getElementById("preview-page-view").style.display !== "none") {
-                document.body.classList.add("printing-preview");
-            } else if (document.getElementById("sheet-view").style.display !== "none") {
-                document.body.classList.add("printing-sheet");
-            } else {
-                document.body.classList.add("printing-entry");
-            }
-            window.print();
-            setTimeout(function () {
-                document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
-            }, 300);
-        });
-
-        document.getElementById("downloadPdfBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            document.getElementById("printFormBtn").click();
-        });
-
-        initAutoLinks();
-        restoreAdminSession();
-        updateAdminStatusChip();
-        switchToPage("entry-view");
-        restoreDraftFromStorage();
-        startRealtimeDatabaseListener();
-    </script>
+        infoEl.textContent = "সোর্স: Firebase Realtime Database (" + RECORDS_PATH + ") | মোট আবেদন: " + list.length;
+      } else {
+        list = getLocalRecords();
+        infoEl.textContent = "সোর্স: Local Storage (Firebase Rules এ .read: false থাকলে ব্রাউজার থেকে সরাসরি রিড ব্লক হতে পারে) | মোট আবেদন: " + list.length;
+      }
+
+      list.sort(function (a, b) { return (a.serial || 0) - (b.serial || 0); });
+      loadedRecords = list;
+
+      if (!list.length) {
+        tbody.innerHTML = "<tr><td colspan='8'>এখনো কোনো আবেদন জমা পড়েনি।</td></tr>";
+        return;
+      }
+
+      tbody.innerHTML = list.map(function (item, idx) {
+        var app = item.applicant || {};
+        var dt = item.submittedAt ? new Date(item.submittedAt).toLocaleString("bn-BD") : "-";
+        return (
+          "<tr>" +
+            "<td>" + (item.serial || (idx + 1)) + "</td>" +
+            "<td><span class='badge'>" + escapeHtml(item.trackingId || "-") + "</span></td>" +
+            "<td><strong>" + escapeHtml(app.name || "-") + "</strong></td>" +
+            "<td>" + escapeHtml(app.nid || "-") + "</td>" +
+            "<td>" + escapeHtml(app.phone || "-") + "</td>" +
+            "<td>" + escapeHtml(String(app.shareQty || 0)) + "</td>" +
+            "<td>" + escapeHtml(dt) + "</td>" +
+            "<td><button type='button' class='btn-secondary' style='padding:6px 10px;font-size:12px;' onclick='window.__viewRecord(" + idx + ")'>বিস্তারিত</button></td>" +
+          "</tr>"
+        );
+      }).join("");
+    } catch (err) {
+      console.error("Load admin records error:", err);
+      tbody.innerHTML = "<tr><td colspan='8'>রেকর্ড লোড করা যায়নি।</td></tr>";
+      showAlert(
+        "adminAlert",
+        "err",
+        "ডাটাবেস থেকে রেকর্ড পড়তে সমস্যা হয়েছে: " + escapeHtml(err.message || String(err)) +
+        "<br><small>দ্রষ্টব্য: Firebase Realtime Database Rules-এ <code>.read</code> অনুমতি না থাকলে সরাসরি ব্রাউজার থেকে ডাটা পড়া যাবে না।</small>"
+      );
+    }
+  }
+
+  window.__viewRecord = function (idx) {
+    var rec = loadedRecords[idx];
+    if (!rec) return;
+    var box = document.getElementById("detailBox");
+    var app = rec.applicant || {};
+    var nom = rec.nominee || {};
+    var docs = rec.documents || {};
+
+    var docCardsHtml = Object.keys(docs).map(function (k) {
+      var d = docs[k];
+      if (!d || !d.dataUrl) return "";
+      var isImg = d.type && d.type.indexOf("image/") === 0;
+      var previewPart = isImg
+        ? "<img src='" + d.dataUrl + "' alt='" + escapeHtml(d.name || k) + "' />"
+        : "<div style='padding:24px 8px;text-align:center;background:#f1f5f9;border-radius:6px;'>PDF / File</div>";
+      return (
+        "<div class='doc-card'>" +
+          "<div><strong>" + escapeHtml(k) + "</strong></div>" +
+          previewPart +
+          "<div style='margin-top:6px;word-break:break-all;'>" + escapeHtml(d.name || "") + "</div>" +
+          "<div style='margin-top:6px;'><a href='" + d.dataUrl + "' download='" + escapeHtml(d.name || (k + ".bin")) + "'>ডাউনলোড</a></div>" +
+        "</div>"
+      );
+    }).join("");
+
+    box.className = "detail-box show";
+    box.innerHTML =
+      "<div style='display:flex;justify-content:space-between;align-items:center;'>" +
+        "<h3 style='margin:0;'>আবেদন বিবরণ: " + escapeHtml(rec.trackingId || "") + "</h3>" +
+        "<button type='button' class='btn-secondary' style='padding:5px 10px;font-size:12px;' onclick='document.getElementById(\"detailBox\").className=\"detail-box\"'>বন্ধ করুন</button>" +
+      "</div>" +
+      "<p><strong>আবেদনকারী:</strong> " + escapeHtml(app.name || "") + " | <strong>NID:</strong> " + escapeHtml(app.nid || "") + " | <strong>মোবাইল:</strong> " + escapeHtml(app.phone || "") + "</p>" +
+      "<p><strong>পিতা:</strong> " + escapeHtml(app.fatherName || "") + " | <strong>মাতা:</strong> " + escapeHtml(app.motherName || "") + " | <strong>জন্ম তারিখ:</strong> " + escapeHtml(app.dob || "") + "</p>" +
+      "<p><strong>শেয়ার সংখ্যা:</strong> " + escapeHtml(String(app.shareQty || 0)) + " | <strong>পরিমাণ:</strong> " + escapeHtml(String(app.shareAmount || 0)) + " BDT</p>" +
+      "<p><strong>বর্তমান ঠিকানা:</strong> " + escapeHtml(app.presentAddress || "") + "<br><strong>স্থায়ী ঠিকানা:</strong> " + escapeHtml(app.permanentAddress || "") + "</p>" +
+      "<p><strong>নমিনী:</strong> " + escapeHtml(nom.name || "") + " (" + escapeHtml(nom.relation || "") + ") | <strong>NID:</strong> " + escapeHtml(nom.nid || "") + " | <strong>মোবাইল:</strong> " + escapeHtml(nom.phone || "") + "</p>" +
+      "<div class='doc-grid'>" + (docCardsHtml || "<div class='hint'>কোনো ফাইল সংযুক্ত নেই।</div>") + "</div>";
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  document.getElementById("refreshBtn").addEventListener("click", loadAdminRecords);
+
+  // Start
+  initFirebase();
+  checkAdminSession();
+})();
+</script>
 </body>
 </html>
