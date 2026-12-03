@@ -983,23 +983,34 @@
 
         #shareholderTable td.stacked-cell {
             white-space: normal;
-            min-width: 235px;
-            max-width: 340px;
-            line-height: 1.62;
-            padding: 9px 11px;
-        }
-
-        #shareholderTable td.code-folio-cell {
-            white-space: normal;
-            min-width: 270px;
+            min-width: 255px;
             max-width: 360px;
             line-height: 1.65;
             padding: 9px 12px;
         }
 
+        #shareholderTable td.contact-wide-cell {
+            white-space: nowrap;
+            min-width: 320px;
+            line-height: 1.68;
+            padding: 9px 14px;
+        }
+
+        #shareholderTable td.code-folio-cell {
+            white-space: nowrap;
+            min-width: 280px;
+            line-height: 1.68;
+            padding: 9px 13px;
+        }
+
         .sheet-line-row {
             display: block;
             margin-bottom: 3px;
+        }
+
+        .contact-wide-cell .sheet-line-row,
+        .code-folio-cell .sheet-line-row {
+            white-space: nowrap;
         }
 
         .sheet-line-row:last-child {
@@ -1103,7 +1114,6 @@
             font-size: 13.5px;
         }
 
-        /* Full-Page Scrollable Completed Form Modal (No clipping, smooth horizontal scroll on mobile) */
         #singleCompletedModal {
             display: none;
             position: fixed;
@@ -1143,7 +1153,7 @@
 
         @page {
             size: auto portrait;
-            margin: 3.5mm;
+            margin: 3mm;
         }
 
         @media print {
@@ -1153,8 +1163,8 @@
                 background: #fff !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                font-size: 11.2px !important;
-                line-height: 1.24 !important;
+                font-size: 10.6px !important;
+                line-height: 1.2 !important;
             }
             .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print, #completed-view {
                 display: none !important;
@@ -1172,10 +1182,13 @@
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 width: 100% !important;
-                min-height: 98vh !important;
+                height: 286mm !important;
+                min-height: 0 !important;
+                max-height: 286mm !important;
+                overflow: hidden !important;
                 box-shadow: none !important;
                 border: none !important;
-                padding: 2mm 3mm !important;
+                padding: 1.5mm 2.5mm !important;
                 margin: 0 !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
@@ -1196,37 +1209,37 @@
             }
 
             .form-top-header {
-                margin-bottom: 4px !important;
-                padding-bottom: 2px !important;
+                margin-bottom: 3px !important;
+                padding-bottom: 1px !important;
             }
             .header-side-spacer {
-                width: 124px !important;
+                width: 118px !important;
             }
             .company-name {
                 display: inline-block !important;
-                font-size: 18px !important;
+                font-size: 17px !important;
                 border-bottom: 1.5px solid #0f294a !important;
             }
             .photo-slot {
-                width: 60px !important;
-                height: 74px !important;
+                width: 56px !important;
+                height: 70px !important;
             }
             .num-serial-line, .share-calc-strip {
-                padding: 4px 7px !important;
-                margin-bottom: 5px !important;
-            }
-            .section-title {
-                font-size: 11.5px !important;
-                padding: 3px 8px !important;
-                margin: 5px 0 4px 0 !important;
-            }
-            .address-sub-box {
-                padding: 4px 7px !important;
+                padding: 3px 6px !important;
                 margin-bottom: 4px !important;
             }
+            .section-title {
+                font-size: 11px !important;
+                padding: 2.5px 7px !important;
+                margin: 4px 0 3px 0 !important;
+            }
+            .address-sub-box {
+                padding: 3.5px 6px !important;
+                margin-bottom: 3.5px !important;
+            }
             .two-col-rows {
-                gap: 4px 9px !important;
-                margin-bottom: 3px !important;
+                gap: 3.5px 8px !important;
+                margin-bottom: 2.5px !important;
             }
             .inline-field label,
             .inline-field input,
@@ -1235,29 +1248,29 @@
             .psf-field-box,
             .psf-calc-box,
             .agreement-box {
-                font-size: 11.2px !important;
-                line-height: 1.24 !important;
+                font-size: 10.6px !important;
+                line-height: 1.2 !important;
             }
             .inline-field input,
             .inline-field textarea,
             .psf-field-box,
             .psf-calc-box {
-                padding: 2.5px 6px !important;
-                min-height: 21px !important;
+                padding: 2px 5px !important;
+                min-height: 19px !important;
                 border: 1px solid #cbd5e1 !important;
                 border-radius: 3px !important;
                 background: #fff !important;
             }
             .psf-field-box.multiline {
-                min-height: 30px !important;
+                min-height: 26px !important;
             }
             .agreement-box {
-                padding: 4px 7px !important;
-                margin-top: 5px !important;
+                padding: 3.5px 6px !important;
+                margin-top: 4px !important;
             }
             .signature-row {
-                margin-top: 14px !important;
-                padding-bottom: 2mm !important;
+                margin-top: 10px !important;
+                padding-bottom: 1mm !important;
             }
         }
     </style>
@@ -2382,72 +2395,113 @@
             return parts.length ? parts.join(", ") : "-";
         }
 
-        function composeDetailedAddressBn(item, type) {
+        function splitLegacyAddressParts(fullAddr) {
+            var txt = String(fullAddr || "").trim();
+            if (!txt || txt === "-") return { div: "-", dist: "-", upz: "-", det: "-" };
+            var parts = txt.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+            if (parts.length >= 4) {
+                return {
+                    div: parts[parts.length - 1],
+                    dist: parts[parts.length - 2],
+                    upz: parts[parts.length - 3],
+                    det: parts.slice(0, parts.length - 3).join(", ")
+                };
+            }
+            if (parts.length === 3) {
+                return { div: parts[2], dist: parts[1], upz: "-", det: parts[0] };
+            }
+            if (parts.length === 2) {
+                return { div: parts[1], dist: "-", upz: "-", det: parts[0] };
+            }
+            return { div: "-", dist: "-", upz: "-", det: txt };
+        }
+
+        function getAddressFieldsBn(item, type) {
             if (type === "pres") {
                 if (item.appPresDivBn || item.appPresDistBn || item.appPresUpzBn || item.appPresDetBn) {
-                    return [
-                        item.appPresDivBn ? ("বিভাগ: " + item.appPresDivBn) : "",
-                        item.appPresDistBn ? ("জেলা: " + item.appPresDistBn) : "",
-                        item.appPresUpzBn ? ("উপজেলা / সিটি কর্পোরেশন: " + item.appPresUpzBn) : "",
-                        item.appPresDetBn ? ("বিস্তারিত ঠিকানা: " + item.appPresDetBn) : ""
-                    ].filter(Boolean);
+                    return {
+                        div: item.appPresDivBn || "-",
+                        dist: item.appPresDistBn || "-",
+                        upz: item.appPresUpzBn || "-",
+                        det: item.appPresDetBn || "-"
+                    };
                 }
-                return [resolvePresAddrBn(item)];
+                return splitLegacyAddressParts(resolvePresAddrBn(item));
             }
             if (type === "perm") {
                 if (item.appPermDivBn || item.appPermDistBn || item.appPermUpzBn || item.appPermDetBn) {
-                    return [
-                        item.appPermDivBn ? ("বিভাগ: " + item.appPermDivBn) : "",
-                        item.appPermDistBn ? ("জেলা: " + item.appPermDistBn) : "",
-                        item.appPermUpzBn ? ("উপজেলা / সিটি কর্পোরেশন: " + item.appPermUpzBn) : "",
-                        item.appPermDetBn ? ("বিস্তারিত ঠিকানা: " + item.appPermDetBn) : ""
-                    ].filter(Boolean);
+                    return {
+                        div: item.appPermDivBn || "-",
+                        dist: item.appPermDistBn || "-",
+                        upz: item.appPermUpzBn || "-",
+                        det: item.appPermDetBn || "-"
+                    };
                 }
-                return [resolvePermAddrBn(item)];
+                return splitLegacyAddressParts(resolvePermAddrBn(item));
             }
             if (item.nomDivBn || item.nomDistBn || item.nomUpzBn || item.nomDetBn) {
-                return [
-                    item.nomDivBn ? ("বিভাগ: " + item.nomDivBn) : "",
-                    item.nomDistBn ? ("জেলা: " + item.nomDistBn) : "",
-                    item.nomUpzBn ? ("উপজেলা / সিটি কর্পোরেশন: " + item.nomUpzBn) : "",
-                    item.nomDetBn ? ("বিস্তারিত ঠিকানা: " + item.nomDetBn) : ""
-                ].filter(Boolean);
+                return {
+                    div: item.nomDivBn || "-",
+                    dist: item.nomDistBn || "-",
+                    upz: item.nomUpzBn || "-",
+                    det: item.nomDetBn || "-"
+                };
             }
-            return [resolveNomAddrBn(item)];
+            return splitLegacyAddressParts(resolveNomAddrBn(item));
         }
 
-        function composeDetailedAddressEn(item, type) {
+        function getAddressFieldsEn(item, type) {
             if (type === "pres") {
                 if (item.appPresDivEn || item.appPresDistEn || item.appPresUpzEn || item.appPresDetEn) {
-                    return [
-                        item.appPresDivEn ? ("Division: " + item.appPresDivEn) : "",
-                        item.appPresDistEn ? ("District: " + item.appPresDistEn) : "",
-                        item.appPresUpzEn ? ("Upazila / City Corp.: " + item.appPresUpzEn) : "",
-                        item.appPresDetEn ? ("Detail Address: " + item.appPresDetEn) : ""
-                    ].filter(Boolean);
+                    return {
+                        div: item.appPresDivEn || "-",
+                        dist: item.appPresDistEn || "-",
+                        upz: item.appPresUpzEn || "-",
+                        det: item.appPresDetEn || "-"
+                    };
                 }
-                return [resolvePresAddrEn(item)];
+                return splitLegacyAddressParts(resolvePresAddrEn(item));
             }
             if (type === "perm") {
                 if (item.appPermDivEn || item.appPermDistEn || item.appPermUpzEn || item.appPermDetEn) {
-                    return [
-                        item.appPermDivEn ? ("Division: " + item.appPermDivEn) : "",
-                        item.appPermDistEn ? ("District: " + item.appPermDistEn) : "",
-                        item.appPermUpzEn ? ("Upazila / City Corp.: " + item.appPermUpzEn) : "",
-                        item.appPermDetEn ? ("Detail Address: " + item.appPermDetEn) : ""
-                    ].filter(Boolean);
+                    return {
+                        div: item.appPermDivEn || "-",
+                        dist: item.appPermDistEn || "-",
+                        upz: item.appPermUpzEn || "-",
+                        det: item.appPermDetEn || "-"
+                    };
                 }
-                return [resolvePermAddrEn(item)];
+                return splitLegacyAddressParts(resolvePermAddrEn(item));
             }
             if (item.nomDivEn || item.nomDistEn || item.nomUpzEn || item.nomDetEn) {
-                return [
-                    item.nomDivEn ? ("Division: " + item.nomDivEn) : "",
-                    item.nomDistEn ? ("District: " + item.nomDistEn) : "",
-                    item.nomUpzEn ? ("Upazila / City Corp.: " + item.nomUpzEn) : "",
-                    item.nomDetEn ? ("Detail Address: " + item.nomDetEn) : ""
-                ].filter(Boolean);
+                return {
+                    div: item.nomDivEn || "-",
+                    dist: item.nomDistEn || "-",
+                    upz: item.nomUpzEn || "-",
+                    det: item.nomDetEn || "-"
+                };
             }
-            return [resolveNomAddrEn(item)];
+            return splitLegacyAddressParts(resolveNomAddrEn(item));
+        }
+
+        function composeDetailedAddressBn(item, type) {
+            var a = getAddressFieldsBn(item, type);
+            return [
+                "বিভাগ: " + a.div,
+                "জেলা: " + a.dist,
+                "উপজেলা / সিটি কর্পোরেশন: " + a.upz,
+                "বিস্তারিত ঠিকানা: " + a.det
+            ];
+        }
+
+        function composeDetailedAddressEn(item, type) {
+            var a = getAddressFieldsEn(item, type);
+            return [
+                "Division: " + a.div,
+                "District: " + a.dist,
+                "Upazila / City Corp.: " + a.upz,
+                "Detail Address: " + a.det
+            ];
         }
 
         function renderStackedLinesHtml(linesArr) {
@@ -2977,12 +3031,12 @@
                 ? '<img src="' + item.docs.nomSigImg + '" style="display:block;max-height:20px;max-width:105px;object-fit:contain;">'
                 : '';
 
-            var presDivBn = item.appPresDivBn || resolvePresAddrBn(item);
-            var presDivEn = item.appPresDivEn || resolvePresAddrEn(item);
-            var permDivBn = item.appPermDivBn || resolvePermAddrBn(item);
-            var permDivEn = item.appPermDivEn || resolvePermAddrEn(item);
-            var nomDivBn = item.nomDivBn || resolveNomAddrBn(item);
-            var nomDivEn = item.nomDivEn || resolveNomAddrEn(item);
+            var presBn = getAddressFieldsBn(item, "pres");
+            var presEn = getAddressFieldsEn(item, "pres");
+            var permBn = getAddressFieldsBn(item, "perm");
+            var permEn = getAddressFieldsEn(item, "perm");
+            var nomBn = getAddressFieldsBn(item, "nom");
+            var nomEn = getAddressFieldsEn(item, "nom");
 
             var agreeText = isPreviewMode
                 ? "✓ উপরের তথ্যগুলো সম্পূর্ণ সঠিক ও নির্ভুল—এই মর্মে আমি সম্মতি প্রদান করছি।"
@@ -3046,14 +3100,14 @@
                         '<div class="addr-col-head-right">Present Address</div>' +
                     '</div>' +
                     '<div class="two-col-rows">' +
-                        psfBoxRow("বিভাগ", presDivBn, false, "only-bn-field") +
-                        psfBoxRow("Division", presDivEn, false, "only-en-field") +
-                        psfBoxRow("জেলা", item.appPresDistBn, false, "only-bn-field") +
-                        psfBoxRow("District", item.appPresDistEn, false, "only-en-field") +
-                        psfBoxRow("উপজেলা / সিটি কর্পোরেশন", item.appPresUpzBn, false, "only-bn-field") +
-                        psfBoxRow("Upazila / City Corp.", item.appPresUpzEn, false, "only-en-field") +
-                        psfBoxRow("বিস্তারিত ঠিকানা", item.appPresDetBn, true, "only-bn-field") +
-                        psfBoxRow("Detail Address", item.appPresDetEn, true, "only-en-field") +
+                        psfBoxRow("বিভাগ", presBn.div, false, "only-bn-field") +
+                        psfBoxRow("Division", presEn.div, false, "only-en-field") +
+                        psfBoxRow("জেলা", presBn.dist, false, "only-bn-field") +
+                        psfBoxRow("District", presEn.dist, false, "only-en-field") +
+                        psfBoxRow("উপজেলা / সিটি কর্পোরেশন", presBn.upz, false, "only-bn-field") +
+                        psfBoxRow("Upazila / City Corp.", presEn.upz, false, "only-en-field") +
+                        psfBoxRow("বিস্তারিত ঠিকানা", presBn.det, true, "only-bn-field") +
+                        psfBoxRow("Detail Address", presEn.det, true, "only-en-field") +
                     '</div>' +
                 '</div>' +
 
@@ -3063,14 +3117,14 @@
                         '<div class="addr-col-head-right">Permanent Address</div>' +
                     '</div>' +
                     '<div class="two-col-rows">' +
-                        psfBoxRow("বিভাগ", permDivBn, false, "only-bn-field") +
-                        psfBoxRow("Division", permDivEn, false, "only-en-field") +
-                        psfBoxRow("জেলা", item.appPermDistBn, false, "only-bn-field") +
-                        psfBoxRow("District", item.appPermDistEn, false, "only-en-field") +
-                        psfBoxRow("উপজেলা / সিটি কর্পোরেশন", item.appPermUpzBn, false, "only-bn-field") +
-                        psfBoxRow("Upazila / City Corp.", item.appPermUpzEn, false, "only-en-field") +
-                        psfBoxRow("বিস্তারিত ঠিকানা", item.appPermDetBn, true, "only-bn-field") +
-                        psfBoxRow("Detail Address", item.appPermDetEn, true, "only-en-field") +
+                        psfBoxRow("বিভাগ", permBn.div, false, "only-bn-field") +
+                        psfBoxRow("Division", permEn.div, false, "only-en-field") +
+                        psfBoxRow("জেলা", permBn.dist, false, "only-bn-field") +
+                        psfBoxRow("District", permEn.dist, false, "only-en-field") +
+                        psfBoxRow("উপজেলা / সিটি কর্পোরেশন", permBn.upz, false, "only-bn-field") +
+                        psfBoxRow("Upazila / City Corp.", permEn.upz, false, "only-en-field") +
+                        psfBoxRow("বিস্তারিত ঠিকানা", permBn.det, true, "only-bn-field") +
+                        psfBoxRow("Detail Address", permEn.det, true, "only-en-field") +
                     '</div>' +
                 '</div>' +
 
@@ -3096,14 +3150,14 @@
                         '<div class="addr-col-head-right">Nominee Address</div>' +
                     '</div>' +
                     '<div class="two-col-rows">' +
-                        psfBoxRow("বিভাগ", nomDivBn, false, "only-bn-field") +
-                        psfBoxRow("Division", nomDivEn, false, "only-en-field") +
-                        psfBoxRow("জেলা", item.nomDistBn, false, "only-bn-field") +
-                        psfBoxRow("District", item.nomDistEn, false, "only-en-field") +
-                        psfBoxRow("উপজেলা / সিটি কর্পোরেশন", item.nomUpzBn, false, "only-bn-field") +
-                        psfBoxRow("Upazila / City Corp.", item.nomUpzEn, false, "only-en-field") +
-                        psfBoxRow("বিস্তারিত ঠিকানা", item.nomDetBn, true, "only-bn-field") +
-                        psfBoxRow("Detail Address", item.nomDetEn, true, "only-en-field") +
+                        psfBoxRow("বিভাগ", nomBn.div, false, "only-bn-field") +
+                        psfBoxRow("Division", nomEn.div, false, "only-en-field") +
+                        psfBoxRow("জেলা", nomBn.dist, false, "only-bn-field") +
+                        psfBoxRow("District", nomEn.dist, false, "only-en-field") +
+                        psfBoxRow("উপজেলা / সিটি কর্পোরেশন", nomBn.upz, false, "only-bn-field") +
+                        psfBoxRow("Upazila / City Corp.", nomEn.upz, false, "only-en-field") +
+                        psfBoxRow("বিস্তারিত ঠিকানা", nomBn.det, true, "only-bn-field") +
+                        psfBoxRow("Detail Address", nomEn.det, true, "only-en-field") +
                     '</div>' +
                 '</div>' +
 
@@ -3127,35 +3181,35 @@
                 "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>ELTRON_Form_" + escapeHtml(toBn(item.formNo)) + "</title>" +
                 "<link href='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap' rel='stylesheet'>" +
                 "<style>" +
-                "@page{size:" + sz + " portrait;margin:3.5mm;}" +
+                "@page{size:" + sz + " portrait;margin:3mm;}" +
                 "*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Bengali','Inter',sans-serif;}" +
-                "body{background:#fff;color:#0f172a;font-size:11.2px;line-height:1.24;padding:2mm 3mm;}" +
-                ".print-style-form-wrap{display:flex;flex-direction:column;justify-content:space-between;min-height:97vh;}" +
-                ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;gap:8px;}" +
-                ".header-side-spacer{width:124px;flex-shrink:0;}" +
-                ".header-center{flex:1;text-align:center;padding-top:4px;}" +
-                ".company-name{display:inline-block;font-size:18px;font-weight:700;color:#0f294a;border-bottom:1.5px solid #0f294a;padding-bottom:1px;}" +
+                "html,body{background:#fff;color:#0f172a;font-size:10.5px;line-height:1.18;padding:1.5mm 2.5mm;}" +
+                ".print-style-form-wrap{display:flex;flex-direction:column;justify-content:space-between;height:286mm;max-height:286mm;overflow:hidden;page-break-inside:avoid;}" +
+                ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;gap:8px;}" +
+                ".header-side-spacer{width:118px;flex-shrink:0;}" +
+                ".header-center{flex:1;text-align:center;padding-top:3px;}" +
+                ".company-name{display:inline-block;font-size:17px;font-weight:700;color:#0f294a;border-bottom:1.5px solid #0f294a;padding-bottom:1px;}" +
                 ".header-photos-box{display:flex;gap:6px;flex-shrink:0;}" +
-                ".photo-slot{width:60px;height:74px;border:1.2px solid #475569;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;overflow:hidden;text-align:center;}" +
-                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.2px solid #0f294a;padding:4px 7px;border-radius:4px;margin-bottom:5px;gap:8px;}" +
+                ".photo-slot{width:56px;height:70px;border:1.2px solid #475569;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;overflow:hidden;text-align:center;}" +
+                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.2px solid #0f294a;padding:3px 6px;border-radius:4px;margin-bottom:4px;gap:8px;}" +
                 ".inline-num-group{display:flex;align-items:center;gap:5px;}" +
                 ".inline-num-group label{font-weight:700;color:#0f294a;white-space:nowrap;}" +
                 ".form-no-auto,.sh-number-auto-display{padding:2px 6px;font-weight:700;background:#e2e8f0;border:1px solid #94a3b8;border-radius:3px;color:#0f294a;min-width:52px;text-align:center;}" +
-                ".share-calc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f8fafc;border:1.2px solid #0f294a;padding:4px 6px;border-radius:4px;margin-bottom:5px;}" +
-                ".psf-calc-box{background:#fff;border:1px solid #94a3b8;border-radius:3px;padding:3px 6px;font-weight:700;}" +
-                ".section-title{background:#0f294a;color:#fff;padding:3px 8px;font-weight:700;border-radius:3px;margin:5px 0 4px 0;}" +
-                ".address-sub-box{border:1px solid #cbd5e1;background:#f8fafc;border-radius:4px;padding:4px 7px;margin-bottom:4px;}" +
-                ".address-dual-header{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 8px;border-bottom:1px solid #cbd5e1;padding-bottom:2px;margin-bottom:3px;font-weight:700;color:#0f294a;}" +
+                ".share-calc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f8fafc;border:1.2px solid #0f294a;padding:3px 6px;border-radius:4px;margin-bottom:4px;}" +
+                ".psf-calc-box{background:#fff;border:1px solid #94a3b8;border-radius:3px;padding:2.5px 6px;font-weight:700;}" +
+                ".section-title{background:#0f294a;color:#fff;padding:2.5px 7px;font-weight:700;border-radius:3px;margin:4px 0 3px 0;}" +
+                ".address-sub-box{border:1px solid #cbd5e1;background:#f8fafc;border-radius:4px;padding:3.5px 6px;margin-bottom:3.5px;}" +
+                ".address-dual-header{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 8px;border-bottom:1px solid #cbd5e1;padding-bottom:1.5px;margin-bottom:2.5px;font-weight:700;color:#0f294a;}" +
                 ".addr-col-head-right{padding-left:29%;}" +
-                ".two-col-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 9px;margin-bottom:3px;}" +
+                ".two-col-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:3.5px 8px;margin-bottom:2.5px;}" +
                 ".psf-field-row{display:flex;align-items:flex-start;gap:5px;min-width:0;}" +
-                ".psf-field-label{font-weight:700;flex:0 0 104px;padding-top:2px;white-space:nowrap;}" +
-                ".psf-field-box{flex:1;padding:2.5px 6px;border:1px solid #cbd5e1;border-radius:3px;background:#fff;min-height:21px;white-space:pre-wrap;}" +
-                ".psf-field-box.multiline{min-height:30px;}" +
-                ".agreement-box{background:#fffbeb;border:1px solid #fcd34d;padding:4px 7px;border-radius:3px;font-weight:600;margin-top:5px;}" +
-                ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;}" +
+                ".psf-field-label{font-weight:700;flex:0 0 102px;padding-top:2px;white-space:nowrap;}" +
+                ".psf-field-box{flex:1;padding:2px 5px;border:1px solid #cbd5e1;border-radius:3px;background:#fff;min-height:19px;white-space:pre-wrap;}" +
+                ".psf-field-box.multiline{min-height:26px;}" +
+                ".agreement-box{background:#fffbeb;border:1px solid #fcd34d;padding:3.5px 6px;border-radius:3px;font-weight:600;margin-top:4px;}" +
+                ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;}" +
                 ".sig-item{display:flex;flex-direction:column;align-items:center;min-width:110px;}" +
-                ".sig-img-wrap{height:18px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
+                ".sig-img-wrap{height:16px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
                 ".sig-line-label{border-top:1px solid #334155;padding:2px 6px 0 6px;font-weight:700;white-space:nowrap;}" +
                 "body.lang-bn .only-en-field,body.lang-bn .addr-col-head-right{display:none!important;}" +
                 "body.lang-en .only-bn-field,body.lang-en .addr-col-head-left{display:none!important;}" +
@@ -3413,14 +3467,14 @@
                     '<td class="stacked-cell">' + calcHtml + "</td>" +
                     '<td class="stacked-cell">' + appNamesBnHtml + "</td>" +
                     '<td class="stacked-cell">' + appNamesEnHtml + "</td>" +
-                    '<td class="stacked-cell">' + appContactHtml + "</td>" +
+                    '<td class="contact-wide-cell">' + appContactHtml + "</td>" +
                     '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "pres")) + "</td>" +
                     '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "pres")) + "</td>" +
                     '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "perm")) + "</td>" +
                     '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "perm")) + "</td>" +
                     '<td class="stacked-cell">' + nomNamesBnHtml + "</td>" +
                     '<td class="stacked-cell">' + nomNamesEnHtml + "</td>" +
-                    '<td class="stacked-cell">' + nomContactHtml + "</td>" +
+                    '<td class="contact-wide-cell">' + nomContactHtml + "</td>" +
                     '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "nom")) + "</td>" +
                     '<td class="stacked-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "nom")) + "</td>" +
                     '<td class="doc-cell"></td>';
