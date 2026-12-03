@@ -1095,8 +1095,8 @@
                 padding: 0 !important;
                 margin: 0 !important;
                 overflow: hidden !important;
-                font-size: 11.5px !important;
-                line-height: 1.2 !important;
+                font-size: 11px !important;
+                line-height: 1.18 !important;
             }
             .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print {
                 display: none !important;
@@ -1134,33 +1134,33 @@
             }
 
             .form-top-header {
-                margin-bottom: 3px !important;
-                padding-bottom: 2px !important;
+                margin-bottom: 2px !important;
+                padding-bottom: 1px !important;
             }
             .company-name {
                 display: inline-block !important;
-                font-size: 18px !important;
+                font-size: 17px !important;
                 border-bottom: 1.5px solid #0f294a !important;
             }
             .photo-slot {
-                width: 48px !important;
-                height: 56px !important;
+                width: 46px !important;
+                height: 54px !important;
             }
             .num-serial-line, .share-calc-strip {
-                padding: 3px 7px !important;
-                margin-bottom: 4px !important;
-            }
-            .section-title {
-                font-size: 11.5px !important;
-                padding: 2px 8px !important;
-                margin: 3px 0 2px 0 !important;
-            }
-            .address-sub-box {
-                padding: 3px 6px !important;
+                padding: 2.5px 6px !important;
                 margin-bottom: 3px !important;
             }
+            .section-title {
+                font-size: 11px !important;
+                padding: 2px 7px !important;
+                margin: 2.5px 0 2px 0 !important;
+            }
+            .address-sub-box {
+                padding: 2.5px 6px !important;
+                margin-bottom: 2.5px !important;
+            }
             .two-col-rows {
-                gap: 2.5px 8px !important;
+                gap: 2px 8px !important;
                 margin-bottom: 2px !important;
             }
             .inline-field label,
@@ -1169,24 +1169,23 @@
             .preview-summary-grid,
             .preview-dual-subhead,
             .agreement-box {
-                font-size: 11.5px !important;
-                line-height: 1.2 !important;
+                font-size: 11px !important;
+                line-height: 1.18 !important;
             }
             .inline-field input,
             .inline-field textarea {
-                padding: 1.5px 5px !important;
-                min-height: 20px !important;
-                border: none !important;
-                border-bottom: 1px dotted #64748b !important;
-                border-radius: 0 !important;
-                background: transparent !important;
+                padding: 1px 5px !important;
+                min-height: 18px !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 3px !important;
+                background: #fff !important;
             }
             .agreement-box {
-                padding: 3px 7px !important;
-                margin-top: 3px !important;
+                padding: 2.5px 6px !important;
+                margin-top: 2.5px !important;
             }
             .signature-row {
-                margin-top: 8px !important;
+                margin-top: 6px !important;
                 padding-bottom: 1mm !important;
             }
         }
@@ -1452,7 +1451,7 @@
                     <input type="file" id="appSigFile" accept="image/*" required>
                 </div>
                 <div class="upload-limit-hint">
-                    * ছবি: ২০০ KB এর কম ও সাইজ ২১০–৪২০ × ২৭০–৫৪০ px | স্বাক্ষর: ২০০ KB এর কম ও সাইজ ১৫০–৩০০ × ৫০–১০০ px | TIN ও Last Return Acknowledgement: শুধু PDF[span_3](start_span)[span_3](end_span)।
+                    * ছবি: ২০০ KB এর কম ও সাইজ ২১০–৪২০ × ২৭০–৫৪০ px | স্বাক্ষর: ২০০ KB এর কম ও সাইজ ১৫০–৩০০ × ৫০–১০০ px | TIN ও Last Return Acknowledgement: শুধু PDF[span_1](start_span)[span_1](end_span)।
                 </div>
             </div>
 
@@ -2031,30 +2030,41 @@
         })();
     </script>
 
+    <!-- Firebase Realtime Database SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 
     <script>
         var firebaseConfig = {
             apiKey: "YOUR_API_KEY",
             authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
             projectId: "YOUR_PROJECT_ID",
             storageBucket: "YOUR_PROJECT_ID.appspot.com",
             messagingSenderId: "YOUR_SENDER_ID",
             appId: "YOUR_APP_ID"
         };
 
-        var db = null;
-        var useFirebase = firebaseConfig.apiKey !== "YOUR_API_KEY";
-        if (useFirebase && typeof firebase !== "undefined") {
+        var rtdb = null;
+        var useRealtimeDb = firebaseConfig.apiKey !== "YOUR_API_KEY" &&
+            firebaseConfig.databaseURL &&
+            firebaseConfig.databaseURL.indexOf("YOUR_PROJECT_ID") === -1;
+
+        var RTDB_ROOT = "eltron_share_application";
+        var RTDB_RECORDS_PATH = RTDB_ROOT + "/records";
+        var RTDB_COUNTER_PATH = RTDB_ROOT + "/meta/lastSeq";
+
+        if (useRealtimeDb && typeof firebase !== "undefined") {
             try {
                 firebase.initializeApp(firebaseConfig);
-                db = firebase.firestore();
-            } catch (e) {}
+                rtdb = firebase.database();
+            } catch (e) {
+                useRealtimeDb = false;
+            }
         }
 
-        var STORAGE_KEY = "eltron_shareholders_v22";
-        var DRAFT_KEY = "eltron_share_form_draft_v6";
+        var STORAGE_KEY = "eltron_shareholders_v23";
+        var DRAFT_KEY = "eltron_share_form_draft_v7";
         var ADMIN_USERS_KEY = "eltron_admin_accounts_v1";
         var SECRET_ADMIN_PARAM = "eltron_master";
         var isAdminUnlocked = false;
@@ -2136,11 +2146,25 @@
             return toBn(clean);
         }
 
+        function getLocalRecords() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveLocalRecords(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list || []));
+            } catch (e) {}
+        }
+
         function syncFormAdminCodes(formNoVal, listOverride) {
             var shInput = document.getElementById("shareholderNoInput");
             var folioInput = document.getElementById("rjscFolioNoInput");
             var targetNum = parseInt(toEn(formNoVal || "").replace(/[^0-9]/g, ""), 10);
-            var list = Array.isArray(listOverride) ? listOverride : JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            var list = Array.isArray(listOverride) ? listOverride : getLocalRecords();
             var foundSh = "";
             var foundFolio = "";
 
@@ -2201,12 +2225,13 @@
         function updateAdminStatusChip() {
             var chip = document.getElementById("adminCredentialStatus");
             var accounts = getAdminAccounts();
+            var dbState = useRealtimeDb ? "RTDB Live" : "Local Mode";
             if (isAdminUnlocked) {
-                chip.innerText = "অ্যাডমিন সক্রিয়";
+                chip.innerText = "অ্যাডমিন সক্রিয় (" + dbState + ")";
             } else if (accounts.length > 0) {
-                chip.innerText = "মাস্টার অ্যাডমিন সেট করা আছে";
+                chip.innerText = "মাস্টার অ্যাডমিন সেট (" + dbState + ")";
             } else {
-                chip.innerText = "প্রথমবার ইউজারনেম ও পিন সেট করুন";
+                chip.innerText = "ইউজারনেম ও পিন সেট করুন (" + dbState + ")";
             }
 
             var staffNote = document.getElementById("staffAdminListNote");
@@ -2294,7 +2319,7 @@
                 document.body.classList.add("admin-unlocked");
                 document.getElementById("adminAuthModal").style.display = "none";
                 updateAdminStatusChip();
-                refreshCompletedAndBadge();
+                applyRealtimeRecordsList(getLocalRecords());
             } else {
                 alert("ইউজারনেম বা পিন নাম্বার সঠিক নয়।");
             }
@@ -2567,9 +2592,6 @@
             }
         }
 
-        // Strict validation matching reference image:
-        // Photo: < 200 KB, width 210-420 px, height 270-540 px
-        // Signature: < 200 KB, width 150-300 px, height 50-100 px
         function bindStrictImageUpload(fileId, docKey, rule, labelBn, entryImgId, entryLblId) {
             var el = document.getElementById(fileId);
             if (!el) return;
@@ -2686,7 +2708,6 @@
         function renderCompletedTable(list) {
             var sorted = getSortedRecords(list);
             updateCompletedButtonCount(sorted.length);
-            syncFormAdminCodes(v("formNo"), sorted);
             var tbody = document.getElementById("completedListBody");
             if (!tbody) return;
 
@@ -2716,20 +2737,35 @@
             });
         }
 
-        function refreshCompletedAndBadge() {
-            var localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            renderCompletedTable(localList);
+        function applyRealtimeRecordsList(list) {
+            var sorted = getSortedRecords(list || []);
+            saveLocalRecords(sorted);
+            renderCompletedTable(sorted);
+            drawSheetRows(sorted);
+            var formNoEl = document.getElementById("formNo");
+            var nextNo = formatFormNoBn(sorted.length + 1);
+            if (formNoEl) formNoEl.value = nextNo;
+            syncFormAdminCodes(nextNo, sorted);
+        }
 
-            if (useFirebase && db) {
-                db.collection("shareholders").get().then(function (snap) {
-                    var cloudList = [];
-                    snap.forEach(function (doc) { cloudList.push(doc.data()); });
-                    if (cloudList.length > 0) {
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudList));
-                        renderCompletedTable(cloudList);
-                    }
-                }).catch(function () {});
-            }
+        function startRealtimeDatabaseListener() {
+            applyRealtimeRecordsList(getLocalRecords());
+            if (!useRealtimeDb || !rtdb) return;
+
+            rtdb.ref(RTDB_RECORDS_PATH).on("value", function (snap) {
+                var val = snap.val();
+                var arr = [];
+                if (val && typeof val === "object") {
+                    Object.keys(val).forEach(function (key) {
+                        var rec = val[key];
+                        if (rec && typeof rec === "object") {
+                            if (!rec.rtdbKey) rec.rtdbKey = key;
+                            arr.push(rec);
+                        }
+                    });
+                }
+                applyRealtimeRecordsList(arr);
+            });
         }
 
         var currentOpenedCompletedItem = null;
@@ -2783,63 +2819,64 @@
 
             var appPhoto = (item.docs && item.docs.appPhotoImg) ? '<img src="' + item.docs.appPhotoImg + '" style="width:100%;height:100%;object-fit:cover;">' : 'Photo';
             var nomPhoto = (item.docs && item.docs.nomPhotoImg) ? '<img src="' + item.docs.nomPhotoImg + '" style="width:100%;height:100%;object-fit:cover;">' : 'Nominee';
-            var appSig = (item.docs && item.docs.appSigImg) ? '<img src="' + item.docs.appSigImg + '" style="max-height:20px;max-width:100px;">' : '';
-            var nomSig = (item.docs && item.docs.nomSigImg) ? '<img src="' + item.docs.nomSigImg + '" style="max-height:20px;max-width:100px;">' : '';
+            var appSig = (item.docs && item.docs.appSigImg) ? '<img src="' + item.docs.appSigImg + '" style="max-height:18px;max-width:95px;">' : '';
+            var nomSig = (item.docs && item.docs.nomSigImg) ? '<img src="' + item.docs.nomSigImg + '" style="max-height:18px;max-width:95px;">' : '';
 
             var showBn = (langMode === "both" || langMode === "bn");
             var showEn = (langMode === "both" || langMode === "en");
 
             var appRows = "";
-            if (showBn) appRows += "<div><strong>আবেদনকারীর নাম:</strong> " + escapeHtml(item.appNameBn) + "</div>";
-            if (showEn) appRows += "<div><strong>Applicant Name:</strong> " + escapeHtml(item.appNameEn) + "</div>";
-            if (showBn) appRows += "<div><strong>পিতার নাম:</strong> " + escapeHtml(item.appFatherBn) + "</div>";
-            if (showEn) appRows += "<div><strong>Father's Name:</strong> " + escapeHtml(item.appFatherEn) + "</div>";
-            if (showBn) appRows += "<div><strong>মাতার নাম:</strong> " + escapeHtml(item.appMotherBn) + "</div>";
-            if (showEn) appRows += "<div><strong>Mother's Name:</strong> " + escapeHtml(item.appMotherEn) + "</div>";
-            if (showBn) appRows += "<div><strong>স্বামী বা স্ত্রীর নাম:</strong> " + escapeHtml(item.appSpouseBn || "-") + "</div>";
-            if (showEn) appRows += "<div><strong>Spouse Name:</strong> " + escapeHtml(item.appSpouseEn || "-") + "</div>";
-            appRows += "<div><strong>NID Number:</strong> " + escapeHtml(item.appNid) + "</div>";
-            appRows += "<div><strong>Date of Birth:</strong> " + escapeHtml(item.appDob) + "</div>";
-            appRows += "<div><strong>Mobile Number:</strong> " + escapeHtml(item.appMobile) + "</div>";
-            appRows += "<div><strong>TIN Number:</strong> " + escapeHtml(item.appTin || "-") + "</div>";
-            appRows += "<div class='full'><strong>Email:</strong> " + escapeHtml(item.appEmail || "-") + "</div>";
-            if (showBn) appRows += "<div class='full'><strong>বর্তমান ঠিকানা:</strong> " + escapeHtml(presBn) + "</div>";
-            if (showEn) appRows += "<div class='full'><strong>Present Address:</strong> " + escapeHtml(presEn) + "</div>";
-            if (showBn) appRows += "<div class='full'><strong>স্থায়ী ঠিকানা:</strong> " + escapeHtml(permBn) + "</div>";
-            if (showEn) appRows += "<div class='full'><strong>Permanent Address:</strong> " + escapeHtml(permEn) + "</div>";
+            if (showBn) appRows += "<div class='fbox'><strong>আবেদনকারীর নাম:</strong> " + escapeHtml(item.appNameBn) + "</div>";
+            if (showEn) appRows += "<div class='fbox'><strong>Applicant Name:</strong> " + escapeHtml(item.appNameEn) + "</div>";
+            if (showBn) appRows += "<div class='fbox'><strong>পিতার নাম:</strong> " + escapeHtml(item.appFatherBn) + "</div>";
+            if (showEn) appRows += "<div class='fbox'><strong>Father's Name:</strong> " + escapeHtml(item.appFatherEn) + "</div>";
+            if (showBn) appRows += "<div class='fbox'><strong>মাতার নাম:</strong> " + escapeHtml(item.appMotherBn) + "</div>";
+            if (showEn) appRows += "<div class='fbox'><strong>Mother's Name:</strong> " + escapeHtml(item.appMotherEn) + "</div>";
+            if (showBn) appRows += "<div class='fbox'><strong>স্বামী বা স্ত্রীর নাম:</strong> " + escapeHtml(item.appSpouseBn || "-") + "</div>";
+            if (showEn) appRows += "<div class='fbox'><strong>Spouse Name:</strong> " + escapeHtml(item.appSpouseEn || "-") + "</div>";
+            appRows += "<div class='fbox'><strong>NID Number:</strong> " + escapeHtml(item.appNid) + "</div>";
+            appRows += "<div class='fbox'><strong>Date of Birth:</strong> " + escapeHtml(item.appDob) + "</div>";
+            appRows += "<div class='fbox'><strong>Mobile Number:</strong> " + escapeHtml(item.appMobile) + "</div>";
+            appRows += "<div class='fbox'><strong>TIN Number:</strong> " + escapeHtml(item.appTin || "-") + "</div>";
+            appRows += "<div class='fbox full'><strong>Email:</strong> " + escapeHtml(item.appEmail || "-") + "</div>";
+            if (showBn) appRows += "<div class='fbox full'><strong>বর্তমান ঠিকানা:</strong> " + escapeHtml(presBn) + "</div>";
+            if (showEn) appRows += "<div class='fbox full'><strong>Present Address:</strong> " + escapeHtml(presEn) + "</div>";
+            if (showBn) appRows += "<div class='fbox full'><strong>স্থায়ী ঠিকানা:</strong> " + escapeHtml(permBn) + "</div>";
+            if (showEn) appRows += "<div class='fbox full'><strong>Permanent Address:</strong> " + escapeHtml(permEn) + "</div>";
 
             var nomRows = "";
-            if (showBn) nomRows += "<div><strong>নমিনির নাম:</strong> " + escapeHtml(item.nomNameBn) + "</div>";
-            if (showEn) nomRows += "<div><strong>Nominee Name:</strong> " + escapeHtml(item.nomNameEn) + "</div>";
-            if (showBn) nomRows += "<div><strong>পিতার নাম:</strong> " + escapeHtml(item.nomFatherBn) + "</div>";
-            if (showEn) nomRows += "<div><strong>Father's Name:</strong> " + escapeHtml(item.nomFatherEn || "-") + "</div>";
-            if (showBn) nomRows += "<div><strong>মাতার নাম:</strong> " + escapeHtml(item.nomMotherBn) + "</div>";
-            if (showEn) nomRows += "<div><strong>Mother's Name:</strong> " + escapeHtml(item.nomMotherEn || "-") + "</div>";
-            nomRows += "<div><strong>Relation:</strong> " + escapeHtml(item.nomRelation) + "</div>";
-            nomRows += "<div><strong>NID Number:</strong> " + escapeHtml(item.nomNid) + "</div>";
-            nomRows += "<div><strong>Mobile Number:</strong> " + escapeHtml(item.nomMobile || "-") + "</div>";
-            nomRows += "<div><strong>Email:</strong> " + escapeHtml(item.nomEmail || "-") + "</div>";
-            if (showBn) nomRows += "<div class='full'><strong>নমিনির ঠিকানা:</strong> " + escapeHtml(nomBn) + "</div>";
-            if (showEn) nomRows += "<div class='full'><strong>Nominee Address:</strong> " + escapeHtml(nomEn) + "</div>";
+            if (showBn) nomRows += "<div class='fbox'><strong>নমিনির নাম:</strong> " + escapeHtml(item.nomNameBn) + "</div>";
+            if (showEn) nomRows += "<div class='fbox'><strong>Nominee Name:</strong> " + escapeHtml(item.nomNameEn) + "</div>";
+            if (showBn) nomRows += "<div class='fbox'><strong>পিতার নাম:</strong> " + escapeHtml(item.nomFatherBn) + "</div>";
+            if (showEn) nomRows += "<div class='fbox'><strong>Father's Name:</strong> " + escapeHtml(item.nomFatherEn || "-") + "</div>";
+            if (showBn) nomRows += "<div class='fbox'><strong>মাতার নাম:</strong> " + escapeHtml(item.nomMotherBn) + "</div>";
+            if (showEn) nomRows += "<div class='fbox'><strong>Mother's Name:</strong> " + escapeHtml(item.nomMotherEn || "-") + "</div>";
+            nomRows += "<div class='fbox'><strong>Relation:</strong> " + escapeHtml(item.nomRelation) + "</div>";
+            nomRows += "<div class='fbox'><strong>NID Number:</strong> " + escapeHtml(item.nomNid) + "</div>";
+            nomRows += "<div class='fbox'><strong>Mobile Number:</strong> " + escapeHtml(item.nomMobile || "-") + "</div>";
+            nomRows += "<div class='fbox'><strong>Email:</strong> " + escapeHtml(item.nomEmail || "-") + "</div>";
+            if (showBn) nomRows += "<div class='fbox full'><strong>নমিনির ঠিকানা:</strong> " + escapeHtml(nomBn) + "</div>";
+            if (showEn) nomRows += "<div class='fbox full'><strong>Nominee Address:</strong> " + escapeHtml(nomEn) + "</div>";
 
             return (
                 "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>Form " + escapeHtml(toBn(item.formNo)) + "</title>" +
-                "<style>@page{size:" + sz + " portrait;margin:5mm;}body{font-family:'Hind Siliguri','Inter',sans-serif;color:#0f172a;font-size:11.5px;line-height:1.25;margin:0;}" +
+                "<style>@page{size:" + sz + " portrait;margin:4mm;}body{font-family:'Hind Siliguri','Inter',sans-serif;color:#0f172a;font-size:11px;line-height:1.18;margin:0;}" +
                 ".page-wrap{display:flex;flex-direction:column;justify-content:space-between;}" +
-                ".head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}" +
-                ".co{display:inline-block;font-size:18px;font-weight:700;color:#0f294a;border-bottom:1.5px solid #0f294a;padding-bottom:1px;}" +
-                ".pbox{display:flex;gap:5px;}.pslot{width:48px;height:56px;border:1px solid #64748b;display:flex;align-items:center;justify-content:center;font-size:9px;overflow:hidden;}" +
-                ".bar{display:flex;justify-content:space-between;background:#f1f5f9;border:1px solid #94a3b8;padding:3px 7px;margin-bottom:4px;font-weight:700;flex-wrap:wrap;gap:6px;}" +
-                ".sec{background:#0f294a;color:#fff;padding:2px 8px;font-weight:700;margin:4px 0 3px 0;font-size:12px;}" +
-                ".grid{display:grid;grid-template-columns:" + (langMode === "both" ? "1fr 1fr" : "1fr") + ";gap:2.5px 10px;}.full{grid-column:1/-1;}" +
-                ".sigs{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;}.sitem{text-align:center;min-width:120px;border-top:1px solid #334155;padding-top:2px;font-weight:600;}" +
+                ".head{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;}" +
+                ".co{display:inline-block;font-size:17px;font-weight:700;color:#0f294a;border-bottom:1.5px solid #0f294a;padding-bottom:1px;}" +
+                ".pbox{display:flex;gap:5px;}.pslot{width:46px;height:54px;border:1px solid #64748b;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;overflow:hidden;}" +
+                ".bar{display:flex;justify-content:space-between;background:#eef2ff;border:1px solid #0f294a;border-radius:4px;padding:3px 7px;margin-bottom:3px;font-weight:700;flex-wrap:wrap;gap:6px;}" +
+                ".sec{background:#0f294a;color:#fff;padding:2px 8px;border-radius:3px;font-weight:700;margin:3px 0 2px 0;font-size:11px;}" +
+                ".grid{display:grid;grid-template-columns:" + (langMode === "both" ? "1fr 1fr" : "1fr") + ";gap:2px 8px;}.full{grid-column:1/-1;}" +
+                ".fbox{border:1px solid #cbd5e1;border-radius:3px;padding:2px 6px;background:#fff;}" +
+                ".sigs{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px;}.sitem{text-align:center;min-width:115px;border-top:1px solid #334155;padding-top:2px;font-weight:600;}" +
                 "</style></head><body><div class='page-wrap'>" +
-                "<div><div class='head'><div style='width:110px;'></div><div style='flex:1;text-align:center;'><span class='co'>ELTRON PRIVATE LIMITED</span></div><div class='pbox'><div class='pslot'>" + appPhoto + "</div><div class='pslot'>" + nomPhoto + "</div></div></div>" +
+                "<div><div class='head'><div style='width:105px;'></div><div style='flex:1;text-align:center;'><span class='co'>ELTRON PRIVATE LIMITED</span></div><div class='pbox'><div class='pslot'>" + appPhoto + "</div><div class='pslot'>" + nomPhoto + "</div></div></div>" +
                 "<div class='bar'><span>ফরম নাম্বার: " + escapeHtml(toBn(item.formNo)) + "</span><span>শেয়ারহোল্ডার নাম্বার: " + escapeHtml(formatDisplayCodeBn(item.shareholderNo)) + "</span><span>আরজেএসসি ফোলিও নাম্বার: " + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo)) + "</span><span>সাবমিট ডেট: " + escapeHtml(submitDateStr) + "</span></div>" +
                 "<div class='bar'><span>লট সংখ্যা: " + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum) + lotWord) : "-") + "</span><span>শেয়ার সংখ্যা: " + (lotNum > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + "</span><span>দর: ১০০/-</span><span>মোট টাকা: " + (lotNum > 0 ? escapeHtml("টাকা= " + formatBD(totalVal) + "/-") : "-") + "</span></div>" +
                 "<div class='sec'>আবেদনকারী ইনফরমেশন</div><div class='grid'>" + appRows + "</div>" +
                 "<div class='sec'>নমিনি ইনফরমেশন</div><div class='grid'>" + nomRows + "</div></div>" +
-                "<div class='sigs'><div class='sitem'><div style='height:20px;'>" + appSig + "</div>আবেদনকারীর স্বাক্ষর</div><div class='sitem'><div style='height:20px;'>" + nomSig + "</div>নমিনির স্বাক্ষর</div><div class='sitem'><div style='height:20px;'></div>কর্তৃপক্ষের স্বাক্ষর</div></div>" +
+                "<div class='sigs'><div class='sitem'><div style='height:18px;'>" + appSig + "</div>আবেদনকারীর স্বাক্ষর</div><div class='sitem'><div style='height:18px;'>" + nomSig + "</div>নমিনির স্বাক্ষর</div><div class='sitem'><div style='height:18px;'></div>কর্তৃপক্ষের স্বাক্ষর</div></div>" +
                 "</div></body></html>"
             );
         }
@@ -2901,81 +2938,56 @@
             win.document.close();
         });
 
-        function refreshNextFormNo(done) {
-            var localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            var baseCount = localList.length;
-            var formNoEl = document.getElementById("formNo");
-
-            function applyNext(total) {
-                var nextNo = formatFormNoBn(total + 1);
-                if (formNoEl) formNoEl.value = nextNo;
-                syncFormAdminCodes(nextNo, localList);
-                if (done) done();
-            }
-
-            if (useFirebase && db) {
-                db.collection("meta").doc("shareholder_counter").get().then(function (counterDoc) {
-                    var lastSeq = counterDoc.exists && counterDoc.data().lastSeq ? Number(counterDoc.data().lastSeq) : 0;
-                    db.collection("shareholders").get().then(function (snap) {
-                        var total = Math.max(lastSeq, snap.size, baseCount);
-                        applyNext(total);
-                    }).catch(function () {
-                        applyNext(Math.max(lastSeq, baseCount));
-                    });
-                }).catch(function () {
-                    applyNext(baseCount);
-                });
-            } else {
-                applyNext(baseCount);
-            }
-        }
-
-        function allocateNextFormNoAndSave(record, onComplete) {
-            var localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        function allocateNextFormNoAndSaveToRtdb(record, onComplete) {
+            var localList = getLocalRecords();
             var nowIso = new Date().toISOString();
             record.submittedAt = nowIso;
             record.submitDateFormatted = formatFixedSubmitDate(nowIso);
 
-            if (useFirebase && db) {
-                var counterRef = db.collection("meta").doc("shareholder_counter");
-                var newDocRef = db.collection("shareholders").doc();
+            if (useRealtimeDb && rtdb) {
+                var counterRef = rtdb.ref(RTDB_COUNTER_PATH);
+                var recordsRef = rtdb.ref(RTDB_RECORDS_PATH);
+                var newRef = recordsRef.push();
 
-                db.runTransaction(function (transaction) {
-                    return transaction.get(counterRef).then(function (doc) {
-                        var currentSeq = doc.exists && doc.data().lastSeq ? Number(doc.data().lastSeq) : localList.length;
-                        var nextSeq = currentSeq + 1;
-                        var assignedFormNo = formatFormNoBn(nextSeq);
+                counterRef.transaction(function (currentSeq) {
+                    var base = Number(currentSeq || localList.length || 0);
+                    return base + 1;
+                }, function (error, committed, snapshot) {
+                    if (error || !committed || !snapshot) {
+                        var fbSeq = localList.length + 1;
+                        var fbNo = formatFormNoBn(fbSeq);
+                        record.formNo = fbNo;
+                        record.serialOrder = fbSeq;
+                        record.rtdbKey = newRef.key || ("local_" + Date.now());
+                        localList.push(record);
+                        saveLocalRecords(localList);
+                        onComplete(fbNo);
+                        return;
+                    }
 
-                        record.formNo = assignedFormNo;
-                        record.serialOrder = nextSeq;
-                        record.docId = newDocRef.id;
-                        record.createdAtServer = firebase.firestore.FieldValue.serverTimestamp();
-
-                        transaction.set(counterRef, { lastSeq: nextSeq }, { merge: true });
-                        transaction.set(newDocRef, record);
-                        return assignedFormNo;
-                    });
-                }).then(function (assignedFormNo) {
+                    var assignedSeq = Number(snapshot.val() || (localList.length + 1));
+                    var assignedFormNo = formatFormNoBn(assignedSeq);
                     record.formNo = assignedFormNo;
-                    localList.push(record);
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(localList));
-                    onComplete(assignedFormNo);
-                }).catch(function () {
-                    var fallbackSeq = localList.length + 1;
-                    var fallbackNo = formatFormNoBn(fallbackSeq);
-                    record.formNo = fallbackNo;
-                    record.serialOrder = fallbackSeq;
-                    localList.push(record);
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(localList));
-                    onComplete(fallbackNo);
+                    record.serialOrder = assignedSeq;
+                    record.rtdbKey = newRef.key;
+                    record.updatedAtRealtime = nowIso;
+
+                    newRef.set(record).then(function () {
+                        onComplete(assignedFormNo);
+                    }).catch(function () {
+                        localList.push(record);
+                        saveLocalRecords(localList);
+                        onComplete(assignedFormNo);
+                    });
                 });
             } else {
                 var nextSeq = localList.length + 1;
                 var assignedNo = formatFormNoBn(nextSeq);
                 record.formNo = assignedNo;
                 record.serialOrder = nextSeq;
+                record.rtdbKey = "form_" + nextSeq;
                 localList.push(record);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(localList));
+                saveLocalRecords(localList);
                 onComplete(assignedNo);
             }
         }
@@ -2989,7 +3001,7 @@
 
             var cleanSh = formatDisplayCodeBn(newShNo);
             var cleanFolio = formatDisplayCodeBn(newFolioNo);
-            var localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            var localList = getLocalRecords();
             var matched = false;
 
             var updatedLocal = localList.map(function (item, idx) {
@@ -3005,49 +3017,40 @@
             });
 
             if (matched) {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedLocal));
+                saveLocalRecords(updatedLocal);
+                applyRealtimeRecordsList(updatedLocal);
             }
 
-            syncFormAdminCodes(v("formNo"), updatedLocal);
-
-            if (useFirebase && db) {
-                db.collection("shareholders").get().then(function (snap) {
-                    var batch = db.batch();
+            if (useRealtimeDb && rtdb) {
+                rtdb.ref(RTDB_RECORDS_PATH).once("value").then(function (snap) {
+                    var val = snap.val();
                     var cloudMatched = false;
-                    snap.forEach(function (doc) {
-                        var d = doc.data();
-                        var dNum = parseInt(toEn(d.formNo || ""), 10) || Number(d.serialOrder) || 0;
-                        if (dNum === targetNum) {
-                            cloudMatched = true;
-                            var patch = {};
-                            if (newShNo !== "") patch.shareholderNo = cleanSh;
-                            if (newFolioNo !== "") patch.rjscFolioNo = cleanFolio;
-                            batch.update(doc.ref, patch);
-                        }
-                    });
+                    var updates = {};
+                    if (val && typeof val === "object") {
+                        Object.keys(val).forEach(function (key) {
+                            var d = val[key];
+                            if (!d) return;
+                            var dNum = parseInt(toEn(d.formNo || ""), 10) || Number(d.serialOrder) || 0;
+                            if (dNum === targetNum) {
+                                cloudMatched = true;
+                                if (newShNo !== "") updates[key + "/shareholderNo"] = cleanSh;
+                                if (newFolioNo !== "") updates[key + "/rjscFolioNo"] = cleanFolio;
+                            }
+                        });
+                    }
                     if (cloudMatched) {
-                        batch.commit().then(function () {
-                            refreshCompletedAndBadge();
-                            loadShareholdersSheet();
-                            if (callback) callback(true, "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য ইম্পোর্ট ও আপডেট হয়েছে।");
+                        rtdb.ref(RTDB_RECORDS_PATH).update(updates).then(function () {
+                            if (callback) callback(true, "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য Realtime Database ও সিটে আপডেট হয়েছে।");
                         }).catch(function () {
-                            refreshCompletedAndBadge();
-                            loadShareholdersSheet();
                             if (callback) callback(matched, matched ? "লোকাল ডাটা আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
                         });
                     } else {
-                        refreshCompletedAndBadge();
-                        loadShareholdersSheet();
-                        if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য ইম্পোর্ট ও আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
+                        if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
                     }
                 }).catch(function () {
-                    refreshCompletedAndBadge();
-                    loadShareholdersSheet();
                     if (callback) callback(matched, matched ? "তথ্য আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
                 });
             } else {
-                refreshCompletedAndBadge();
-                loadShareholdersSheet();
                 if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য ইম্পোর্ট ও আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
             }
         }
@@ -3082,8 +3085,6 @@
 
         function drawSheetRows(list) {
             var sorted = getSortedRecords(list);
-            updateCompletedButtonCount(sorted.length);
-            syncFormAdminCodes(v("formNo"), sorted);
             var tbody = document.getElementById("sheetBody");
 
             if (!sorted || sorted.length === 0) {
@@ -3186,19 +3187,6 @@
                 if (!hasDoc) docCell.innerText = "-";
                 tbody.appendChild(tr);
             });
-        }
-
-        function loadShareholdersSheet() {
-            var localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            drawSheetRows(localList);
-
-            if (useFirebase && db) {
-                db.collection("shareholders").get().then(function (snap) {
-                    var cloudList = [];
-                    snap.forEach(function (doc) { cloudList.push(doc.data()); });
-                    if (cloudList.length > 0) drawSheetRows(cloudList);
-                }).catch(function () {});
-            }
         }
 
         function openDocModal(title, dataUrl) {
@@ -3369,7 +3357,7 @@
                 createdAt: new Date().toISOString()
             };
 
-            allocateNextFormNoAndSave(record, function (assignedFormNo) {
+            allocateNextFormNoAndSaveToRtdb(record, function (assignedFormNo) {
                 alert("ফরম নাম্বার " + assignedFormNo + " সাবমিট সাকসেসফুল হয়েছে!");
                 localStorage.removeItem(DRAFT_KEY);
                 document.getElementById("shareApplicationForm").reset();
@@ -3392,12 +3380,10 @@
                 if (note) note.innerText = "";
                 if (window.eltronDoCalc) window.eltronDoCalc();
 
-                refreshCompletedAndBadge();
-                refreshNextFormNo(function () {
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = "Submit";
-                    switchToPage("entry-view");
-                });
+                applyRealtimeRecordsList(getLocalRecords());
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit";
+                switchToPage("entry-view");
             });
         });
 
@@ -3470,14 +3456,14 @@
             if (!isAdminUnlocked) return;
             setActiveNavTab("tabCompletedBtn");
             switchToPage("completed-view");
-            refreshCompletedAndBadge();
+            renderCompletedTable(getLocalRecords());
         });
 
         document.getElementById("tabSheetBtn").addEventListener("click", function () {
             if (!isAdminUnlocked) return;
             setActiveNavTab("tabSheetBtn");
             switchToPage("sheet-view");
-            loadShareholdersSheet();
+            drawSheetRows(getLocalRecords());
         });
 
         document.getElementById("printFormBtn").addEventListener("click", function () {
@@ -3505,8 +3491,7 @@
         updateAdminStatusChip();
         switchToPage("entry-view");
         restoreDraftFromStorage();
-        refreshCompletedAndBadge();
-        refreshNextFormNo();
+        startRealtimeDatabaseListener();
     </script>
 </body>
 </html>
