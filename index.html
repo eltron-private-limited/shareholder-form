@@ -1020,7 +1020,7 @@
 
         .contact-wide-cell .sheet-line-row,
         .code-folio-cell .sheet-line-row {
-            white: nowrap;
+            white-space: nowrap;
         }
 
         .sheet-line-row:last-child {
@@ -2262,17 +2262,61 @@
             return toBn(clean);
         }
 
-        function getLocalRecords() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            } catch (e) {
-                return [];
+        function recoverAllLocalRecords() {
+            var merged = [];
+            var seen = {};
+
+            function addRec(rec) {
+                if (!rec || typeof rec !== "object") return;
+                var fNum = parseInt(toEn(rec.formNo || ""), 10) || Number(rec.serialOrder) || 0;
+                var key = rec.rtdbKey || ("form_" + fNum) || (rec.appNid + "_" + (rec.appNameEn || rec.appNameBn || merged.length));
+                if (!seen[key]) {
+                    seen[key] = true;
+                    merged.push(rec);
+                } else {
+                    for (var i = 0; i < merged.length; i++) {
+                        var mF = parseInt(toEn(merged[i].formNo || ""), 10) || Number(merged[i].serialOrder) || 0;
+                        var mK = merged[i].rtdbKey || ("form_" + mF);
+                        if (mK === key || (fNum > 0 && mF === fNum)) {
+                            merged[i] = Object.assign({}, merged[i], rec, {
+                                docs: Object.assign({}, merged[i].docs || {}, rec.docs || {})
+                            });
+                            break;
+                        }
+                    }
+                }
             }
+
+            try {
+                var keys = [];
+                for (var i = 0; i < localStorage.length; i++) {
+                    var k = localStorage.key(i);
+                    if (k && k.indexOf("eltron_shareholders") === 0) {
+                        keys.push(k);
+                    }
+                }
+                keys.sort();
+                keys.forEach(function (k) {
+                    try {
+                        var parsed = JSON.parse(localStorage.getItem(k) || "[]");
+                        if (Array.isArray(parsed)) {
+                            parsed.forEach(addRec);
+                        }
+                    } catch (e) {}
+                });
+            } catch (e) {}
+
+            return merged;
+        }
+
+        function getLocalRecords() {
+            return recoverAllLocalRecords();
         }
 
         function saveLocalRecords(list) {
+            var cleanList = Array.isArray(list) ? list : [];
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(list || []));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanList));
             } catch (e) {}
         }
 
@@ -2803,7 +2847,14 @@
 
         function restoreDraftFromStorage() {
             try {
-                var raw = localStorage.getItem(DRAFT_KEY);
+                var raw = null;
+                for (var i = 0; i < localStorage.length; i++) {
+                    var k = localStorage.key(i);
+                    if (k && k.indexOf("eltron_share_form_draft") === 0) {
+                        var candidate = localStorage.getItem(k);
+                        if (candidate && candidate.length > 20) raw = candidate;
+                    }
+                }
                 if (!raw) return;
                 var data = JSON.parse(raw);
                 if (!data) return;
@@ -3088,23 +3139,39 @@
         }
 
         function startRealtimeDatabaseListener() {
-            applyRealtimeRecordsList(getLocalRecords());
+            var localRecovered = getLocalRecords();
+            applyRealtimeRecordsList(localRecovered);
+
             if (!useRealtimeDb || !rtdb) return;
 
             rtdb.ref(RTDB_RECORDS_PATH).on("value", function (snap) {
                 var val = snap.val();
-                var arr = [];
+                var cloudList = [];
                 if (val && typeof val === "object") {
                     Object.keys(val).forEach(function (key) {
                         var rec = val[key];
                         if (rec && typeof rec === "object") {
                             if (!rec.rtdbKey) rec.rtdbKey = key;
-                            arr.push(rec);
+                            cloudList.push(rec);
                         }
                     });
                 }
-                if (arr.length > 0) {
-                    applyRealtimeRecordsList(arr);
+
+                var combined = cloudList.slice();
+                var currentLocal = getLocalRecords();
+                currentLocal.forEach(function (locItem) {
+                    var locNum = parseInt(toEn(locItem.formNo || ""), 10) || Number(locItem.serialOrder) || 0;
+                    var existsInCloud = combined.some(function (cItem) {
+                        var cNum = parseInt(toEn(cItem.formNo || ""), 10) || Number(cItem.serialOrder) || 0;
+                        return (locItem.rtdbKey && cItem.rtdbKey === locItem.rtdbKey) || (locNum > 0 && cNum === locNum);
+                    });
+                    if (!existsInCloud) {
+                        combined.push(locItem);
+                    }
+                });
+
+                if (combined.length > 0) {
+                    applyRealtimeRecordsList(combined);
                 }
             }, function () {});
         }
