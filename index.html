@@ -74,6 +74,18 @@
             box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
         }
 
+        .btn-admin-logout {
+            background: #dc2626;
+            color: #ffffff;
+            border: 2px solid #fecaca;
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+        }
+
         .admin-status-chip {
             font-size: 12.5px;
             font-weight: 700;
@@ -265,7 +277,6 @@
             display: none;
         }
 
-        /* Top bar: Form No (left), Shareholder No (middle), RJSC Folio No (far right corner) */
         .num-serial-line {
             display: flex;
             justify-content: space-between;
@@ -1196,6 +1207,7 @@
     <div class="admin-center-strip secret-admin-only no-print">
         <button type="button" id="adminBoardBtn" class="btn-admin-board">অ্যাডমিন বোর্ড</button>
         <button type="button" id="adminSideLoginBtn" class="btn-admin-login-side">লগইন</button>
+        <button type="button" id="adminLogoutBtn" class="btn-admin-logout" style="display:none;">লগআউট</button>
         <span id="adminCredentialStatus" class="admin-status-chip">অ্যাডমিন লকড</span>
     </div>
 
@@ -1239,7 +1251,6 @@
         </div>
 
         <form id="shareApplicationForm" onsubmit="return false;">
-            <!-- Left: Form No | Middle: Shareholder No | Far Right: RJSC Folio No -->
             <div class="num-serial-line">
                 <div class="inline-num-group form-no-group">
                     <label for="formNo">ফরম নাম্বার:</label>
@@ -1634,7 +1645,6 @@
             </div>
         </div>
 
-        <!-- Left: Form No | Middle: Shareholder No | Far Right: RJSC Folio No -->
         <div class="num-serial-line">
             <div class="inline-num-group form-no-group">
                 <label>ফরম নাম্বার:</label>
@@ -2038,9 +2048,9 @@
         var firebaseConfig = {
             apiKey: "YOUR_API_KEY",
             authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-            databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            databaseURL: "https://eltron-private-limited-default-rtdb.firebaseio.com",
+            projectId: "eltron-private-limited",
+            storageBucket: "eltron-private-limited.appspot.com",
             messagingSenderId: "YOUR_SENDER_ID",
             appId: "YOUR_APP_ID"
         };
@@ -2066,17 +2076,52 @@
         var STORAGE_KEY = "eltron_shareholders_v23";
         var DRAFT_KEY = "eltron_share_form_draft_v7";
         var ADMIN_USERS_KEY = "eltron_admin_accounts_v1";
+        var ADMIN_SESSION_KEY = "eltron_admin_session_v1";
         var SECRET_ADMIN_PARAM = "eltron_master";
         var isAdminUnlocked = false;
 
-        // Image and Signature rules:
-        // Photo: < 200 KB, allowed size 210-420 x 270-540 px
-        // Applicant Signature: < 200 KB, allowed size 150-300 x 50-100 px
-        // Applicant NID, Nominee NID, and Nominee Signature: free-size image upload
         var MAX_IMAGE_BYTES = 200 * 1024;
         var PHOTO_RULES = { minW: 210, maxW: 420, minH: 270, maxH: 540, maxBytes: MAX_IMAGE_BYTES };
         var SIG_RULES = { minW: 150, maxW: 300, minH: 50, maxH: 100, maxBytes: MAX_IMAGE_BYTES };
         var MAX_PDF_BYTES = 2 * 1024 * 1024;
+
+        function setAdminSessionState(active, userName) {
+            isAdminUnlocked = !!active;
+            if (active) {
+                document.body.classList.add("admin-unlocked");
+                try {
+                    localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
+                        loggedIn: true,
+                        user: userName || "",
+                        at: new Date().toISOString()
+                    }));
+                } catch (e) {}
+            } else {
+                document.body.classList.remove("admin-unlocked", "lang-bn", "lang-en");
+                var langSel = document.getElementById("langModeSelect");
+                if (langSel) langSel.value = "both";
+                try {
+                    localStorage.removeItem(ADMIN_SESSION_KEY);
+                } catch (e) {}
+            }
+            var logoutBtn = document.getElementById("adminLogoutBtn");
+            var loginBtn = document.getElementById("adminSideLoginBtn");
+            if (logoutBtn) logoutBtn.style.display = isAdminUnlocked ? "inline-block" : "none";
+            if (loginBtn) loginBtn.style.display = isAdminUnlocked ? "none" : "inline-block";
+            updateAdminStatusChip();
+        }
+
+        function restoreAdminSession() {
+            try {
+                var raw = localStorage.getItem(ADMIN_SESSION_KEY);
+                if (!raw) return;
+                var sess = JSON.parse(raw);
+                var accounts = getAdminAccounts();
+                if (sess && sess.loggedIn && accounts.length > 0) {
+                    setAdminSessionState(true, sess.user || "");
+                }
+            } catch (e) {}
+        }
 
         function initAutoLinks() {
             var baseUrl = window.location.origin + window.location.pathname;
@@ -2268,10 +2313,6 @@
 
         document.getElementById("adminBoardBtn").addEventListener("click", function () {
             if (isAdminUnlocked) {
-                isAdminUnlocked = false;
-                document.body.classList.remove("admin-unlocked", "lang-bn", "lang-en");
-                document.getElementById("langModeSelect").value = "both";
-                updateAdminStatusChip();
                 switchToPage("entry-view");
                 return;
             }
@@ -2281,6 +2322,11 @@
         document.getElementById("adminSideLoginBtn").addEventListener("click", function () {
             if (isAdminUnlocked) return;
             openAuthModal("login");
+        });
+
+        document.getElementById("adminLogoutBtn").addEventListener("click", function () {
+            setAdminSessionState(false, "");
+            switchToPage("entry-view");
         });
 
         document.getElementById("saveMasterAdminBtn").addEventListener("click", function () {
@@ -2316,10 +2362,8 @@
             });
 
             if (matched) {
-                isAdminUnlocked = true;
-                document.body.classList.add("admin-unlocked");
+                setAdminSessionState(true, u);
                 document.getElementById("adminAuthModal").style.display = "none";
-                updateAdminStatusChip();
                 applyRealtimeRecordsList(getLocalRecords());
             } else {
                 alert("ইউজারনেম বা পিন নাম্বার সঠিক নয়।");
@@ -2796,8 +2840,10 @@
                         }
                     });
                 }
-                applyRealtimeRecordsList(arr);
-            });
+                if (arr.length > 0) {
+                    applyRealtimeRecordsList(arr);
+                }
+            }, function () {});
         }
 
         var currentOpenedCompletedItem = null;
@@ -3005,6 +3051,8 @@
                     record.updatedAtRealtime = nowIso;
 
                     newRef.set(record).then(function () {
+                        localList.push(record);
+                        saveLocalRecords(localList);
                         onComplete(assignedFormNo);
                     }).catch(function () {
                         localList.push(record);
@@ -3520,6 +3568,7 @@
         });
 
         initAutoLinks();
+        restoreAdminSession();
         updateAdminStatusChip();
         switchToPage("entry-view");
         restoreDraftFromStorage();
