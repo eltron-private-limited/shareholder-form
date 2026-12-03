@@ -246,7 +246,6 @@
             border-bottom: 2px solid var(--primary);
         }
 
-        /* Passport size ratio (35mm x 45mm => ~1 : 1.28) */
         .header-photos-box {
             display: flex;
             gap: 8px;
@@ -334,7 +333,7 @@
         }
 
         .sh-number-auto-display {
-            width: 112px;
+            width: 118px;
             padding: 3px 7px;
             font-size: 13px;
             font-weight: 700;
@@ -418,11 +417,11 @@
         .section-title {
             background: var(--primary);
             color: #fff;
-            padding: 3.5px 9px;
+            padding: 4px 9px;
             font-size: 13px;
             font-weight: 700;
             border-radius: 4px;
-            margin: 5px 0 4px 0;
+            margin: 6px 0 5px 0;
             line-height: 1.3;
         }
 
@@ -430,8 +429,8 @@
             border: 1px solid #cbd5e1;
             background: #f8fafc;
             border-radius: 5px;
-            padding: 5px 8px;
-            margin-bottom: 4px;
+            padding: 6px 8px;
+            margin-bottom: 5px;
         }
 
         .address-dual-header {
@@ -467,7 +466,7 @@
             justify-content: flex-start;
             gap: 8px;
             padding: 2px 2px;
-            margin: 2px 0 3px 0;
+            margin: 3px 0 4px 0;
             flex-wrap: wrap;
         }
 
@@ -500,8 +499,8 @@
         .two-col-rows {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 4px 10px;
-            margin-bottom: 3px;
+            gap: 5px 10px;
+            margin-bottom: 4px;
             align-items: start;
         }
 
@@ -602,19 +601,19 @@
             gap: 7px;
             background: #fffbeb;
             border: 1px solid #fcd34d;
-            padding: 5px 8px;
+            padding: 6px 8px;
             border-radius: 5px;
             font-size: 12.5px;
             font-weight: 600;
             line-height: 1.3;
-            margin-top: 5px;
+            margin-top: 6px;
         }
 
         .signature-row {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-top: 14px;
+            margin-top: 16px;
             gap: 10px;
         }
 
@@ -731,7 +730,6 @@
             grid-template-columns: 1fr;
         }
 
-        /* Unified Print-View Form Card (used in Preview, Completed Modal, Print & PDF) */
         #preview-page-view {
             display: none;
             border: 2px solid var(--secondary);
@@ -768,6 +766,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            flex: 1;
             background: #fff;
             color: #0f172a;
             width: 100%;
@@ -990,6 +989,14 @@
             padding: 9px 11px;
         }
 
+        #shareholderTable td.code-folio-cell {
+            white-space: normal;
+            min-width: 270px;
+            max-width: 360px;
+            line-height: 1.65;
+            padding: 9px 12px;
+        }
+
         .sheet-line-row {
             display: block;
             margin-bottom: 3px;
@@ -1096,40 +1103,58 @@
             font-size: 13.5px;
         }
 
-        .single-form-modal-box {
-            width: 216mm;
-            max-width: 96%;
-            max-height: 94vh;
+        /* Full-Page Scrollable Completed Form Modal (No clipping, smooth horizontal scroll on mobile) */
+        #singleCompletedModal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.78);
             overflow-y: auto;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 12px;
+        }
+
+        .single-form-modal-shell {
+            width: 216mm;
+            margin: 0 auto;
             text-align: left;
             background: #e2e8f0;
-            padding: 12px 14px;
+            padding: 10px;
             border-radius: 8px;
         }
 
         .single-form-paper {
+            width: 100%;
+            min-height: 356mm;
             background: #fff;
             border: 1.5px solid var(--primary);
             border-radius: 4px;
-            padding: 7mm 9mm;
+            padding: 7mm 9.5mm;
             box-shadow: 0 4px 16px rgba(15, 41, 74, 0.16);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         @page {
             size: auto portrait;
-            margin: 4mm;
+            margin: 3.5mm;
         }
 
         @media print {
             html, body {
                 width: 100% !important;
-                height: auto !important;
+                height: 100% !important;
                 background: #fff !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                overflow: hidden !important;
-                font-size: 11px !important;
-                line-height: 1.18 !important;
+                font-size: 11.2px !important;
+                line-height: 1.24 !important;
             }
             .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print, #completed-view {
                 display: none !important;
@@ -1147,8 +1172,7 @@
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 width: 100% !important;
-                min-height: 0 !important;
-                max-height: 100% !important;
+                min-height: 98vh !important;
                 box-shadow: none !important;
                 border: none !important;
                 padding: 2mm 3mm !important;
@@ -1166,38 +1190,43 @@
                 margin: 0 !important;
             }
 
+            .print-style-form-wrap {
+                flex: 1 !important;
+                justify-content: space-between !important;
+            }
+
             .form-top-header {
-                margin-bottom: 2px !important;
-                padding-bottom: 1px !important;
+                margin-bottom: 4px !important;
+                padding-bottom: 2px !important;
             }
             .header-side-spacer {
                 width: 124px !important;
             }
             .company-name {
                 display: inline-block !important;
-                font-size: 17px !important;
+                font-size: 18px !important;
                 border-bottom: 1.5px solid #0f294a !important;
             }
             .photo-slot {
-                width: 58px !important;
-                height: 72px !important;
+                width: 60px !important;
+                height: 74px !important;
             }
             .num-serial-line, .share-calc-strip {
-                padding: 2.5px 6px !important;
-                margin-bottom: 3px !important;
+                padding: 4px 7px !important;
+                margin-bottom: 5px !important;
             }
             .section-title {
-                font-size: 11px !important;
-                padding: 2px 7px !important;
-                margin: 2.5px 0 2px 0 !important;
+                font-size: 11.5px !important;
+                padding: 3px 8px !important;
+                margin: 5px 0 4px 0 !important;
             }
             .address-sub-box {
-                padding: 2.5px 6px !important;
-                margin-bottom: 2.5px !important;
+                padding: 4px 7px !important;
+                margin-bottom: 4px !important;
             }
             .two-col-rows {
-                gap: 2px 8px !important;
-                margin-bottom: 2px !important;
+                gap: 4px 9px !important;
+                margin-bottom: 3px !important;
             }
             .inline-field label,
             .inline-field input,
@@ -1206,26 +1235,29 @@
             .psf-field-box,
             .psf-calc-box,
             .agreement-box {
-                font-size: 11px !important;
-                line-height: 1.18 !important;
+                font-size: 11.2px !important;
+                line-height: 1.24 !important;
             }
             .inline-field input,
             .inline-field textarea,
             .psf-field-box,
             .psf-calc-box {
-                padding: 1.5px 5px !important;
-                min-height: 18px !important;
+                padding: 2.5px 6px !important;
+                min-height: 21px !important;
                 border: 1px solid #cbd5e1 !important;
                 border-radius: 3px !important;
                 background: #fff !important;
             }
+            .psf-field-box.multiline {
+                min-height: 30px !important;
+            }
             .agreement-box {
-                padding: 2.5px 6px !important;
-                margin-top: 2.5px !important;
+                padding: 4px 7px !important;
+                margin-top: 5px !important;
             }
             .signature-row {
-                margin-top: 6px !important;
-                padding-bottom: 1mm !important;
+                margin-top: 14px !important;
+                padding-bottom: 2mm !important;
             }
         }
     </style>
@@ -1666,7 +1698,7 @@
 
     <div id="completed-view" class="completed-view-box admin-only no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h2 style="color:var(--primary); font-size:18px;">কমপ্লিটেড ফরম লিস্ট</h2>
+            <h2 style="color:var(--primary); font-size:18px;">কমপ্লিটেড ফরম আর্কাইভ</h2>
             <span id="completedCountLabel" style="font-weight:700; color:#1e4b85;">মোট জমা: ০</span>
         </div>
         <div class="completed-scroll-wrap">
@@ -1726,7 +1758,7 @@
             <label for="quickShNoInput">শেয়ারহোল্ডার নাম্বার:</label>
             <input type="text" id="quickShNoInput" placeholder="যেমন: SH-01" style="width:140px;">
             <label for="quickFolioNoInput">আরজেএসসি ফোলিও নাম্বার:</label>
-            <input type="text" id="quickFolioNoInput" placeholder="যেমন: F-01" style="width:140px;">
+            <input type="text" id="quickFolioNoInput" placeholder="যেমন: F-01" style="width:155px;">
             <button type="button" class="btn-quick-update" id="quickUpdateShBtn">ইম্পোর্ট ও আপডেট করুন</button>
             <span id="quickShStatus" style="font-size:13.5px; font-weight:700; color:#0369a1;"></span>
         </div>
@@ -1735,7 +1767,7 @@
             <thead>
                 <tr>
                     <th>ক্রমিক নাম্বার</th>
-                    <th>ফরম ও শেয়ার নম্বর</th>
+                    <th>ফরম, শেয়ার ও আরজেএসসি ফোলিও নম্বর</th>
                     <th>শেয়ার হিসাব</th>
                     <th>আবেদনকারীর নাম (বাংলা)</th>
                     <th>Applicant Name (English)</th>
@@ -1803,8 +1835,8 @@
         </div>
     </div>
 
-    <div id="singleCompletedModal" class="modal">
-        <div class="single-form-modal-box">
+    <div id="singleCompletedModal">
+        <div class="single-form-modal-shell">
             <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 12px; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
                 <h3 id="singleCompletedTitle" style="color:var(--primary); font-size:15px;">কমপ্লিটেড ফরম</h3>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -2926,7 +2958,6 @@
             );
         }
 
-        /* Exact Print-View Form Renderer used across Preview, Completed View, Print, and PDF */
         function buildPrintStyleFormHtml(item, isPreviewMode) {
             var lotNum = Number(item.lot || 0);
             var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
@@ -3096,38 +3127,40 @@
                 "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>ELTRON_Form_" + escapeHtml(toBn(item.formNo)) + "</title>" +
                 "<link href='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap' rel='stylesheet'>" +
                 "<style>" +
-                "@page{size:" + sz + " portrait;margin:4mm;}" +
+                "@page{size:" + sz + " portrait;margin:3.5mm;}" +
                 "*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Bengali','Inter',sans-serif;}" +
-                "body{background:#fff;color:#0f172a;font-size:11px;line-height:1.18;padding:2mm 3mm;}" +
-                ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;gap:8px;}" +
+                "body{background:#fff;color:#0f172a;font-size:11.2px;line-height:1.24;padding:2mm 3mm;}" +
+                ".print-style-form-wrap{display:flex;flex-direction:column;justify-content:space-between;min-height:97vh;}" +
+                ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;gap:8px;}" +
                 ".header-side-spacer{width:124px;flex-shrink:0;}" +
                 ".header-center{flex:1;text-align:center;padding-top:4px;}" +
-                ".company-name{display:inline-block;font-size:17px;font-weight:700;color:#0f294a;border-bottom:1.5px solid #0f294a;padding-bottom:1px;}" +
+                ".company-name{display:inline-block;font-size:18px;font-weight:700;color:#0f294a;border-bottom:1.5px solid #0f294a;padding-bottom:1px;}" +
                 ".header-photos-box{display:flex;gap:6px;flex-shrink:0;}" +
-                ".photo-slot{width:58px;height:72px;border:1.2px solid #475569;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;overflow:hidden;text-align:center;}" +
-                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.2px solid #0f294a;padding:3px 7px;border-radius:4px;margin-bottom:3px;gap:8px;}" +
+                ".photo-slot{width:60px;height:74px;border:1.2px solid #475569;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;overflow:hidden;text-align:center;}" +
+                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.2px solid #0f294a;padding:4px 7px;border-radius:4px;margin-bottom:5px;gap:8px;}" +
                 ".inline-num-group{display:flex;align-items:center;gap:5px;}" +
                 ".inline-num-group label{font-weight:700;color:#0f294a;white-space:nowrap;}" +
-                ".form-no-auto,.sh-number-auto-display{padding:1.5px 6px;font-weight:700;background:#e2e8f0;border:1px solid #94a3b8;border-radius:3px;color:#0f294a;min-width:50px;text-align:center;}" +
-                ".share-calc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f8fafc;border:1.2px solid #0f294a;padding:3px 6px;border-radius:4px;margin-bottom:3px;}" +
-                ".psf-calc-box{background:#fff;border:1px solid #94a3b8;border-radius:3px;padding:2px 5px;font-weight:700;}" +
-                ".section-title{background:#0f294a;color:#fff;padding:2px 7px;font-weight:700;border-radius:3px;margin:3px 0 2px 0;}" +
-                ".address-sub-box{border:1px solid #cbd5e1;background:#f8fafc;border-radius:4px;padding:3px 6px;margin-bottom:3px;}" +
-                ".address-dual-header{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 8px;border-bottom:1px solid #cbd5e1;padding-bottom:1px;margin-bottom:2px;font-weight:700;color:#0f294a;}" +
+                ".form-no-auto,.sh-number-auto-display{padding:2px 6px;font-weight:700;background:#e2e8f0;border:1px solid #94a3b8;border-radius:3px;color:#0f294a;min-width:52px;text-align:center;}" +
+                ".share-calc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f8fafc;border:1.2px solid #0f294a;padding:4px 6px;border-radius:4px;margin-bottom:5px;}" +
+                ".psf-calc-box{background:#fff;border:1px solid #94a3b8;border-radius:3px;padding:3px 6px;font-weight:700;}" +
+                ".section-title{background:#0f294a;color:#fff;padding:3px 8px;font-weight:700;border-radius:3px;margin:5px 0 4px 0;}" +
+                ".address-sub-box{border:1px solid #cbd5e1;background:#f8fafc;border-radius:4px;padding:4px 7px;margin-bottom:4px;}" +
+                ".address-dual-header{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 8px;border-bottom:1px solid #cbd5e1;padding-bottom:2px;margin-bottom:3px;font-weight:700;color:#0f294a;}" +
                 ".addr-col-head-right{padding-left:29%;}" +
-                ".two-col-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 8px;margin-bottom:2px;}" +
+                ".two-col-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 9px;margin-bottom:3px;}" +
                 ".psf-field-row{display:flex;align-items:flex-start;gap:5px;min-width:0;}" +
-                ".psf-field-label{font-weight:700;flex:0 0 102px;padding-top:2px;white-space:nowrap;}" +
-                ".psf-field-box{flex:1;padding:1.5px 5px;border:1px solid #cbd5e1;border-radius:3px;background:#fff;min-height:18px;white-space:pre-wrap;}" +
-                ".agreement-box{background:#fffbeb;border:1px solid #fcd34d;padding:2.5px 6px;border-radius:3px;font-weight:600;margin-top:3px;}" +
-                ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px;}" +
+                ".psf-field-label{font-weight:700;flex:0 0 104px;padding-top:2px;white-space:nowrap;}" +
+                ".psf-field-box{flex:1;padding:2.5px 6px;border:1px solid #cbd5e1;border-radius:3px;background:#fff;min-height:21px;white-space:pre-wrap;}" +
+                ".psf-field-box.multiline{min-height:30px;}" +
+                ".agreement-box{background:#fffbeb;border:1px solid #fcd34d;padding:4px 7px;border-radius:3px;font-weight:600;margin-top:5px;}" +
+                ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;}" +
                 ".sig-item{display:flex;flex-direction:column;align-items:center;min-width:110px;}" +
                 ".sig-img-wrap{height:18px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
                 ".sig-line-label{border-top:1px solid #334155;padding:2px 6px 0 6px;font-weight:700;white-space:nowrap;}" +
                 "body.lang-bn .only-en-field,body.lang-bn .addr-col-head-right{display:none!important;}" +
                 "body.lang-en .only-bn-field,body.lang-en .addr-col-head-left{display:none!important;}" +
                 "body.lang-bn .two-col-rows,body.lang-en .two-col-rows,body.lang-bn .address-dual-header,body.lang-en .address-dual-header{grid-template-columns:1fr!important;}" +
-                "</style></head><body class='" + bodyClass + "'>" + innerFormHtml + "</body></html>"
+                "</style></head><body class='" + bodyClass + "'><div class='print-style-form-wrap'>" + innerFormHtml + "</div></body></html>"
             );
         }
 
@@ -3137,7 +3170,10 @@
                 "ক্রমিক: " + serialBn + " | ফরম নাম্বার: " + toBn(item.formNo) + " | সাবমিট ডেট: " + submitDateStr;
 
             document.getElementById("singleCompletedBody").innerHTML = buildPrintStyleFormHtml(item, false);
-            document.getElementById("singleCompletedModal").style.display = "flex";
+            var modal = document.getElementById("singleCompletedModal");
+            modal.style.display = "block";
+            modal.scrollTop = 0;
+            modal.scrollLeft = 0;
         }
 
         document.getElementById("singleFormBackBtn").addEventListener("click", function () {
@@ -3373,7 +3409,7 @@
 
                 tr.innerHTML =
                     "<td><strong>" + serial + "</strong></td>" +
-                    '<td class="stacked-cell">' + formAndCodesHtml + "</td>" +
+                    '<td class="code-folio-cell">' + formAndCodesHtml + "</td>" +
                     '<td class="stacked-cell">' + calcHtml + "</td>" +
                     '<td class="stacked-cell">' + appNamesBnHtml + "</td>" +
                     '<td class="stacked-cell">' + appNamesEnHtml + "</td>" +
