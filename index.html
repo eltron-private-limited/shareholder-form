@@ -1451,7 +1451,7 @@
                     <input type="file" id="appSigFile" accept="image/*" required>
                 </div>
                 <div class="upload-limit-hint">
-                    * ছবি: ২০০ KB এর কম ও সাইজ ২১০–৪২০ × ২৭০–৫৪০ px | স্বাক্ষর: ২০০ KB এর কম ও সাইজ ১৫০–৩০০ × ৫০–১০০ px | TIN ও Last Return Acknowledgement: শুধু PDF[span_1](start_span)[span_1](end_span)।
+                    * ছবি: ২০০ KB এর কম ও সাইজ ২১০–৪২০ × ২৭০–৫৪০ px | আবেদনকারীর স্বাক্ষর: ২০০ KB এর কম ও সাইজ ১৫০–৩০০ × ৫০–১০০ px | আবেদনকারী ও নমিনির NID এবং নমিনির স্বাক্ষর: ফ্রি সাইজ | TIN ও Last Return Acknowledgement: শুধু PDF।
                 </div>
             </div>
 
@@ -2069,9 +2069,10 @@
         var SECRET_ADMIN_PARAM = "eltron_master";
         var isAdminUnlocked = false;
 
-        // Exact limits from the attached reference image:
+        // Image and Signature rules:
         // Photo: < 200 KB, allowed size 210-420 x 270-540 px
-        // Signature: < 200 KB, allowed size 150-300 x 50-100 px
+        // Applicant Signature: < 200 KB, allowed size 150-300 x 50-100 px
+        // Applicant NID, Nominee NID, and Nominee Signature: free-size image upload
         var MAX_IMAGE_BYTES = 200 * 1024;
         var PHOTO_RULES = { minW: 210, maxW: 420, minH: 270, maxH: 540, maxBytes: MAX_IMAGE_BYTES };
         var SIG_RULES = { minW: 150, maxW: 300, minH: 50, maxH: 100, maxBytes: MAX_IMAGE_BYTES };
@@ -2642,6 +2643,37 @@
             });
         }
 
+        function bindFreeSizeImageUpload(fileId, docKey, labelBn, entryImgId, entryLblId) {
+            var el = document.getElementById(fileId);
+            if (!el) return;
+            el.addEventListener("change", function () {
+                var inputEl = this;
+                var file = inputEl.files[0];
+                if (!file) {
+                    uploadedDocs[docKey] = "";
+                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
+                    saveDraftToStorage(false);
+                    return;
+                }
+                if (!file.type || file.type.indexOf("image/") !== 0) {
+                    alert(labelBn + " এর জন্য একটি সঠিক ছবি ফাইল নির্বাচন করুন।");
+                    inputEl.value = "";
+                    uploadedDocs[docKey] = "";
+                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, "");
+                    saveDraftToStorage(false);
+                    return;
+                }
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    var dataUrl = ev.target.result;
+                    uploadedDocs[docKey] = dataUrl;
+                    if (entryImgId) setImgDisplay(entryImgId, entryLblId, dataUrl);
+                    saveDraftToStorage(false);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
         function bindPdfUpload(fileId, dataKey, nameKey, labelBn) {
             var el = document.getElementById(fileId);
             if (!el) return;
@@ -2682,10 +2714,10 @@
 
         bindStrictImageUpload("appPhotoFile", "appPhotoImg", PHOTO_RULES, "আবেদনকারীর ছবি", "entryAppPhotoImg", "lblEntryAppPhoto");
         bindStrictImageUpload("nomPhotoFile", "nomPhotoImg", PHOTO_RULES, "নমিনির ছবি", "entryNomPhotoImg", "lblEntryNomPhoto");
-        bindStrictImageUpload("appNidFile", "appNidImg", PHOTO_RULES, "Applicant NID", null, null);
-        bindStrictImageUpload("nomNidFile", "nomNidImg", PHOTO_RULES, "Nominee NID", null, null);
+        bindFreeSizeImageUpload("appNidFile", "appNidImg", "Applicant NID", null, null);
+        bindFreeSizeImageUpload("nomNidFile", "nomNidImg", "Nominee NID", null, null);
         bindStrictImageUpload("appSigFile", "appSigImg", SIG_RULES, "আবেদনকারীর স্বাক্ষর", "entryAppSigImg", null);
-        bindStrictImageUpload("nomSigFile", "nomSigImg", SIG_RULES, "নমিনির স্বাক্ষর", "entryNomSigImg", null);
+        bindFreeSizeImageUpload("nomSigFile", "nomSigImg", "নমিনির স্বাক্ষর", "entryNomSigImg", null);
 
         bindPdfUpload("appTinPdfFile", "appTinPdfData", "appTinPdfName", "TIN সার্টিফিকেট");
         bindPdfUpload("appReturnPdfFile", "appReturnPdfData", "appReturnPdfName", "লাস্ট রিটার্ন একনলেজমেন্ট");
