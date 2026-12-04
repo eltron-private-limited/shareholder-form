@@ -957,6 +957,58 @@
             margin-bottom: 14px;
         }
 
+        .admin-settings-panel {
+            background: #f8fafc;
+            border: 1.5px solid #1e4b85;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+
+        .admin-accounts-table {
+            width: 100%;
+            min-width: 520px;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 8px;
+            background: #fff;
+        }
+
+        .admin-accounts-table th,
+        .admin-accounts-table td {
+            border: 1px solid #cbd5e1;
+            padding: 7px 9px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .admin-accounts-table th {
+            background: #0f294a;
+            color: #fff;
+        }
+
+        .btn-danger-sm {
+            padding: 4px 9px;
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-warn-sm {
+            padding: 4px 9px;
+            background: #d97706;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         .link-copy-row {
             display: flex;
             gap: 8px;
@@ -1093,6 +1145,8 @@
             background: rgba(0,0,0,0.72);
             justify-content: center;
             align-items: center;
+            overflow-y: auto;
+            padding: 12px;
         }
 
         .modal-content {
@@ -1113,13 +1167,15 @@
         }
 
         .auth-modal-box {
-            max-width: 420px;
-            width: 94%;
+            max-width: 440px;
+            width: 95%;
             background: #fff;
             padding: 20px;
             border-radius: 10px;
             text-align: left;
             box-shadow: 0 12px 32px rgba(15, 41, 74, 0.3);
+            max-height: 92vh;
+            overflow-y: auto;
         }
 
         .auth-field {
@@ -1140,6 +1196,14 @@
             border: 1px solid #64748b;
             border-radius: 5px;
             font-size: 13.5px;
+        }
+
+        .recovery-box {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
         }
 
         #singleCompletedModal {
@@ -1872,13 +1936,50 @@
                 <button type="button" id="copyAdminLinkBtn" class="btn-open-completed">কপি করুন</button>
             </div>
 
-            <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:10px;">
-                <strong style="color:var(--primary); font-size:13.5px;">নতুন অ্যাডমিন যোগ করুন (অন্য মোবাইল/পিসির জন্য)</strong>
-                <div class="link-copy-row">
-                    <input type="text" id="addStaffUserInput" placeholder="নতুন ইউজারনেম" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px;">
-                    <input type="password" id="addStaffPinInput" placeholder="নতুন পিন নাম্বার" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px;">
+            <div class="admin-settings-panel">
+                <strong style="color:var(--primary); font-size:14px;">অ্যাডমিন সেটিংস (সেকেন্ডারি অ্যাডমিন যোগ, পাসওয়ার্ড পরিবর্তন ও বাদ দেওয়া)</strong>
+                <p style="font-size:12px; color:#475569; margin-top:2px;">
+                    এখানে যুক্ত করা অ্যাডমিনদের ইউজারনেম ও পাসওয়ার্ড দিলে তারা নিজেদের মোবাইল, পিসি বা ল্যাপটপ থেকে লগইন করে কাজ করতে পারবেন।
+                </p>
+
+                <div class="link-copy-row" style="margin-top:8px;">
+                    <input type="text" id="addStaffUserInput" placeholder="নতুন সেকেন্ডারি ইউজারনেম" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:170px;">
+                    <input type="password" id="addStaffPinInput" placeholder="নতুন পাসওয়ার্ড / পিন" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:160px;">
                     <button type="button" id="addStaffAdminBtn" class="btn-print" style="padding:6px 12px;">অ্যাডমিন যোগ করুন</button>
-                    <span id="staffAdminListNote" style="font-size:13px; font-weight:600; color:#0369a1;"></span>
+                    <span id="staffAdminListNote" style="font-size:13px; font-weight:700; color:#0369a1;"></span>
+                </div>
+
+                <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:10px;">
+                    <strong style="color:var(--primary); font-size:13px;">নিজের বা যেকোনো অ্যাডমিনের পাসওয়ার্ড পরিবর্তন করুন</strong>
+                    <div class="link-copy-row">
+                        <select id="changePassTargetUser" class="ctrl-select" style="min-width:175px;"></select>
+                        <input type="password" id="newAdminPasswordInput" placeholder="নতুন পাসওয়ার্ড / পিন লিখুন" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:180px;">
+                        <button type="button" id="updateAdminPasswordBtn" class="btn-draft-save" style="padding:6px 12px;">পাসওয়ার্ড আপডেট</button>
+                    </div>
+                </div>
+
+                <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:10px;">
+                    <strong style="color:var(--primary); font-size:13px;">মাস্টার রিকভারি কী (ভুলে গেলে পাসওয়ার্ড/ইউজারনেম রিকভারির জন্য)</strong>
+                    <div class="link-copy-row">
+                        <input type="text" id="masterRecoveryKeyInput" placeholder="আপনার গোপন রিকভারি কী লিখুন" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:210px;">
+                        <button type="button" id="saveRecoveryKeyBtn" class="btn-open-completed" style="padding:6px 12px;">রিকভারি কী সেভ করুন</button>
+                    </div>
+                </div>
+
+                <div class="completed-scroll-wrap">
+                    <table class="admin-accounts-table">
+                        <thead>
+                            <tr>
+                                <th>ক্রমিক</th>
+                                <th>ইউজারনেম</th>
+                                <th>ধরন</th>
+                                <th>অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminAccountsTableBody">
+                            <tr><td colspan="4" style="text-align:center;">অ্যাডমিন তালিকা লোড হচ্ছে...</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -1932,10 +2033,14 @@
                     <input type="text" id="newAdminUser" placeholder="যেমন: eltron_admin">
                 </div>
                 <div class="auth-field">
-                    <label for="newAdminPin">মাস্টার অ্যাডমিন পিন তৈরি করুন</label>
-                    <input type="password" id="newAdminPin" placeholder="আপনার পছন্দের পিন লিখুন">
+                    <label for="newAdminPin">মাস্টার অ্যাডমিন পাসওয়ার্ড / পিন তৈরি করুন</label>
+                    <input type="password" id="newAdminPin" placeholder="আপনার পছন্দের পাসওয়ার্ড লিখুন">
                 </div>
-                <button type="button" id="saveMasterAdminBtn" class="btn-print" style="width:100%; margin-bottom:12px;">ইউজারনেম ও পিন সেভ করুন</button>
+                <div class="auth-field">
+                    <label for="newMasterRecoveryKey">গোপন রিকভারি কী (ভুলে গেলে রিকভারির জন্য প্রয়োজন হবে)</label>
+                    <input type="text" id="newMasterRecoveryKey" placeholder="যেমন: ELTRON-2026-KEY">
+                </div>
+                <button type="button" id="saveMasterAdminBtn" class="btn-print" style="width:100%; margin-bottom:12px;">ইউজারনেম, পাসওয়ার্ড ও রিকভারি কী সেভ করুন</button>
             </div>
 
             <div id="loginAdminSection" style="border-top:1px solid #e2e8f0; padding-top:12px;">
@@ -1944,12 +2049,37 @@
                     <input type="text" id="loginAdminUser" placeholder="ইউজারনেম লিখুন">
                 </div>
                 <div class="auth-field">
-                    <label for="loginAdminPin">অ্যাডমিন লগইন পিন নাম্বার</label>
-                    <input type="password" id="loginAdminPin" placeholder="পিন নাম্বার লিখুন">
+                    <label for="loginAdminPin">অ্যাডমিন পাসওয়ার্ড / পিন নাম্বার</label>
+                    <input type="password" id="loginAdminPin" placeholder="পাসওয়ার্ড / পিন লিখুন">
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <button type="button" id="submitAdminLoginBtn" class="btn-ok" style="flex:1; padding:8px;">লগইন করুন</button>
+                    <button type="button" id="toggleRecoveryBoxBtn" class="btn-draft-save" style="padding:8px 12px;">ভুলে গেছেন?</button>
                     <button type="button" id="closeAuthModalBtn" class="btn-draft-clear" style="padding:8px 14px;">বন্ধ করুন</button>
+                </div>
+
+                <div id="passwordRecoverySection" class="recovery-box" style="display:none;">
+                    <strong style="color:#92400e; font-size:13.5px; display:block; margin-bottom:6px;">
+                        ইউজারনেম রিকভারি ও নতুন পাসওয়ার্ড সেটআপ
+                    </strong>
+                    <div class="auth-field">
+                        <label for="recoveryKeyInput">গোপন রিকভারি কী (Recovery Key) লিখুন</label>
+                        <input type="text" id="recoveryKeyInput" placeholder="আপনার সেভ করা রিকভারি কী">
+                    </div>
+                    <button type="button" id="verifyRecoveryKeyBtn" class="btn-open-completed" style="width:100%; margin-bottom:8px;">ইউজারনেম দেখুন ও রিসেট আনলক করুন</button>
+
+                    <div id="recoveredResetFields" style="display:none; border-top:1px dashed #d97706; padding-top:8px;">
+                        <div id="recoveredUsernameDisplay" style="font-size:13px; font-weight:700; color:#065f46; margin-bottom:6px;"></div>
+                        <div class="auth-field">
+                            <label for="resetTargetUsername">যে ইউজারনেমের পাসওয়ার্ড বদলাবেন</label>
+                            <input type="text" id="resetTargetUsername" placeholder="ইউজারনেম">
+                        </div>
+                        <div class="auth-field">
+                            <label for="resetNewPasswordInput">নতুন পাসওয়ার্ড / পিন সেট করুন</label>
+                            <input type="password" id="resetNewPasswordInput" placeholder="নতুন পাসওয়ার্ড লিখুন">
+                        </div>
+                        <button type="button" id="applyRecoveredPasswordBtn" class="btn-print" style="width:100%;">নতুন পাসওয়ার্ড সেভ করুন</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2144,6 +2274,8 @@
         var RTDB_ROOT = "eltron_share_application";
         var RTDB_RECORDS_PATH = RTDB_ROOT + "/records";
         var RTDB_COUNTER_PATH = RTDB_ROOT + "/meta/lastSeq";
+        var RTDB_ADMINS_PATH = RTDB_ROOT + "/admins/accounts";
+        var RTDB_RECOVERY_PATH = RTDB_ROOT + "/admins/recoveryHash";
 
         if (useRealtimeDb && typeof firebase !== "undefined") {
             try {
@@ -2156,24 +2288,40 @@
 
         var STORAGE_KEY = "eltron_shareholders_v23";
         var DRAFT_KEY = "eltron_share_form_draft_v7";
-        var ADMIN_USERS_KEY = "eltron_admin_accounts_v1";
+        var ADMIN_USERS_KEY = "eltron_admin_accounts_v2";
+        var ADMIN_RECOVERY_KEY = "eltron_admin_recovery_v1";
         var ADMIN_SESSION_KEY = "eltron_admin_session_v1";
         var SECRET_ADMIN_PARAM = "eltron_master";
         var isAdminUnlocked = false;
+        var currentLoggedInAdmin = "";
 
         var MAX_IMAGE_BYTES = 200 * 1024;
         var PHOTO_RULES = { minW: 210, maxW: 420, minH: 270, maxH: 540, maxBytes: MAX_IMAGE_BYTES };
         var SIG_RULES = { minW: 150, maxW: 300, minH: 50, maxH: 100, maxBytes: MAX_IMAGE_BYTES };
         var MAX_PDF_BYTES = 2 * 1024 * 1024;
 
+        function hashSecretSync(plainText) {
+            var str = String(plainText || "");
+            var h1 = 0x811c9dc5;
+            var h2 = 0x01000193;
+            for (var i = 0; i < str.length; i++) {
+                var code = str.charCodeAt(i);
+                h1 ^= code;
+                h1 = Math.imul(h1, 0x01000193) >>> 0;
+                h2 = (Math.imul(h2 ^ code, 0x85ebca6b) + i) >>> 0;
+            }
+            return "h_" + h1.toString(16) + "_" + h2.toString(16);
+        }
+
         function setAdminSessionState(active, userName) {
             isAdminUnlocked = !!active;
+            currentLoggedInAdmin = active ? (userName || "") : "";
             if (active) {
                 document.body.classList.add("admin-unlocked");
                 try {
                     localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
                         loggedIn: true,
-                        user: userName || "",
+                        user: currentLoggedInAdmin,
                         at: new Date().toISOString()
                     }));
                 } catch (e) {}
@@ -2190,6 +2338,7 @@
             if (logoutBtn) logoutBtn.style.display = isAdminUnlocked ? "inline-block" : "none";
             if (loginBtn) loginBtn.style.display = isAdminUnlocked ? "none" : "inline-block";
             updateAdminStatusChip();
+            renderAdminSettingsUI();
         }
 
         function restoreAdminSession() {
@@ -2199,7 +2348,7 @@
                 var sess = JSON.parse(raw);
                 var accounts = getAdminAccounts();
                 if (sess && sess.loggedIn && accounts.length > 0) {
-                    setAdminSessionState(true, sess.user || "");
+                    setAdminSessionState(true, sess.user || accounts[0].username || "");
                 }
             } catch (e) {}
         }
@@ -2287,6 +2436,139 @@
             } catch (e) {}
         }
 
+        function getAdminAccounts() {
+            try {
+                var raw = JSON.parse(localStorage.getItem(ADMIN_USERS_KEY) || "[]");
+                if (!Array.isArray(raw)) return [];
+                return raw.map(function (acc) {
+                    var copy = Object.assign({}, acc);
+                    if (!copy.passHash && copy.pin) {
+                        copy.passHash = hashSecretSync(copy.pin);
+                        delete copy.pin;
+                    }
+                    return copy;
+                });
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveAdminAccounts(list, syncCloud) {
+            var normalized = (list || []).map(function (acc) {
+                var obj = {
+                    username: String(acc.username || "").trim(),
+                    role: acc.role === "master" ? "master" : "secondary",
+                    passHash: acc.passHash || (acc.pin ? hashSecretSync(acc.pin) : "")
+                };
+                return obj;
+            }).filter(function (a) { return !!a.username && !!a.passHash; });
+
+            localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(normalized));
+            updateAdminStatusChip();
+            renderAdminSettingsUI();
+
+            if (syncCloud !== false && useRealtimeDb && rtdb) {
+                rtdb.ref(RTDB_ADMINS_PATH).set(normalized).catch(function () {});
+            }
+        }
+
+        function getRecoveryHash() {
+            return localStorage.getItem(ADMIN_RECOVERY_KEY) || "";
+        }
+
+        function saveRecoveryHash(hashVal, syncCloud) {
+            if (hashVal) {
+                localStorage.setItem(ADMIN_RECOVERY_KEY, hashVal);
+            } else {
+                localStorage.removeItem(ADMIN_RECOVERY_KEY);
+            }
+            if (syncCloud !== false && useRealtimeDb && rtdb) {
+                rtdb.ref(RTDB_RECOVERY_PATH).set(hashVal || "").catch(function () {});
+            }
+        }
+
+        function startAdminSyncListener() {
+            if (!useRealtimeDb || !rtdb) return;
+
+            rtdb.ref(RTDB_ADMINS_PATH).on("value", function (snap) {
+                var cloudList = snap.val();
+                if (Array.isArray(cloudList) && cloudList.length > 0) {
+                    localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(cloudList));
+                    updateAdminStatusChip();
+                    renderAdminSettingsUI();
+                }
+            });
+
+            rtdb.ref(RTDB_RECOVERY_PATH).on("value", function (snap) {
+                var recHash = snap.val();
+                if (typeof recHash === "string" && recHash) {
+                    localStorage.setItem(ADMIN_RECOVERY_KEY, recHash);
+                }
+            });
+        }
+
+        function renderAdminSettingsUI() {
+            var tbody = document.getElementById("adminAccountsTableBody");
+            var selectEl = document.getElementById("changePassTargetUser");
+            var recInput = document.getElementById("masterRecoveryKeyInput");
+            var accounts = getAdminAccounts();
+
+            if (recInput && document.activeElement !== recInput) {
+                recInput.placeholder = getRecoveryHash()
+                    ? "রিকভারি কী সেট করা আছে (নতুন কী দিলে বদলাবে)"
+                    : "আপনার গোপন রিকভারি কী লিখুন";
+            }
+
+            if (selectEl) {
+                var prevVal = selectEl.value;
+                selectEl.innerHTML = "";
+                accounts.forEach(function (acc) {
+                    var opt = document.createElement("option");
+                    opt.value = acc.username;
+                    opt.textContent = acc.username + (acc.role === "master" ? " (মাস্টার)" : " (সেকেন্ডারি)");
+                    selectEl.appendChild(opt);
+                });
+                if (prevVal) selectEl.value = prevVal;
+            }
+
+            if (!tbody) return;
+            if (!accounts.length) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">কোনো অ্যাডমিন অ্যাকাউন্ট সেট করা নেই।</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = "";
+            accounts.forEach(function (acc, idx) {
+                var tr = document.createElement("tr");
+                var roleLabel = acc.role === "master" ? "মাস্টার অ্যাডমিন" : "সেকেন্ডারি অ্যাডমিন";
+                var canDelete = acc.role !== "master" && acc.username !== currentLoggedInAdmin;
+
+                var actionHtml = canDelete
+                    ? '<button type="button" class="btn-danger-sm">বাদ দিন</button>'
+                    : '<span style="font-size:12px; color:#64748b; font-weight:600;">সক্রিয় / সুরক্ষিত</span>';
+
+                tr.innerHTML =
+                    "<td>" + toBn(idx + 1) + "</td>" +
+                    "<td><strong>" + escapeHtml(acc.username) + "</strong></td>" +
+                    "<td>" + escapeHtml(roleLabel) + "</td>" +
+                    "<td>" + actionHtml + "</td>";
+
+                if (canDelete) {
+                    tr.querySelector(".btn-danger-sm").addEventListener("click", function () {
+                        if (!isAdminUnlocked) return;
+                        if (!confirm("আপনি কি '" + acc.username + "' অ্যাডমিনকে বাদ দিতে চান?")) return;
+                        var filtered = getAdminAccounts().filter(function (item) {
+                            return item.username !== acc.username;
+                        });
+                        saveAdminAccounts(filtered, true);
+                        alert("অ্যাডমিন '" + acc.username + "' বাদ দেওয়া হয়েছে।");
+                    });
+                }
+
+                tbody.appendChild(tr);
+            });
+        }
+
         function syncFormAdminCodes(formNoVal, listOverride) {
             var shInput = document.getElementById("shareholderNoInput");
             var folioInput = document.getElementById("rjscFolioNoInput");
@@ -2349,33 +2631,21 @@
             return dd + "/" + mm + "/" + yyyy;
         }
 
-        function getAdminAccounts() {
-            try {
-                return JSON.parse(localStorage.getItem(ADMIN_USERS_KEY) || "[]");
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function saveAdminAccounts(list) {
-            localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(list));
-        }
-
         function updateAdminStatusChip() {
             var chip = document.getElementById("adminCredentialStatus");
             var accounts = getAdminAccounts();
             var dbState = useRealtimeDb ? "RTDB Live" : "Local Mode";
             if (isAdminUnlocked) {
-                chip.innerText = "অ্যাডমিন সক্রিয় (" + dbState + ")";
+                chip.innerText = "অ্যাডমিন সক্রিয়: " + (currentLoggedInAdmin || "Admin") + " (" + dbState + ")";
             } else if (accounts.length > 0) {
-                chip.innerText = "মাস্টার অ্যাডমিন সেট (" + dbState + ")";
+                chip.innerText = "অ্যাডমিন লকড (" + dbState + ")";
             } else {
-                chip.innerText = "ইউজারনেম ও পিন সেট করুন (" + dbState + ")";
+                chip.innerText = "মাস্টার সেটআপ বাকি (" + dbState + ")";
             }
 
             var staffNote = document.getElementById("staffAdminListNote");
             if (staffNote) {
-                staffNote.innerText = "মোট অ্যাডমিন অ্যাকাউন্ট: " + toBn(accounts.length);
+                staffNote.innerText = "মোট অ্যাডমিন: " + toBn(accounts.length);
             }
         }
 
@@ -2388,16 +2658,19 @@
 
             if (!hasMaster) {
                 createSec.style.display = "block";
-                titleEl.innerText = "অ্যাডমিন বোর্ড — ইউজারনেম ও পিন তৈরি করুন";
-                descEl.innerText = "প্রথমবার আপনার ইউজারনেম ও পিন তৈরি করে সেভ করুন। সেভ হওয়ার পর আর কেউ নতুন মাস্টার অ্যাডমিন তৈরি করতে পারবে না।";
+                titleEl.innerText = "অ্যাডমিন বোর্ড — মাস্টার সেটআপ";
+                descEl.innerText = "প্রথমবার মাস্টার ইউজারনেম, পাসওয়ার্ড এবং একটি গোপন রিকভারি কী তৈরি করে সেভ করুন।";
             } else {
                 createSec.style.display = "none";
                 titleEl.innerText = "অ্যাডমিন লগইন";
-                descEl.innerText = "মাস্টার অ্যাডমিন ইতিমধ্যে সেট করা আছে। আপনার ইউজারনেম ও পিন দিয়ে লগইন করুন।";
+                descEl.innerText = "আপনার ইউজারনেম ও পাসওয়ার্ড দিয়ে লগইন করুন। ভুলে গেলে 'ভুলে গেছেন?' বাটন চাপুন।";
             }
 
             document.getElementById("loginAdminUser").value = "";
             document.getElementById("loginAdminPin").value = "";
+            document.getElementById("passwordRecoverySection").style.display = "none";
+            document.getElementById("recoveredResetFields").style.display = "none";
+            document.getElementById("recoveryKeyInput").value = "";
             document.getElementById("adminAuthModal").style.display = "flex";
             if (focusMode === "login" && hasMaster) {
                 document.getElementById("loginAdminUser").focus();
@@ -2430,37 +2703,126 @@
             }
             var u = document.getElementById("newAdminUser").value.trim();
             var p = document.getElementById("newAdminPin").value.trim();
+            var recKey = document.getElementById("newMasterRecoveryKey").value.trim();
+
             if (!u || !p) {
-                alert("দয়া করে ইউজারনেম এবং পিন নাম্বার দুটোই লিখুন।");
+                alert("দয়া করে ইউজারনেম এবং পাসওয়ার্ড/পিন দুটোই লিখুন।");
                 return;
             }
-            accounts.push({ username: u, pin: p, role: "master" });
-            saveAdminAccounts(accounts);
+            if (!recKey) {
+                alert("ভুলে গেলে রিকভারির জন্য একটি গোপন রিকভারি কী (Recovery Key) অবশ্যই লিখুন।");
+                return;
+            }
+
+            saveRecoveryHash(hashSecretSync(recKey), true);
+            saveAdminAccounts([{
+                username: u,
+                role: "master",
+                passHash: hashSecretSync(p)
+            }], true);
+
+            document.getElementById("newAdminUser").value = "";
+            document.getElementById("newAdminPin").value = "";
+            document.getElementById("newMasterRecoveryKey").value = "";
             document.getElementById("createMasterAdminSection").style.display = "none";
             document.getElementById("authModalTitle").innerText = "অ্যাডমিন লগইন";
-            document.getElementById("authModalDesc").innerText = "ইউজারনেম ও পিন সেভ হয়েছে! এখন লগইন করুন।";
-            updateAdminStatusChip();
+            document.getElementById("authModalDesc").innerText = "মাস্টার অ্যাডমিন ও রিকভারি কী সেভ হয়েছে! এখন লগইন করুন।";
         });
 
         document.getElementById("submitAdminLoginBtn").addEventListener("click", function () {
             var accounts = getAdminAccounts();
             if (accounts.length === 0) {
-                alert("আগে উপরে ইউজারনেম ও পিন তৈরি করে সেভ করুন।");
+                alert("আগে উপরে মাস্টার ইউজারনেম, পাসওয়ার্ড ও রিকভারি কী সেভ করুন।");
                 return;
             }
             var u = document.getElementById("loginAdminUser").value.trim();
             var p = document.getElementById("loginAdminPin").value.trim();
-            var matched = accounts.some(function (acc) {
-                return acc.username === u && acc.pin === p;
-            });
+            var inputHash = hashSecretSync(p);
 
-            if (matched) {
-                setAdminSessionState(true, u);
+            var matchedAcc = null;
+            for (var i = 0; i < accounts.length; i++) {
+                if (accounts[i].username === u && accounts[i].passHash === inputHash) {
+                    matchedAcc = accounts[i];
+                    break;
+                }
+            }
+
+            if (matchedAcc) {
+                setAdminSessionState(true, matchedAcc.username);
                 document.getElementById("adminAuthModal").style.display = "none";
                 applyRealtimeRecordsList(getLocalRecords());
             } else {
-                alert("ইউজারনেম বা পিন নাম্বার সঠিক নয়।");
+                alert("ইউজারনেম বা পাসওয়ার্ড সঠিক নয়।");
             }
+        });
+
+        document.getElementById("toggleRecoveryBoxBtn").addEventListener("click", function () {
+            var box = document.getElementById("passwordRecoverySection");
+            if (!box) return;
+            box.style.display = (box.style.display === "none") ? "block" : "none";
+        });
+
+        document.getElementById("verifyRecoveryKeyBtn").addEventListener("click", function () {
+            var enteredKey = document.getElementById("recoveryKeyInput").value.trim();
+            var savedHash = getRecoveryHash();
+            var accounts = getAdminAccounts();
+
+            if (!savedHash) {
+                alert("এই সিস্টেমে এখনো কোনো রিকভারি কী সেট করা হয়নি।");
+                return;
+            }
+            if (!enteredKey || hashSecretSync(enteredKey) !== savedHash) {
+                alert("রিকভারি কী সঠিক নয়।");
+                return;
+            }
+
+            var userNames = accounts.map(function (a) {
+                return a.username + (a.role === "master" ? " [মাস্টার]" : " [সেকেন্ডারি]");
+            }).join(", ");
+
+            document.getElementById("recoveredUsernameDisplay").innerText = "সক্রিয় ইউজারনেমসমূহ: " + (userNames || "পাওয়া যায়নি");
+            var firstUser = accounts.length ? accounts[0].username : "";
+            document.getElementById("resetTargetUsername").value = firstUser;
+            document.getElementById("resetNewPasswordInput").value = "";
+            document.getElementById("recoveredResetFields").style.display = "block";
+        });
+
+        document.getElementById("applyRecoveredPasswordBtn").addEventListener("click", function () {
+            var enteredKey = document.getElementById("recoveryKeyInput").value.trim();
+            var savedHash = getRecoveryHash();
+            if (!savedHash || hashSecretSync(enteredKey) !== savedHash) {
+                alert("আগে সঠিক রিকভারি কী যাচাই করুন।");
+                return;
+            }
+
+            var targetUser = document.getElementById("resetTargetUsername").value.trim();
+            var newPass = document.getElementById("resetNewPasswordInput").value.trim();
+            if (!targetUser || !newPass) {
+                alert("ইউজারনেম এবং নতুন পাসওয়ার্ড দুটোই লিখুন।");
+                return;
+            }
+
+            var accounts = getAdminAccounts();
+            var found = false;
+            var updated = accounts.map(function (acc) {
+                if (acc.username === targetUser) {
+                    found = true;
+                    return Object.assign({}, acc, { passHash: hashSecretSync(newPass) });
+                }
+                return acc;
+            });
+
+            if (!found) {
+                alert("এই ইউজারনেমটি তালিকায় পাওয়া যায়নি।");
+                return;
+            }
+
+            saveAdminAccounts(updated, true);
+            document.getElementById("loginAdminUser").value = targetUser;
+            document.getElementById("loginAdminPin").value = "";
+            document.getElementById("recoveredResetFields").style.display = "none";
+            document.getElementById("passwordRecoverySection").style.display = "none";
+            alert("'" + targetUser + "' এর নতুন পাসওয়ার্ড সফলভাবে সেট হয়েছে! এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।");
         });
 
         document.getElementById("addStaffAdminBtn").addEventListener("click", function () {
@@ -2468,16 +2830,59 @@
             var u = document.getElementById("addStaffUserInput").value.trim();
             var p = document.getElementById("addStaffPinInput").value.trim();
             if (!u || !p) {
-                alert("নতুন অ্যাডমিনের ইউজারনেম ও পিন লিখুন।");
+                alert("নতুন সেকেন্ডারি অ্যাডমিনের ইউজারনেম ও পাসওয়ার্ড লিখুন।");
                 return;
             }
             var accounts = getAdminAccounts();
-            accounts.push({ username: u, pin: p, role: "staff" });
-            saveAdminAccounts(accounts);
+            var exists = accounts.some(function (acc) { return acc.username === u; });
+            if (exists) {
+                alert("এই ইউজারনেমটি ইতিমধ্যে ব্যবহৃত হয়েছে। অন্য ইউজারনেম দিন।");
+                return;
+            }
+
+            accounts.push({
+                username: u,
+                role: "secondary",
+                passHash: hashSecretSync(p)
+            });
+            saveAdminAccounts(accounts, true);
+
             document.getElementById("addStaffUserInput").value = "";
             document.getElementById("addStaffPinInput").value = "";
-            updateAdminStatusChip();
-            alert("নতুন অ্যাডমিন (" + u + ") যোগ করা হয়েছে। তাকে গোপন অ্যাডমিন লিংকটি দিন।");
+            alert("নতুন সেকেন্ডারি অ্যাডমিন (" + u + ") যোগ করা হয়েছে। তিনি নিজের মোবাইল, পিসি বা ল্যাপটপ থেকে গোপন অ্যাডমিন লিংক দিয়ে লগইন করতে পারবেন।");
+        });
+
+        document.getElementById("updateAdminPasswordBtn").addEventListener("click", function () {
+            if (!isAdminUnlocked) return;
+            var targetUser = document.getElementById("changePassTargetUser").value;
+            var newPass = document.getElementById("newAdminPasswordInput").value.trim();
+            if (!targetUser || !newPass) {
+                alert("অ্যাডমিন নির্বাচন করে নতুন পাসওয়ার্ড লিখুন।");
+                return;
+            }
+
+            var updated = getAdminAccounts().map(function (acc) {
+                if (acc.username === targetUser) {
+                    return Object.assign({}, acc, { passHash: hashSecretSync(newPass) });
+                }
+                return acc;
+            });
+            saveAdminAccounts(updated, true);
+            document.getElementById("newAdminPasswordInput").value = "";
+            alert("'" + targetUser + "' এর পাসওয়ার্ড আপডেট হয়েছে।");
+        });
+
+        document.getElementById("saveRecoveryKeyBtn").addEventListener("click", function () {
+            if (!isAdminUnlocked) return;
+            var newKey = document.getElementById("masterRecoveryKeyInput").value.trim();
+            if (!newKey) {
+                alert("নতুন রিকভারি কী লিখুন।");
+                return;
+            }
+            saveRecoveryHash(hashSecretSync(newKey), true);
+            document.getElementById("masterRecoveryKeyInput").value = "";
+            renderAdminSettingsUI();
+            alert("মাস্টার রিকভারি কী আপডেট ও সিঙ্ক হয়েছে।");
         });
 
         document.getElementById("closeAuthModalBtn").addEventListener("click", function () {
@@ -4535,6 +4940,7 @@
             setActiveNavTab("tabSheetBtn");
             switchToPage("sheet-view");
             drawSheetRows(getLocalRecords());
+            renderAdminSettingsUI();
         });
 
         document.getElementById("printFormBtn").addEventListener("click", function () {
@@ -4565,8 +4971,10 @@
         initAutoLinks();
         restoreAdminSession();
         updateAdminStatusChip();
+        renderAdminSettingsUI();
         switchToPage("entry-view");
         restoreDraftFromStorage();
+        startAdminSyncListener();
         startRealtimeDatabaseListener();
     </script>
 </body>
