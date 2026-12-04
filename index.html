@@ -1234,9 +1234,10 @@
 
         @page {
             size: auto portrait;
-            margin: 3mm 3mm 3mm 3mm;
+            margin: 4mm 4mm 4mm 4mm;
         }
 
+        /* Balanced single-page print layout: fills page without overflowing signature to page 2 */
         @media print {
             html, body {
                 width: 100% !important;
@@ -1244,8 +1245,8 @@
                 color: #000000 !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                font-size: 10.5px !important;
-                line-height: 1.2 !important;
+                font-size: 11.4px !important;
+                line-height: 1.28 !important;
             }
             .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print, #completed-view {
                 display: none !important;
@@ -1263,12 +1264,12 @@
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 width: 100% !important;
-                min-height: 0 !important;
+                min-height: 278mm !important;
                 height: auto !important;
                 overflow: visible !important;
                 box-shadow: none !important;
                 border: none !important;
-                padding: 2mm 2mm 1mm 2mm !important;
+                padding: 2mm 2.5mm 2mm 2.5mm !important;
                 margin: 0 !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
@@ -1284,62 +1285,62 @@
             }
 
             .print-style-form-wrap {
-                flex: 0 1 auto !important;
+                flex: 1 1 auto !important;
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
-                min-height: 0 !important;
+                min-height: 274mm !important;
             }
 
             .form-top-header {
                 margin-top: 0 !important;
-                margin-bottom: 2.5px !important;
+                margin-bottom: 4px !important;
                 padding-top: 0 !important;
-                padding-bottom: 1px !important;
+                padding-bottom: 2px !important;
             }
             .header-side-spacer {
-                width: 124px !important;
+                width: 132px !important;
             }
             .header-center {
-                padding-top: 2px !important;
+                padding-top: 3px !important;
             }
             .company-name {
                 display: inline-block !important;
-                font-size: 17px !important;
+                font-size: 18.5px !important;
                 color: #000000 !important;
                 border-bottom: 2px solid #000000 !important;
             }
             .photo-slot {
-                width: 56px !important;
-                height: 68px !important;
+                width: 62px !important;
+                height: 76px !important;
                 border-color: #000000 !important;
             }
             .num-serial-line, .share-calc-strip {
-                padding: 2.5px 6px !important;
-                margin-bottom: 3px !important;
+                padding: 4px 8px !important;
+                margin-bottom: 4px !important;
                 border-color: #000000 !important;
             }
             .section-title {
-                font-size: 11px !important;
-                padding: 2.5px 7px !important;
-                margin: 3px 0 2.5px 0 !important;
+                font-size: 11.8px !important;
+                padding: 3.5px 8px !important;
+                margin: 4.5px 0 3.5px 0 !important;
                 background: #0f294a !important;
                 color: #ffffff !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
             .address-sub-box {
-                padding: 3px 6px !important;
-                margin-bottom: 3px !important;
+                padding: 4.5px 7px !important;
+                margin-bottom: 4px !important;
                 border-color: #334155 !important;
             }
             .address-dual-header {
-                padding-bottom: 1.5px !important;
-                margin-bottom: 2.5px !important;
+                padding-bottom: 2px !important;
+                margin-bottom: 3.5px !important;
             }
             .two-col-rows {
-                gap: 2.5px 7px !important;
-                margin-bottom: 1.5px !important;
+                gap: 3.5px 8px !important;
+                margin-bottom: 2px !important;
             }
             .inline-field label,
             .inline-field input,
@@ -1348,8 +1349,8 @@
             .psf-field-box,
             .psf-calc-box,
             .agreement-box {
-                font-size: 10.5px !important;
-                line-height: 1.18 !important;
+                font-size: 11.3px !important;
+                line-height: 1.25 !important;
                 color: #000000 !important;
                 font-weight: 600 !important;
             }
@@ -1357,36 +1358,36 @@
             .inline-field textarea,
             .psf-field-box,
             .psf-calc-box {
-                padding: 1.8px 5px !important;
-                min-height: 18px !important;
+                padding: 2.5px 6px !important;
+                min-height: 21px !important;
                 border: 1px solid #334155 !important;
                 border-radius: 3px !important;
                 background: #fff !important;
             }
             .psf-field-box.multiline {
-                min-height: 24px !important;
+                min-height: 30px !important;
             }
             .agreement-box {
-                padding: 3px 7px !important;
-                margin-top: 3.5px !important;
+                padding: 4.5px 8px !important;
+                margin-top: 5px !important;
                 border-color: #334155 !important;
             }
             .signature-row {
-                margin-top: 7px !important;
-                margin-bottom: 0 !important;
+                margin-top: 14px !important;
+                margin-bottom: 2px !important;
                 padding-bottom: 0 !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
             .sig-img-wrap {
-                height: 28px !important;
+                height: 32px !important;
             }
             .sig-img-wrap img {
-                max-height: 26px !important;
-                max-width: 140px !important;
+                max-height: 30px !important;
+                max-width: 145px !important;
             }
             .sig-line-label {
-                font-size: 10.5px !important;
+                font-size: 11.3px !important;
                 border-top: 1.2px solid #000000 !important;
                 color: #000000 !important;
             }
@@ -3675,36 +3676,36 @@
                 "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>ELTRON_Form_" + escapeHtml(toBn(item.formNo)) + "</title>" +
                 "<link href='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap' rel='stylesheet'>" +
                 "<style>" +
-                "@page{size:" + sz + " portrait;margin:3mm 3mm 3mm 3mm;}" +
+                "@page{size:" + sz + " portrait;margin:4mm 4mm 4mm 4mm;}" +
                 "*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Bengali','Inter',sans-serif;}" +
-                "html,body{background:#fff;color:#000000;font-size:10.5px;line-height:1.2;padding:1.5mm 2mm 1mm 2mm;}" +
-                ".print-style-form-wrap{display:flex;flex-direction:column;justify-content:space-between;min-height:0;page-break-inside:avoid;break-inside:avoid;}" +
-                ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;padding-top:0;margin-bottom:2.5px;gap:8px;}" +
-                ".header-side-spacer{width:124px;flex-shrink:0;}" +
-                ".header-center{flex:1;text-align:center;padding-top:2px;}" +
-                ".company-name{display:inline-block;font-size:17px;font-weight:700;color:#000000;border-bottom:2px solid #000000;padding-bottom:1px;}" +
+                "html,body{background:#fff;color:#000000;font-size:11.4px;line-height:1.28;padding:1.5mm 2mm 1.5mm 2mm;}" +
+                ".print-style-form-wrap{display:flex;flex-direction:column;justify-content:space-between;min-height:274mm;page-break-inside:avoid;break-inside:avoid;}" +
+                ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;padding-top:0;margin-bottom:4px;gap:8px;}" +
+                ".header-side-spacer{width:132px;flex-shrink:0;}" +
+                ".header-center{flex:1;text-align:center;padding-top:3px;}" +
+                ".company-name{display:inline-block;font-size:18.5px;font-weight:700;color:#000000;border-bottom:2px solid #000000;padding-bottom:1px;}" +
                 ".header-photos-box{display:flex;gap:6px;flex-shrink:0;}" +
-                ".photo-slot{width:56px;height:68px;border:1.5px solid #000000;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;overflow:hidden;text-align:center;}" +
-                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.5px solid #000000;padding:2.5px 6px;border-radius:4px;margin-bottom:3px;gap:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
+                ".photo-slot{width:62px;height:76px;border:1.5px solid #000000;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;overflow:hidden;text-align:center;}" +
+                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.5px solid #000000;padding:4px 8px;border-radius:4px;margin-bottom:4px;gap:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
                 ".inline-num-group{display:flex;align-items:center;gap:5px;}" +
                 ".inline-num-group label{font-weight:700;color:#000000;white-space:nowrap;}" +
-                ".form-no-auto,.sh-number-auto-display{padding:2px 5px;font-weight:700;background:#e2e8f0;border:1px solid #334155;border-radius:3px;color:#000000;min-width:54px;text-align:center;}" +
-                ".share-calc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f8fafc;border:1.5px solid #000000;padding:2.5px 6px;border-radius:4px;margin-bottom:3px;}" +
-                ".psf-calc-box{background:#fff;border:1px solid #334155;border-radius:3px;padding:1.8px 5px;font-weight:700;color:#000000;}" +
-                ".section-title{background:#0f294a;color:#ffffff;padding:2.5px 7px;font-size:11px;font-weight:700;border-radius:3px;margin:3px 0 2.5px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
-                ".address-sub-box{border:1px solid #334155;background:#f8fafc;border-radius:4px;padding:3px 6px;margin-bottom:3px;}" +
-                ".address-dual-header{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 8px;border-bottom:1px solid #334155;padding-bottom:1.5px;margin-bottom:2.5px;font-weight:700;color:#000000;}" +
+                ".form-no-auto,.sh-number-auto-display{padding:2px 6px;font-weight:700;background:#e2e8f0;border:1px solid #334155;border-radius:3px;color:#000000;min-width:56px;text-align:center;}" +
+                ".share-calc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#f8fafc;border:1.5px solid #000000;padding:4px 7px;border-radius:4px;margin-bottom:4px;}" +
+                ".psf-calc-box{background:#fff;border:1px solid #334155;border-radius:3px;padding:2.5px 6px;font-weight:700;color:#000000;}" +
+                ".section-title{background:#0f294a;color:#ffffff;padding:3.5px 8px;font-size:11.8px;font-weight:700;border-radius:3px;margin:4.5px 0 3.5px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
+                ".address-sub-box{border:1px solid #334155;background:#f8fafc;border-radius:4px;padding:4.5px 7px;margin-bottom:4px;}" +
+                ".address-dual-header{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 8px;border-bottom:1px solid #334155;padding-bottom:2px;margin-bottom:3.5px;font-weight:700;color:#000000;}" +
                 ".addr-col-head-right{padding-left:29%;}" +
-                ".two-col-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5px 7px;margin-bottom:1.5px;}" +
+                ".two-col-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:3.5px 8px;margin-bottom:2px;}" +
                 ".psf-field-row{display:flex;align-items:flex-start;gap:5px;min-width:0;}" +
-                ".psf-field-label{font-weight:700;flex:0 0 106px;padding-top:2px;white-space:nowrap;color:#000000;}" +
-                ".psf-field-box{flex:1;padding:1.8px 5px;border:1px solid #334155;border-radius:3px;background:#fff;min-height:18px;white-space:pre-wrap;color:#000000;font-weight:600;}" +
-                ".psf-field-box.multiline{min-height:24px;}" +
-                ".agreement-box{background:#fffbeb;border:1px solid #334155;padding:3px 7px;border-radius:3px;font-weight:700;margin-top:3.5px;color:#000000;}" +
-                ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:7px;padding-bottom:0;page-break-inside:avoid;break-inside:avoid;}" +
-                ".sig-item{display:flex;flex-direction:column;align-items:center;min-width:140px;}" +
-                ".sig-img-wrap{height:28px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
-                ".sig-img-wrap img{max-height:26px;max-width:140px;object-fit:contain;}" +
+                ".psf-field-label{font-weight:700;flex:0 0 108px;padding-top:2px;white-space:nowrap;color:#000000;}" +
+                ".psf-field-box{flex:1;padding:2.5px 6px;border:1px solid #334155;border-radius:3px;background:#fff;min-height:21px;white-space:pre-wrap;color:#000000;font-weight:600;}" +
+                ".psf-field-box.multiline{min-height:30px;}" +
+                ".agreement-box{background:#fffbeb;border:1px solid #334155;padding:4.5px 8px;border-radius:3px;font-weight:700;margin-top:5px;color:#000000;}" +
+                ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-bottom:2px;page-break-inside:avoid;break-inside:avoid;}" +
+                ".sig-item{display:flex;flex-direction:column;align-items:center;min-width:145px;}" +
+                ".sig-img-wrap{height:32px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
+                ".sig-img-wrap img{max-height:30px;max-width:145px;object-fit:contain;}" +
                 ".sig-line-label{border-top:1.2px solid #000000;padding:2px 8px 0 8px;font-weight:700;white-space:nowrap;color:#000000;}" +
                 "body.lang-bn .only-en-field,body.lang-bn .addr-col-head-right{display:none!important;}" +
                 "body.lang-en .only-bn-field,body.lang-en .addr-col-head-left{display:none!important;}" +
@@ -4229,6 +4230,7 @@
             win.document.close();
         });
 
+        /* Official multi-line Excel/SpreadsheetML export matching the web sheet line-by-line without extra manual setup */
         document.getElementById("exportCsvBtn").addEventListener("click", function () {
             var table = document.getElementById("shareholderTable");
             if (!table) return;
@@ -4240,97 +4242,128 @@
                 }
             });
 
-            var rowsData = [headers];
-            var rowHeights = [{ hpt: 28 }];
-            var colWidths = headers.map(function (h) {
-                return { wch: Math.max(26, Math.min(56, h.length + 12)) };
+            var colWidthsPt = headers.map(function (h) {
+                if (h.indexOf("ঠিকানা") !== -1 || h.indexOf("Address") !== -1) return 260;
+                if (h.indexOf("তথ্য") !== -1 || h.indexOf("ফোলিও") !== -1) return 215;
+                if (h.indexOf("ক্রমিক") !== -1) return 85;
+                return 190;
             });
+
+            var rowsXml = [];
+
+            var headerCellsXml = headers.map(function (h, cIdx) {
+                return (
+                    '<Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' +
+                    escapeHtml(h) +
+                    '</Data></Cell>'
+                );
+            }).join("");
+            rowsXml.push('<Row ss:Height="28">' + headerCellsXml + '</Row>');
 
             table.querySelectorAll("tbody tr").forEach(function (tr) {
                 var cells = tr.querySelectorAll("td");
                 if (cells.length <= 1) return;
 
-                var rowArr = [];
-                var maxLinesInRow = 1;
+                var rowLinesPerCol = [];
+                var maxLines = 1;
 
                 for (var i = 0; i < cells.length - 1; i++) {
                     var cell = cells[i];
                     var lineRows = cell.querySelectorAll(".sheet-line-row");
-                    var textVal = "";
+                    var lines = [];
                     if (lineRows.length > 0) {
-                        var lines = [];
                         lineRows.forEach(function (lr) {
                             var cleanLine = lr.textContent.replace(/\s+/g, " ").trim();
                             if (cleanLine) lines.push(cleanLine);
                         });
-                        textVal = lines.join("\n");
                     } else {
-                        textVal = cell.textContent.replace(/\s+/g, " ").trim();
+                        var txt = cell.textContent.replace(/\s+/g, " ").trim();
+                        if (txt) lines.push(txt);
                     }
-                    rowArr.push(textVal);
+                    if (lines.length === 0) lines.push("-");
+                    rowLinesPerCol.push(lines);
 
-                    var splitLines = textVal.split("\n");
-                    var totalVisualLines = 0;
-                    var maxLineLen = 0;
-                    var targetWidthCh = colWidths[i] ? colWidths[i].wch : 36;
-
-                    splitLines.forEach(function (ln) {
-                        if (ln.length > maxLineLen) maxLineLen = ln.length;
-                        var wrappedCount = Math.max(1, Math.ceil(ln.length / Math.max(18, targetWidthCh - 4)));
-                        totalVisualLines += wrappedCount;
+                    var estLines = 0;
+                    var colWidthCh = Math.max(18, Math.floor((colWidthsPt[i] || 190) / 6.5));
+                    lines.forEach(function (ln) {
+                        estLines += Math.max(1, Math.ceil(ln.length / colWidthCh));
                     });
-
-                    if (totalVisualLines > maxLinesInRow) {
-                        maxLinesInRow = totalVisualLines;
-                    }
-
-                    if (colWidths[i] && maxLineLen + 6 > colWidths[i].wch) {
-                        colWidths[i].wch = Math.min(72, maxLineLen + 6);
-                    }
+                    if (estLines > maxLines) maxLines = estLines;
                 }
 
-                rowsData.push(rowArr);
-                rowHeights.push({ hpt: Math.max(24, maxLinesInRow * 18 + 8) });
+                var heightPt = Math.max(24, maxLines * 18 + 8);
+                var cellsXml = rowLinesPerCol.map(function (lines) {
+                    var joined = lines.join("\n");
+                    var xmlText = String(joined)
+                        .replace(/&/g, "&amp;")
+                        .replace(/</g, "&lt;")
+                        .replace(/>/g, "&gt;")
+                        .replace(/"/g, "&quot;")
+                        .replace(/\n/g, "&#10;");
+                    return '<Cell ss:StyleID="BodyWrapStyle"><Data ss:Type="String">' + xmlText + '</Data></Cell>';
+                }).join("");
+
+                rowsXml.push('<Row ss:Height="' + heightPt + '">' + cellsXml + '</Row>');
             });
 
-            if (typeof XLSX !== "undefined") {
-                var wb = XLSX.utils.book_new();
-                var ws = XLSX.utils.aoa_to_sheet(rowsData);
-                ws["!cols"] = colWidths;
-                ws["!rows"] = rowHeights;
+            var colsXml = colWidthsPt.map(function (wPt) {
+                return '<Column ss:AutoFitWidth="0" ss:Width="' + wPt + '"/>';
+            }).join("");
 
-                var range = XLSX.utils.decode_range(ws["!ref"]);
-                for (var r = range.s.r; r <= range.e.r; r++) {
-                    for (var c = range.s.c; c <= range.e.c; c++) {
-                        var addr = XLSX.utils.encode_cell({ r: r, c: c });
-                        if (!ws[addr]) continue;
-                        ws[addr].z = "@";
-                        if (!ws[addr].s) ws[addr].s = {};
-                        ws[addr].s.alignment = { wrapText: true, vertical: "top", horizontal: "left" };
-                        if (r === 0) {
-                            ws[addr].s.font = { bold: true, color: { rgb: "FFFFFF" } };
-                            ws[addr].s.fill = { fgColor: { rgb: "0F294A" } };
-                        }
-                    }
-                }
+            var workbookXml =
+                '<?xml version="1.0" encoding="UTF-8"?>' +
+                '<?mso-application progid="Excel.Sheet"?>' +
+                '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" ' +
+                'xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+                'xmlns:x="urn:schemas-microsoft-com:office:excel" ' +
+                'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
+                '<Styles>' +
+                    '<Style ss:ID="Default" ss:Name="Normal">' +
+                        '<Alignment ss:Vertical="Top" ss:WrapText="1"/>' +
+                        '<Font ss:FontName="Noto Sans Bengali" ss:Size="11" ss:Color="#0F172A"/>' +
+                    '</Style>' +
+                    '<Style ss:ID="HeaderStyle">' +
+                        '<Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>' +
+                        '<Font ss:FontName="Noto Sans Bengali" ss:Size="11.5" ss:Bold="1" ss:Color="#FFFFFF"/>' +
+                        '<Interior ss:Color="#0F294A" ss:Pattern="Solid"/>' +
+                        '<Borders>' +
+                            '<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
+                            '<Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
+                            '<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
+                            '<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
+                        '</Borders>' +
+                    '</Style>' +
+                    '<Style ss:ID="BodyWrapStyle">' +
+                        '<Alignment ss:Horizontal="Left" ss:Vertical="Top" ss:WrapText="1"/>' +
+                        '<Font ss:FontName="Noto Sans Bengali" ss:Size="11" ss:Color="#0F172A"/>' +
+                        '<Borders>' +
+                            '<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
+                            '<Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
+                            '<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
+                            '<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
+                        '</Borders>' +
+                    '</Style>' +
+                '</Styles>' +
+                '<Worksheet ss:Name="Shareholders">' +
+                    '<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">' +
+                        '<ProtectObjects>False</ProtectObjects>' +
+                        '<ProtectScenarios>False</ProtectScenarios>' +
+                        '<PageSetup><Layout x:Orientation="Landscape"/></PageSetup>' +
+                    '</WorksheetOptions>' +
+                    '<Table>' +
+                        colsXml +
+                        rowsXml.join("") +
+                    '</Table>' +
+                '</Worksheet>' +
+                '</Workbook>';
 
-                XLSX.utils.book_append_sheet(wb, ws, "Shareholders");
-                XLSX.writeFile(wb, "ELTRON_Shareholders_Sheet.xlsx");
-            } else {
-                var tsvLines = rowsData.map(function (r) {
-                    return r.map(function (val) {
-                        var s = String(val || "").replace(/"/g, '""');
-                        return '"' + s + '"';
-                    }).join("\t");
-                });
-                var blob = new Blob(["\uFEFF" + tsvLines.join("\r\n")], { type: "text/tab-separated-values;charset=utf-8;" });
-                var url = URL.createObjectURL(blob);
-                var a = document.createElement("a");
-                a.href = url;
-                a.download = "ELTRON_Shareholders_Sheet.xlsx";
-                a.click();
-                URL.revokeObjectURL(url);
-            }
+            var blob = new Blob(["\uFEFF" + workbookXml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "ELTRON_Shareholders_Sheet.xls";
+            a.click();
+            URL.revokeObjectURL(url);
         });
 
         function setActiveNavTab(btnId) {
