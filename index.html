@@ -3095,6 +3095,14 @@
             applyRealtimeRecordsList(getLocalRecords());
             if (!useRealtimeDb || !rtdb) return;
 
+            rtdb.ref(RTDB_COUNTER_PATH).on("value", function (seqSnap) {
+                var seqVal = Number(seqSnap.val() || 0);
+                var localCount = getLocalRecords().length;
+                var nextSeq = Math.max(seqVal, localCount) + 1;
+                var formNoEl = document.getElementById("formNo");
+                if (formNoEl) formNoEl.value = formatFormNoBn(nextSeq);
+            });
+
             rtdb.ref(RTDB_RECORDS_PATH).on("value", function (snap) {
                 var val = snap.val();
                 var arr = [];
@@ -3633,29 +3641,15 @@
             applyRealtimeRecordsList(nextList);
 
             if (useRealtimeDb && rtdb) {
-                if (updatedRecord.rtdbKey) {
-                    rtdb.ref(RTDB_RECORDS_PATH + "/" + updatedRecord.rtdbKey).set(updatedRecord).then(function () {
+                var targetKey = updatedRecord.rtdbKey || (targetNum ? ("form_" + targetNum) : "");
+                if (targetKey) {
+                    rtdb.ref(RTDB_RECORDS_PATH + "/" + targetKey).set(updatedRecord).then(function () {
                         if (callback) callback(true);
                     }).catch(function () {
                         if (callback) callback(true);
                     });
                 } else {
-                    rtdb.ref(RTDB_RECORDS_PATH).once("value").then(function (snap) {
-                        var val = snap.val();
-                        if (val && typeof val === "object") {
-                            Object.keys(val).forEach(function (k) {
-                                var d = val[k];
-                                var dNum = parseInt(toEn(d && d.formNo || ""), 10) || Number(d && d.serialOrder) || 0;
-                                if (targetNum && dNum === targetNum) {
-                                    updatedRecord.rtdbKey = k;
-                                    rtdb.ref(RTDB_RECORDS_PATH + "/" + k).set(updatedRecord);
-                                }
-                            });
-                        }
-                        if (callback) callback(true);
-                    }).catch(function () {
-                        if (callback) callback(true);
-                    });
+                    if (callback) callback(true);
                 }
             } else {
                 if (callback) callback(true);
@@ -3764,7 +3758,7 @@
             win.document.close();
         });
 
-        function allocateNextFormNoAndSaveToRtdb(record, onComplete) {
+        function allocateNextFormNoAndSaveToRtdb(record, onComplete, onError) {
             var localList = getLocalRecords();
             var nowIso = new Date().toISOString();
             record.submittedAt = nowIso;
@@ -3772,40 +3766,31 @@
 
             if (useRealtimeDb && rtdb) {
                 var counterRef = rtdb.ref(RTDB_COUNTER_PATH);
-                var recordsRef = rtdb.ref(RTDB_RECORDS_PATH);
-                var newRef = recordsRef.push();
 
                 counterRef.transaction(function (currentSeq) {
-                    var base = Number(currentSeq || localList.length || 0);
+                    var base = Number(currentSeq || 0);
                     return base + 1;
                 }, function (error, committed, snapshot) {
                     if (error || !committed || !snapshot) {
-                        var fbSeq = localList.length + 1;
-                        var fbNo = formatFormNoBn(fbSeq);
-                        record.formNo = fbNo;
-                        record.serialOrder = fbSeq;
-                        record.rtdbKey = newRef.key || ("local_" + Date.now());
-                        localList.push(record);
-                        saveLocalRecords(localList);
-                        onComplete(fbNo);
+                        if (onError) onError("সিরিয়াল নাম্বার তৈরি করতে সমস্যা হয়েছে: " + (error ? error.message : "Network/Rule error"));
                         return;
                     }
 
                     var assignedSeq = Number(snapshot.val() || (localList.length + 1));
                     var assignedFormNo = formatFormNoBn(assignedSeq);
+                    var formKey = "form_" + assignedSeq;
+
                     record.formNo = assignedFormNo;
                     record.serialOrder = assignedSeq;
-                    record.rtdbKey = newRef.key;
+                    record.rtdbKey = formKey;
                     record.updatedAtRealtime = nowIso;
 
-                    newRef.set(record).then(function () {
+                    rtdb.ref(RTDB_RECORDS_PATH + "/" + formKey).set(record).then(function () {
                         localList.push(record);
                         saveLocalRecords(localList);
                         onComplete(assignedFormNo);
-                    }).catch(function () {
-                        localList.push(record);
-                        saveLocalRecords(localList);
-                        onComplete(assignedFormNo);
+                    }).catch(function (err) {
+                        if (onError) onError("ডাটাবেসে ফরম সেভ হয়নি (" + formKey + "): " + (err && err.message ? err.message : "Permission Denied বা নেটওয়ার্ক সমস্যা"));
                     });
                 });
             } else {
@@ -3854,33 +3839,15 @@
             }
 
             if (useRealtimeDb && rtdb) {
-                rtdb.ref(RTDB_RECORDS_PATH).once("value").then(function (snap) {
-                    var val = snap.val();
-                    var cloudMatched = false;
-                    var updates = {};
-                    if (val && typeof val === "object") {
-                        Object.keys(val).forEach(function (key) {
-                            var d = val[key];
-                            if (!d) return;
-                            var dNum = parseInt(toEn(d.formNo || ""), 10) || Number(d.serialOrder) || 0;
-                            if (dNum === targetNum) {
-                                cloudMatched = true;
-                                if (newShNo !== "") updates[key + "/shareholderNo"] = cleanSh;
-                                if (newFolioNo !== "") updates[key + "/rjscFolioNo"] = cleanFolio;
-                            }
-                        });
-                    }
-                    if (cloudMatched) {
-                        rtdb.ref(RTDB_RECORDS_PATH).update(updates).then(function () {
-                            if (callback) callback(true, "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য Realtime Database ও সিটে আপডেট হয়েছে।");
-                        }).catch(function () {
-                            if (callback) callback(matched, matched ? "লোকাল ডাটা আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
-                        });
-                    } else {
-                        if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
-                    }
+                var formKey = "form_" + targetNum;
+                var patchData = {};
+                if (newShNo !== "") patchData.shareholderNo = cleanSh;
+                if (newFolioNo !== "") patchData.rjscFolioNo = cleanFolio;
+
+                rtdb.ref(RTDB_RECORDS_PATH + "/" + formKey).update(patchData).then(function () {
+                    if (callback) callback(true, "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য Realtime Database ও সিটে আপডেট হয়েছে।");
                 }).catch(function () {
-                    if (callback) callback(matched, matched ? "তথ্য আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
+                    if (callback) callback(matched, matched ? "লোকাল ডাটা আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
                 });
             } else {
                 if (callback) callback(matched, matched ? "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য ইম্পোর্ট ও আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
@@ -4198,6 +4165,10 @@
                 submitBtn.disabled = false;
                 submitBtn.innerText = "Submit";
                 switchToPage("entry-view");
+            }, function (errMsg) {
+                alert("দুঃখিত! " + errMsg);
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit";
             });
         });
 
@@ -4466,7 +4437,7 @@
                     '<fills count="3">' +
                     '<fill><patternFill patternType="none"/></fill>' +
                     '<fill><patternFill patternType="gray125"/></fill>' +
-                    '<fill><patternFill patternType="solid"><fgColor rgb="FF0F294A"/><bgColor indexed="64"/></patternFill></fill>' +
+                    '<fill><patternFill patternType="solid"><fgColor rgb="FF0F294A"/><bgColor indexed="64"/></fill></fill>' +
                     '</fills>' +
                     '<borders count="2">' +
                     '<border><left/><right/><top/><bottom/><diagonal/></border>' +
@@ -4488,7 +4459,7 @@
 
                 var contentTypesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
                     '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
-                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.relationships+xml"/>' +
                     '<Default Extension="xml" ContentType="application/xml"/>' +
                     '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
                     '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
