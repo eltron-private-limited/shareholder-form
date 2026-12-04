@@ -4197,7 +4197,7 @@
             win.document.close();
         });
 
-        /* Pure OpenXML (.xlsx ZIP) generator with wrapText="1", line breaks (&#10;), column widths & row heights */
+        /* Error-free OpenXML (.xlsx ZIP) generator with stacked lines (&#10;) & wrapText="1" inside each cell */
         (function () {
             var crcTable = (function () {
                 var c, table = [];
@@ -4315,7 +4315,7 @@
                 });
             }
 
-            function xmlEscapeWithNewlines(str) {
+            function xmlEscapeStackedLines(str) {
                 return String(str || "")
                     .replace(/&/g, "&amp;")
                     .replace(/</g, "&lt;")
@@ -4347,16 +4347,14 @@
                 });
 
                 var colWidths = headers.map(function (h) {
-                    if (h.indexOf("ঠিকানা") !== -1 || h.indexOf("Address") !== -1) return 54;
-                    if (h.indexOf("তথ্য") !== -1 || h.indexOf("ফোলিও") !== -1) return 44;
-                    if (h.indexOf("ক্রমিক") !== -1) return 14;
-                    return 38;
+                    if (h.indexOf("ঠিকানা") !== -1 || h.indexOf("Address") !== -1) return 56;
+                    if (h.indexOf("তথ্য") !== -1 || h.indexOf("ফোলিও") !== -1) return 46;
+                    if (h.indexOf("ক্রমিক") !== -1) return 15;
+                    return 40;
                 });
 
-                var rowsData = [];
+                var rowsData = [headers];
                 var rowHeights = [30];
-
-                rowsData.push(headers);
 
                 table.querySelectorAll("tbody tr").forEach(function (tr) {
                     var cells = tr.querySelectorAll("td");
@@ -4383,13 +4381,13 @@
                         if (lines.length === 0) lines.push("-");
                         rowVals.push(lines.join("\n"));
 
-                        var usableWidth = Math.max(12, (colWidths[i] || 38) - 4);
-                        var wrappedCount = 0;
+                        var usableWidth = Math.max(12, (colWidths[i] || 40) - 4);
+                        var totalLinesInCell = 0;
                         lines.forEach(function (ln) {
-                            wrappedCount += Math.max(1, Math.ceil(ln.length / usableWidth));
+                            totalLinesInCell += Math.max(1, Math.ceil(ln.length / usableWidth));
                         });
-                        if (wrappedCount > maxLineCount) {
-                            maxLineCount = wrappedCount;
+                        if (totalLinesInCell > maxLineCount) {
+                            maxLineCount = totalLinesInCell;
                         }
                     }
 
@@ -4413,7 +4411,7 @@
 
                     var cellsXml = rArr.map(function (val, cIdx) {
                         var ref = colLetter(cIdx) + rNum;
-                        return '<c r="' + ref + '" s="' + styleId + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEscapeWithNewlines(val) + '</t></is></c>';
+                        return '<c r="' + ref + '" s="' + styleId + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEscapeStackedLines(val) + '</t></is></c>';
                     }).join("");
 
                     return '<row r="' + rNum + '" ht="' + ht + '" customHeight="1">' + cellsXml + '</row>';
@@ -4463,7 +4461,7 @@
                     '<Default Extension="xml" ContentType="application/xml"/>' +
                     '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
                     '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
-                    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+                    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.styles+xml"/>' +
                     '</Types>';
 
                 var rootRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
