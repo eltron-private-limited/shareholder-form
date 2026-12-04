@@ -979,53 +979,38 @@
         #shareholderTable {
             width: 100%;
             border-collapse: collapse;
-            font-size: 14.5px;
+            font-size: 15px;
             white-space: nowrap;
         }
 
         #shareholderTable td.stacked-cell {
             white-space: normal;
-            min-width: 245px;
-            max-width: 325px;
-            line-height: 1.54;
-            padding: 8px 11px;
+            min-width: 255px;
+            max-width: 360px;
+            line-height: 1.58;
+            padding: 8px 12px;
         }
 
         #shareholderTable td.address-wide-cell {
             white-space: normal;
-            min-width: 315px;
-            max-width: 385px;
-            line-height: 1.52;
-            padding: 8px 11px;
+            min-width: 460px;
+            max-width: 640px;
+            line-height: 1.55;
+            padding: 8px 14px;
         }
 
         #shareholderTable td.contact-wide-cell {
             white-space: nowrap;
-            min-width: 310px;
-            line-height: 1.58;
-            padding: 8px 12px;
+            min-width: 325px;
+            line-height: 1.62;
+            padding: 8px 14px;
         }
 
         #shareholderTable td.code-folio-cell {
             white-space: nowrap;
-            min-width: 270px;
-            line-height: 1.58;
-            padding: 8px 12px;
-        }
-
-        #shareholderTable td.doc-cell {
-            white-space: normal;
-            min-width: 190px;
-            max-width: 235px;
-            line-height: 1.5;
-            padding: 7px 9px;
-        }
-
-        .doc-multi-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 5px;
-            align-items: center;
+            min-width: 280px;
+            line-height: 1.62;
+            padding: 8px 13px;
         }
 
         .sheet-line-row {
@@ -1045,12 +1030,6 @@
         .sheet-line-label {
             font-weight: 700;
             color: var(--primary);
-            white-space: nowrap;
-        }
-
-        .sheet-pair-inline {
-            display: inline-block;
-            white-space: nowrap;
         }
 
         .ward-keep-together {
@@ -1070,7 +1049,7 @@
             background: var(--primary);
             color: #fff;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 14.5px;
             vertical-align: middle;
         }
 
@@ -1078,17 +1057,30 @@
             background: #f8fafc;
         }
 
+        #shareholderTable td.doc-cell {
+            white-space: normal;
+            min-width: 215px;
+        }
+
+        .doc-links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(88px, 1fr));
+            gap: 4px 5px;
+        }
+
         .doc-link {
             display: inline-block;
-            padding: 2px 7px;
+            padding: 3px 7px;
             background: #e0f2fe;
             color: #0369a1;
             border-radius: 3px;
             font-weight: 700;
+            margin: 0;
             font-size: 12.5px;
             cursor: pointer;
             border: 1px solid #bae6fd;
             text-decoration: none;
+            text-align: center;
             white-space: nowrap;
         }
 
@@ -1242,19 +1234,18 @@
 
         @page {
             size: auto portrait;
-            margin: 2.5mm 2.5mm 2.5mm 2.5mm;
+            margin: 3mm 3mm 3mm 3mm;
         }
 
         @media print {
             html, body {
                 width: 100% !important;
-                height: 100% !important;
                 background: #fff !important;
                 color: #000000 !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                font-size: 9.8px !important;
-                line-height: 1.12 !important;
+                font-size: 10.5px !important;
+                line-height: 1.2 !important;
             }
             .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print, #completed-view {
                 display: none !important;
@@ -1272,13 +1263,12 @@
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 width: 100% !important;
-                height: calc(100vh - 1mm) !important;
-                min-height: calc(100vh - 1mm) !important;
-                max-height: calc(100vh - 1mm) !important;
-                overflow: hidden !important;
+                min-height: 0 !important;
+                height: auto !important;
+                overflow: visible !important;
                 box-shadow: none !important;
                 border: none !important;
-                padding: 1.5mm 2mm 1mm 2mm !important;
+                padding: 2mm 2mm 1mm 2mm !important;
                 margin: 0 !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
@@ -1293,78 +1283,63 @@
                 margin: 0 !important;
             }
 
-            #shareApplicationForm,
             .print-style-form-wrap {
-                flex: 1 1 auto !important;
+                flex: 0 1 auto !important;
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
-                height: 100% !important;
                 min-height: 0 !important;
             }
 
             .form-top-header {
                 margin-top: 0 !important;
-                margin-bottom: 1.5px !important;
+                margin-bottom: 2.5px !important;
                 padding-top: 0 !important;
                 padding-bottom: 1px !important;
-                align-items: center !important;
             }
             .header-side-spacer {
-                width: 106px !important;
+                width: 124px !important;
             }
             .header-center {
-                padding-top: 1px !important;
+                padding-top: 2px !important;
             }
             .company-name {
                 display: inline-block !important;
-                font-size: 15.5px !important;
+                font-size: 17px !important;
                 color: #000000 !important;
-                border-bottom: 1.6px solid #000000 !important;
+                border-bottom: 2px solid #000000 !important;
             }
             .photo-slot {
-                width: 48px !important;
-                height: 58px !important;
-                font-size: 8.5px !important;
+                width: 56px !important;
+                height: 68px !important;
                 border-color: #000000 !important;
             }
             .num-serial-line, .share-calc-strip {
-                padding: 2px 6px !important;
-                margin-bottom: 2px !important;
+                padding: 2.5px 6px !important;
+                margin-bottom: 3px !important;
                 border-color: #000000 !important;
             }
-            .form-no-auto, .sh-number-auto-display, .lot-box-inner, .calc-box input.auto-field {
-                min-height: 19px !important;
-                padding: 1px 5px !important;
-                font-size: 9.8px !important;
-            }
             .section-title {
-                font-size: 10.2px !important;
-                padding: 1.5px 7px !important;
-                margin: 2px 0 1.5px 0 !important;
+                font-size: 11px !important;
+                padding: 2.5px 7px !important;
+                margin: 3px 0 2.5px 0 !important;
                 background: #0f294a !important;
                 color: #ffffff !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
             .address-sub-box {
-                padding: 2.5px 6px !important;
-                margin-bottom: 2px !important;
+                padding: 3px 6px !important;
+                margin-bottom: 3px !important;
                 border-color: #334155 !important;
             }
             .address-dual-header {
-                padding-bottom: 1px !important;
-                margin-bottom: 1.5px !important;
-                font-size: 9.8px !important;
+                padding-bottom: 1.5px !important;
+                margin-bottom: 2.5px !important;
             }
             .two-col-rows {
-                gap: 2px 6px !important;
-                margin-bottom: 1px !important;
-            }
-            .inline-field label,
-            .psf-field-label {
-                flex: 0 0 98px !important;
-                padding-top: 1px !important;
+                gap: 2.5px 7px !important;
+                margin-bottom: 1.5px !important;
             }
             .inline-field label,
             .inline-field input,
@@ -1373,8 +1348,8 @@
             .psf-field-box,
             .psf-calc-box,
             .agreement-box {
-                font-size: 9.7px !important;
-                line-height: 1.12 !important;
+                font-size: 10.5px !important;
+                line-height: 1.18 !important;
                 color: #000000 !important;
                 font-weight: 600 !important;
             }
@@ -1382,40 +1357,38 @@
             .inline-field textarea,
             .psf-field-box,
             .psf-calc-box {
-                padding: 1.2px 5px !important;
-                min-height: 16px !important;
+                padding: 1.8px 5px !important;
+                min-height: 18px !important;
                 border: 1px solid #334155 !important;
                 border-radius: 3px !important;
                 background: #fff !important;
             }
-            .inline-field textarea,
             .psf-field-box.multiline {
-                min-height: 20px !important;
+                min-height: 24px !important;
             }
             .agreement-box {
-                padding: 2.5px 6px !important;
-                margin-top: 2px !important;
+                padding: 3px 7px !important;
+                margin-top: 3.5px !important;
                 border-color: #334155 !important;
             }
             .signature-row {
-                margin-top: 4px !important;
+                margin-top: 7px !important;
                 margin-bottom: 0 !important;
-                padding-bottom: 0.5mm !important;
+                padding-bottom: 0 !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
             .sig-img-wrap {
-                height: 24px !important;
+                height: 28px !important;
             }
             .sig-img-wrap img {
-                max-height: 22px !important;
-                max-width: 130px !important;
+                max-height: 26px !important;
+                max-width: 140px !important;
             }
             .sig-line-label {
-                font-size: 9.8px !important;
+                font-size: 10.5px !important;
                 border-top: 1.2px solid #000000 !important;
                 color: #000000 !important;
-                padding-top: 1px !important;
             }
         }
     </style>
@@ -1883,7 +1856,7 @@
                 <h2 style="color: var(--primary);">ELTRON PRIVATE LIMITED - শেয়ারহোল্ডার সিট</h2>
                 <p style="font-size: 13.5px; color: #64748b;">এখানে শেয়ারহোল্ডার নাম্বার ও আরজেএসসি ফোলিও নাম্বার ইম্পোর্ট/বসালে সিট ও ফরম উভয় জায়গায় আপডেট হবে</p>
             </div>
-            <button type="button" class="btn-print" id="exportCsvBtn">Excel (CSV) ডাউনলোড</button>
+            <button type="button" class="btn-print" id="exportCsvBtn">Excel ডাউনলোড</button>
         </div>
 
         <div class="admin-tools-card no-print">
@@ -2638,26 +2611,37 @@
             return splitLegacyAddressParts(resolveNomAddrEn(item));
         }
 
-        function buildInlineTagValue(tag, val) {
-            return '<span class="sheet-pair-inline"><span class="sheet-line-label">' + escapeHtml(tag) + ':</span> ' + formatWardTogetherHtml(val || "-") + '</span>';
-        }
-
-        function renderAddressCellBnHtml(item, type) {
+        function composeDetailedAddressBn(item, type) {
             var a = getAddressFieldsBn(item, type);
-            return (
-                '<span class="sheet-line-row">' + buildInlineTagValue("বিভাগ", a.div) + ' | ' + buildInlineTagValue("জেলা", a.dist) + '</span>' +
-                '<span class="sheet-line-row"><span class="sheet-line-label">উপজেলা / সিটি কর্পোরেশন:</span> ' + formatWardTogetherHtml(a.upz) + '</span>' +
-                '<span class="sheet-line-row"><span class="sheet-line-label">বিস্তারিত ঠিকানা:</span> ' + formatWardTogetherHtml(a.det) + '</span>'
-            );
+            return [
+                "বিভাগ: " + a.div + " | জেলা: " + a.dist,
+                "উপজেলা / সিটি কর্পোরেশন: " + a.upz,
+                "বিস্তারিত ঠিকানা: " + a.det
+            ];
         }
 
-        function renderAddressCellEnHtml(item, type) {
+        function composeDetailedAddressEn(item, type) {
             var a = getAddressFieldsEn(item, type);
-            return (
-                '<span class="sheet-line-row">' + buildInlineTagValue("Division", a.div) + ' | ' + buildInlineTagValue("District", a.dist) + '</span>' +
-                '<span class="sheet-line-row"><span class="sheet-line-label">Upazila / City Corp.:</span> ' + formatWardTogetherHtml(a.upz) + '</span>' +
-                '<span class="sheet-line-row"><span class="sheet-line-label">Detail Address:</span> ' + formatWardTogetherHtml(a.det) + '</span>'
-            );
+            return [
+                "Division: " + a.div + " | District: " + a.dist,
+                "Upazila / City Corp.: " + a.upz,
+                "Detail Address: " + a.det
+            ];
+        }
+
+        function renderStackedLinesHtml(linesArr) {
+            var clean = (linesArr || []).filter(function (ln) { return ln && String(ln).trim() !== ""; });
+            if (clean.length === 0) return "-";
+            return clean.map(function (ln) {
+                var str = String(ln);
+                var idx = str.indexOf(":");
+                if (idx !== -1) {
+                    var k = str.slice(0, idx + 1);
+                    var val = str.slice(idx + 1).trim();
+                    return '<span class="sheet-line-row"><span class="sheet-line-label">' + escapeHtml(k) + '</span> ' + formatWardTogetherHtml(val || "-") + '</span>';
+                }
+                return '<span class="sheet-line-row">' + formatWardTogetherHtml(str) + '</span>';
+            }).join("");
         }
 
         var permPairs = [
@@ -3185,10 +3169,10 @@
                 ? '<img src="' + item.docs.nomPhotoImg + '" style="display:block;width:100%;height:100%;object-fit:cover;">'
                 : '<span>Nominee Photo</span>';
             var appSig = (item.docs && item.docs.appSigImg)
-                ? '<img src="' + item.docs.appSigImg + '" style="display:block;max-height:22px;max-width:130px;object-fit:contain;">'
+                ? '<img src="' + item.docs.appSigImg + '" style="display:block;max-height:32px;max-width:145px;object-fit:contain;">'
                 : '';
             var nomSig = (item.docs && item.docs.nomSigImg)
-                ? '<img src="' + item.docs.nomSigImg + '" style="display:block;max-height:22px;max-width:130px;object-fit:contain;">'
+                ? '<img src="' + item.docs.nomSigImg + '" style="display:block;max-height:32px;max-width:145px;object-fit:contain;">'
                 : '';
 
             var presBn = getAddressFieldsBn(item, "pres");
@@ -3688,37 +3672,37 @@
                 "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>ELTRON_Form_" + escapeHtml(toBn(item.formNo)) + "</title>" +
                 "<link href='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap' rel='stylesheet'>" +
                 "<style>" +
-                "@page{size:" + sz + " portrait;margin:2.5mm 2.5mm 2.5mm 2.5mm;}" +
+                "@page{size:" + sz + " portrait;margin:3mm 3mm 3mm 3mm;}" +
                 "*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Bengali','Inter',sans-serif;}" +
-                "html,body{width:100%;height:100%;background:#fff;color:#000000;font-size:9.7px;line-height:1.12;padding:1.5mm 2mm 1mm 2mm;overflow:hidden;}" +
-                ".print-style-form-wrap{display:flex;flex-direction:column;justify-content:space-between;height:calc(100vh - 3.5mm);min-height:calc(100vh - 3.5mm);max-height:calc(100vh - 3.5mm);page-break-inside:avoid;break-inside:avoid;}" +
-                ".form-top-header{display:flex;justify-content:space-between;align-items:center;padding-top:0;margin-bottom:1.5px;gap:8px;}" +
-                ".header-side-spacer{width:106px;flex-shrink:0;}" +
-                ".header-center{flex:1;text-align:center;padding-top:1px;}" +
-                ".company-name{display:inline-block;font-size:15.5px;font-weight:700;color:#000000;border-bottom:1.6px solid #000000;padding-bottom:1px;}" +
+                "html,body{background:#fff;color:#000000;font-size:10.5px;line-height:1.2;padding:1.5mm 2mm 1mm 2mm;}" +
+                ".print-style-form-wrap{display:flex;flex-direction:column;justify-content:space-between;min-height:0;page-break-inside:avoid;break-inside:avoid;}" +
+                ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;padding-top:0;margin-bottom:2.5px;gap:8px;}" +
+                ".header-side-spacer{width:124px;flex-shrink:0;}" +
+                ".header-center{flex:1;text-align:center;padding-top:2px;}" +
+                ".company-name{display:inline-block;font-size:17px;font-weight:700;color:#000000;border-bottom:2px solid #000000;padding-bottom:1px;}" +
                 ".header-photos-box{display:flex;gap:6px;flex-shrink:0;}" +
-                ".photo-slot{width:48px;height:58px;border:1.5px solid #000000;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:700;overflow:hidden;text-align:center;}" +
-                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.5px solid #000000;padding:2px 6px;border-radius:4px;margin-bottom:2px;gap:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
+                ".photo-slot{width:56px;height:68px;border:1.5px solid #000000;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;overflow:hidden;text-align:center;}" +
+                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.5px solid #000000;padding:2.5px 6px;border-radius:4px;margin-bottom:3px;gap:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
                 ".inline-num-group{display:flex;align-items:center;gap:5px;}" +
                 ".inline-num-group label{font-weight:700;color:#000000;white-space:nowrap;}" +
-                ".form-no-auto,.sh-number-auto-display{padding:1px 5px;font-weight:700;background:#e2e8f0;border:1px solid #334155;border-radius:3px;color:#000000;min-width:54px;text-align:center;}" +
-                ".share-calc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f8fafc;border:1.5px solid #000000;padding:2px 6px;border-radius:4px;margin-bottom:2px;}" +
-                ".psf-calc-box{background:#fff;border:1px solid #334155;border-radius:3px;padding:1.2px 5px;font-weight:700;color:#000000;}" +
-                ".section-title{background:#0f294a;color:#ffffff;padding:1.5px 7px;font-size:10.2px;font-weight:700;border-radius:3px;margin:2px 0 1.5px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
-                ".address-sub-box{border:1px solid #334155;background:#f8fafc;border-radius:4px;padding:2.5px 6px;margin-bottom:2px;}" +
-                ".address-dual-header{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 6px;border-bottom:1px solid #334155;padding-bottom:1px;margin-bottom:1.5px;font-weight:700;color:#000000;}" +
+                ".form-no-auto,.sh-number-auto-display{padding:2px 5px;font-weight:700;background:#e2e8f0;border:1px solid #334155;border-radius:3px;color:#000000;min-width:54px;text-align:center;}" +
+                ".share-calc-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f8fafc;border:1.5px solid #000000;padding:2.5px 6px;border-radius:4px;margin-bottom:3px;}" +
+                ".psf-calc-box{background:#fff;border:1px solid #334155;border-radius:3px;padding:1.8px 5px;font-weight:700;color:#000000;}" +
+                ".section-title{background:#0f294a;color:#ffffff;padding:2.5px 7px;font-size:11px;font-weight:700;border-radius:3px;margin:3px 0 2.5px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
+                ".address-sub-box{border:1px solid #334155;background:#f8fafc;border-radius:4px;padding:3px 6px;margin-bottom:3px;}" +
+                ".address-dual-header{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 8px;border-bottom:1px solid #334155;padding-bottom:1.5px;margin-bottom:2.5px;font-weight:700;color:#000000;}" +
                 ".addr-col-head-right{padding-left:29%;}" +
-                ".two-col-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 6px;margin-bottom:1px;}" +
+                ".two-col-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5px 7px;margin-bottom:1.5px;}" +
                 ".psf-field-row{display:flex;align-items:flex-start;gap:5px;min-width:0;}" +
-                ".psf-field-label{font-weight:700;flex:0 0 98px;padding-top:1px;white-space:nowrap;color:#000000;}" +
-                ".psf-field-box{flex:1;padding:1.2px 5px;border:1px solid #334155;border-radius:3px;background:#fff;min-height:16px;white-space:pre-wrap;color:#000000;font-weight:600;}" +
-                ".psf-field-box.multiline{min-height:20px;}" +
-                ".agreement-box{background:#fffbeb;border:1px solid #334155;padding:2.5px 6px;border-radius:3px;font-weight:700;margin-top:2px;color:#000000;}" +
-                ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px;padding-bottom:0.5mm;page-break-inside:avoid;break-inside:avoid;}" +
-                ".sig-item{display:flex;flex-direction:column;align-items:center;min-width:130px;}" +
-                ".sig-img-wrap{height:24px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
-                ".sig-img-wrap img{max-height:22px;max-width:130px;object-fit:contain;}" +
-                ".sig-line-label{border-top:1.2px solid #000000;padding:1px 8px 0 8px;font-weight:700;white-space:nowrap;color:#000000;font-size:9.8px;}" +
+                ".psf-field-label{font-weight:700;flex:0 0 106px;padding-top:2px;white-space:nowrap;color:#000000;}" +
+                ".psf-field-box{flex:1;padding:1.8px 5px;border:1px solid #334155;border-radius:3px;background:#fff;min-height:18px;white-space:pre-wrap;color:#000000;font-weight:600;}" +
+                ".psf-field-box.multiline{min-height:24px;}" +
+                ".agreement-box{background:#fffbeb;border:1px solid #334155;padding:3px 7px;border-radius:3px;font-weight:700;margin-top:3.5px;color:#000000;}" +
+                ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:7px;padding-bottom:0;page-break-inside:avoid;break-inside:avoid;}" +
+                ".sig-item{display:flex;flex-direction:column;align-items:center;min-width:140px;}" +
+                ".sig-img-wrap{height:28px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
+                ".sig-img-wrap img{max-height:26px;max-width:140px;object-fit:contain;}" +
+                ".sig-line-label{border-top:1.2px solid #000000;padding:2px 8px 0 8px;font-weight:700;white-space:nowrap;color:#000000;}" +
                 "body.lang-bn .only-en-field,body.lang-bn .addr-col-head-right{display:none!important;}" +
                 "body.lang-en .only-bn-field,body.lang-en .addr-col-head-left{display:none!important;}" +
                 "body.lang-bn .two-col-rows,body.lang-en .two-col-rows,body.lang-bn .address-dual-header,body.lang-en .address-dual-header{grid-template-columns:1fr!important;}" +
@@ -3925,24 +3909,6 @@
             window.scrollTo({ top: 0, behavior: "instant" });
         }
 
-        function extractCellMultilineText(td) {
-            if (!td) return "";
-            var lineRows = td.querySelectorAll(".sheet-line-row");
-            if (lineRows && lineRows.length > 0) {
-                var lines = [];
-                lineRows.forEach(function (row) {
-                    var txt = row.innerText.replace(/\s+/g, " ").trim();
-                    if (txt) lines.push(txt);
-                });
-                return lines.join("\n");
-            }
-            return td.innerText
-                .split("\n")
-                .map(function (s) { return s.trim(); })
-                .filter(Boolean)
-                .join("\n");
-        }
-
         function drawSheetRows(list) {
             var sorted = getSortedRecords(list);
             var tbody = document.getElementById("sheetBody");
@@ -4017,18 +3983,21 @@
                     '<td class="stacked-cell">' + appNamesBnHtml + "</td>" +
                     '<td class="stacked-cell">' + appNamesEnHtml + "</td>" +
                     '<td class="contact-wide-cell">' + appContactHtml + "</td>" +
-                    '<td class="address-wide-cell">' + renderAddressCellBnHtml(item, "pres") + "</td>" +
-                    '<td class="address-wide-cell">' + renderAddressCellEnHtml(item, "pres") + "</td>" +
-                    '<td class="address-wide-cell">' + renderAddressCellBnHtml(item, "perm") + "</td>" +
-                    '<td class="address-wide-cell">' + renderAddressCellEnHtml(item, "perm") + "</td>" +
+                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "pres")) + "</td>" +
+                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "pres")) + "</td>" +
+                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "perm")) + "</td>" +
+                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "perm")) + "</td>" +
                     '<td class="stacked-cell">' + nomNamesBnHtml + "</td>" +
                     '<td class="stacked-cell">' + nomNamesEnHtml + "</td>" +
                     '<td class="contact-wide-cell">' + nomContactHtml + "</td>" +
-                    '<td class="address-wide-cell">' + renderAddressCellBnHtml(item, "nom") + "</td>" +
-                    '<td class="address-wide-cell">' + renderAddressCellEnHtml(item, "nom") + "</td>" +
-                    '<td class="doc-cell"><div class="doc-multi-grid"></div></td>';
+                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressBn(item, "nom")) + "</td>" +
+                    '<td class="address-wide-cell">' + renderStackedLinesHtml(composeDetailedAddressEn(item, "nom")) + "</td>" +
+                    '<td class="doc-cell"></td>';
 
-                var docGrid = tr.querySelector(".doc-multi-grid");
+                var docCell = tr.querySelector(".doc-cell");
+                var docGrid = document.createElement("div");
+                docGrid.className = "doc-links-grid";
+
                 var imgDocDefs = [
                     { label: "ছবি", key: "appPhotoImg", title: "আবেদনকারীর ছবি - ফরম " + toBn(item.formNo) },
                     { label: "NID", key: "appNidImg", title: "Applicant NID - ফরম " + toBn(item.formNo) },
@@ -4038,10 +4007,10 @@
                     { label: "নমিনি স্বাক্ষর", key: "nomSigImg", title: "নমিনির স্বাক্ষর - ফরম " + toBn(item.formNo) }
                 ];
 
-                var docLabelsForCsv = [];
+                var hasDoc = false;
                 imgDocDefs.forEach(function (d) {
                     if (item.docs && item.docs[d.key]) {
-                        docLabelsForCsv.push(d.label);
+                        hasDoc = true;
                         var btn = document.createElement("span");
                         btn.className = "doc-link";
                         btn.innerText = d.label;
@@ -4053,7 +4022,7 @@
                 });
 
                 if (item.docs && item.docs.appTinPdfData) {
-                    docLabelsForCsv.push("TIN PDF");
+                    hasDoc = true;
                     var tinA = document.createElement("a");
                     tinA.className = "doc-link";
                     tinA.href = item.docs.appTinPdfData;
@@ -4063,7 +4032,7 @@
                 }
 
                 if (item.docs && item.docs.appReturnPdfData) {
-                    docLabelsForCsv.push("Return PDF");
+                    hasDoc = true;
                     var retA = document.createElement("a");
                     retA.className = "doc-link";
                     retA.href = item.docs.appReturnPdfData;
@@ -4072,10 +4041,11 @@
                     docGrid.appendChild(retA);
                 }
 
-                if (docLabelsForCsv.length === 0) {
-                    docGrid.innerText = "-";
+                if (hasDoc) {
+                    docCell.appendChild(docGrid);
+                } else {
+                    docCell.innerText = "-";
                 }
-                tr.setAttribute("data-csv-docs", docLabelsForCsv.length ? docLabelsForCsv.join("\n") : "-");
                 tbody.appendChild(tr);
             });
         }
@@ -4257,29 +4227,60 @@
         });
 
         document.getElementById("exportCsvBtn").addEventListener("click", function () {
-            var allRows = document.querySelectorAll("#shareholderTable tr");
-            var lines = [];
-            allRows.forEach(function (tr, rIdx) {
+            var table = document.getElementById("shareholderTable");
+            var clonedTable = table.cloneNode(true);
+            var rows = clonedTable.querySelectorAll("tr");
+
+            rows.forEach(function (tr, rIdx) {
                 var cells = tr.querySelectorAll("th, td");
-                var rowArr = [];
-                cells.forEach(function (cell, cIdx) {
-                    var txt = "";
-                    if (rIdx === 0) {
-                        txt = cell.innerText.replace(/\s+/g, " ").trim();
-                    } else if (cIdx === cells.length - 1) {
-                        txt = tr.getAttribute("data-csv-docs") || extractCellMultilineText(cell);
+                if (cells.length > 1) {
+                    cells[cells.length - 1].remove();
+                }
+
+                tr.querySelectorAll("th, td").forEach(function (cell) {
+                    if (cell.tagName === "TH") {
+                        cell.setAttribute("style", "background-color:#0f294a;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px 10px;text-align:left;vertical-align:middle;white-space:nowrap;");
                     } else {
-                        txt = extractCellMultilineText(cell);
+                        var bg = (rIdx % 2 === 0) ? "#f8fafc" : "#ffffff";
+                        cell.setAttribute("style", "background-color:" + bg + ";color:#0f172a;border:1px solid #cbd5e1;padding:8px 10px;text-align:left;vertical-align:top;mso-number-format:'\\@';");
+                        var lineRows = cell.querySelectorAll(".sheet-line-row");
+                        if (lineRows.length > 0) {
+                            var formattedLines = [];
+                            lineRows.forEach(function (lr) {
+                                var lblEl = lr.querySelector(".sheet-line-label");
+                                if (lblEl) {
+                                    var lblTxt = escapeHtml(lblEl.textContent.trim());
+                                    var fullTxt = lr.textContent.trim();
+                                    var valTxt = escapeHtml(fullTxt.slice(lblEl.textContent.trim().length).trim());
+                                    formattedLines.push('<strong style="color:#0f294a;">' + lblTxt + '</strong> ' + valTxt);
+                                } else {
+                                    formattedLines.push(escapeHtml(lr.textContent.trim()));
+                                }
+                            });
+                            cell.innerHTML = formattedLines.join("<br style='mso-data-placement:same-cell;'>");
+                        }
                     }
-                    rowArr.push('"' + txt.replace(/"/g, '""') + '"');
                 });
-                lines.push(rowArr.join(","));
             });
-            var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+
+            var excelHtml =
+                '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
+                '<head><meta charset="UTF-8">' +
+                '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>' +
+                '<x:Name>Shareholders</x:Name>' +
+                '<x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>' +
+                '</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
+                '<style>body,table,th,td{font-family:"Noto Sans Bengali","Segoe UI",Arial,sans-serif;font-size:11pt;}</style>' +
+                '</head><body>' +
+                '<div style="font-size:15pt;font-weight:bold;color:#0f294a;margin-bottom:8px;">ELTRON PRIVATE LIMITED - শেয়ারহোল্ডার সিট</div>' +
+                clonedTable.outerHTML +
+                '</body></html>';
+
+            var blob = new Blob(["\uFEFF" + excelHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
             a.href = url;
-            a.download = "ELTRON_Shareholders_Sheet.csv";
+            a.download = "ELTRON_Shareholders_Sheet.xls";
             a.click();
             URL.revokeObjectURL(url);
         });
