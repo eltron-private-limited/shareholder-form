@@ -2125,9 +2125,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 
-    <!-- SheetJS (XLSX) Library for error-free Excel (.xlsx) export -->
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-
     <script>
         var firebaseConfig = {
             apiKey: "AIzaSyA7AG1ZNA6kJy-DGsn2F-8PZyPjJhg",
@@ -4200,28 +4197,140 @@
             win.document.close();
         });
 
-        /* Valid OpenXML (.xlsx) export via SheetJS with stacked lines (\n), wrapText, column widths & row heights */
+        /* Clean, reliable OpenXML (.xlsx) generator with line-by-line stacked rows (\n) and exact row height */
         (function () {
-            function estimateWrappedLines(lines, colWidth) {
-                var usableChars = Math.max(12, Math.floor((colWidth - 3) * 1.15));
-                var totalLines = 0;
+            function xmlEscape(str) {
+                return String(str === undefined || str === null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&apos;");
+            }
+
+            function colIndexToLetter(colIdx) {
+                var letter = "";
+                var n = colIdx + 1;
+                while (n > 0) {
+                    var rem = (n - 1) % 26;
+                    letter = String.fromCharCode(65 + rem) + letter;
+                    n = Math.floor((n - 1) / 26);
+                }
+                return letter;
+            }
+
+            function crc32(bytes) {
+                var table = crc32.table;
+                if (!table) {
+                    table = new Uint32Array(256);
+                    for (var i = 0; i < 256; i++) {
+                        var c = i;
+                        for (var k = 0; k < 8; k++) {
+                            c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+                        }
+                        table[i] = c >>> 0;
+                    }
+                    crc32.table = table;
+                }
+                var crc = 0xffffffff;
+                for (var j = 0; j < bytes.length; j++) {
+                    crc = table[(crc ^ bytes[j]) & 0xff] ^ (crc >>> 8);
+                }
+                return (crc ^ 0xffffffff) >>> 0;
+            }
+
+            function buildZipUint8Array(entries) {
+                var encoder = new TextEncoder();
+                var parts = [];
+                var centralParts = [];
+                var offset = 0;
+
+                entries.forEach(function (entry) {
+                    var nameBytes = encoder.encode(entry.name);
+                    var dataBytes = typeof entry.data === "string" ? encoder.encode(entry.data) : entry.data;
+                    var checksum = crc32(dataBytes);
+                    var size = dataBytes.length;
+
+                    var localHeader = new Uint8Array(30 + nameBytes.length);
+                    var lv = new DataView(localHeader.buffer);
+                    lv.setUint32(0, 0x04034b50, true);
+                    lv.setUint16(4, 20, true);
+                    lv.setUint16(6, 0x0800, true);
+                    lv.setUint16(8, 0, true);
+                    lv.setUint16(10, 0, true);
+                    lv.setUint16(12, 0, true);
+                    lv.setUint32(14, checksum, true);
+                    lv.setUint32(18, size, true);
+                    lv.setUint32(22, size, true);
+                    lv.setUint16(26, nameBytes.length, true);
+                    lv.setUint16(28, 0, true);
+                    localHeader.set(nameBytes, 30);
+
+                    parts.push(localHeader, dataBytes);
+
+                    var centralHeader = new Uint8Array(46 + nameBytes.length);
+                    var cv = new DataView(centralHeader.buffer);
+                    cv.setUint32(0, 0x02014b50, true);
+                    cv.setUint16(4, 20, true);
+                    cv.setUint16(6, 20, true);
+                    cv.setUint16(8, 0x0800, true);
+                    cv.setUint16(10, 0, true);
+                    cv.setUint16(12, 0, true);
+                    cv.setUint16(14, 0, true);
+                    cv.setUint32(16, checksum, true);
+                    cv.setUint32(20, size, true);
+                    cv.setUint32(24, size, true);
+                    cv.setUint16(28, nameBytes.length, true);
+                    cv.setUint16(30, 0, true);
+                    cv.setUint16(32, 0, true);
+                    cv.setUint16(34, 0, true);
+                    cv.setUint16(36, 0, true);
+                    cv.setUint32(38, 0, true);
+                    cv.setUint32(42, offset, true);
+                    centralHeader.set(nameBytes, 46);
+
+                    centralParts.push(centralHeader);
+                    offset += localHeader.length + size;
+                });
+
+                var centralSize = 0;
+                centralParts.forEach(function (ch) { centralSize += ch.length; });
+
+                var eocd = new Uint8Array(22);
+                var ev = new DataView(eocd.buffer);
+                ev.setUint32(0, 0x06054b50, true);
+                ev.setUint16(4, 0, true);
+                ev.setUint16(6, 0, true);
+                ev.setUint16(8, entries.length, true);
+                ev.setUint16(10, entries.length, true);
+                ev.setUint32(12, centralSize, true);
+                ev.setUint32(16, offset, true);
+                ev.setUint16(20, 0, true);
+
+                var totalLength = offset + centralSize + eocd.length;
+                var out = new Uint8Array(totalLength);
+                var pos = 0;
+                parts.forEach(function (p) { out.set(p, pos); pos += p.length; });
+                centralParts.forEach(function (c) { out.set(c, pos); pos += c.length; });
+                out.set(eocd, pos);
+                return out;
+            }
+
+            function countLinesWithWrap(lines, colWidth) {
+                var maxCharsPerLine = Math.max(24, Math.floor((colWidth - 2) * 1.45));
+                var total = 0;
                 lines.forEach(function (line) {
-                    var cleanLine = String(line || "");
-                    if (!cleanLine.length) {
-                        totalLines += 1;
+                    var txt = String(line || "");
+                    if (!txt) {
+                        total += 1;
                     } else {
-                        totalLines += Math.max(1, Math.ceil(cleanLine.length / usableChars));
+                        total += Math.max(1, Math.ceil(txt.length / maxCharsPerLine));
                     }
                 });
-                return Math.max(1, totalLines);
+                return Math.max(1, total);
             }
 
             document.getElementById("exportCsvBtn").addEventListener("click", function () {
-                if (typeof XLSX === "undefined") {
-                    alert("Excel লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।");
-                    return;
-                }
-
                 var table = document.getElementById("shareholderTable");
                 if (!table) return;
 
@@ -4233,104 +4342,165 @@
                 });
 
                 var colWidths = headers.map(function (h) {
-                    if (h.indexOf("ঠিকানা") !== -1 || h.indexOf("Address") !== -1) return 58;
+                    if (h.indexOf("ঠিকানা") !== -1 || h.indexOf("Address") !== -1) return 62;
                     if (h.indexOf("তথ্য") !== -1 || h.indexOf("ফোলিও") !== -1) return 46;
-                    if (h.indexOf("ক্রমিক") !== -1) return 15;
-                    return 40;
+                    if (h.indexOf("ক্রমিক") !== -1) return 14;
+                    return 38;
                 });
 
-                var aoa = [headers];
-                var rowLineCounts = [1];
-
+                var rowsData = [];
                 table.querySelectorAll("tbody tr").forEach(function (tr) {
                     var cells = tr.querySelectorAll("td");
                     if (cells.length <= 1) return;
 
-                    var rowCells = [];
-                    var maxLinesInRow = 1;
+                    var rowObj = {
+                        cells: [],
+                        maxLines: 1
+                    };
 
                     for (var i = 0; i < cells.length - 1; i++) {
                         var cell = cells[i];
-                        var lineRows = cell.querySelectorAll(".sheet-line-row");
+                        var lineEls = cell.querySelectorAll(".sheet-line-row");
                         var lines = [];
 
-                        if (lineRows.length > 0) {
-                            lineRows.forEach(function (lr) {
-                                var txt = lr.textContent.replace(/\s+/g, " ").trim();
-                                if (txt) lines.push(txt);
+                        if (lineEls.length > 0) {
+                            lineEls.forEach(function (el) {
+                                var cleanLine = el.textContent.replace(/\s+/g, " ").trim();
+                                if (cleanLine) lines.push(cleanLine);
                             });
                         } else {
-                            var fallback = cell.textContent.replace(/\s+/g, " ").trim();
-                            if (fallback) lines.push(fallback);
+                            var plain = cell.textContent.replace(/\s+/g, " ").trim();
+                            if (plain) lines.push(plain);
                         }
 
                         if (lines.length === 0) lines.push("-");
-                        rowCells.push(lines.join("\n"));
+                        var stackedText = lines.join("\n");
+                        rowObj.cells.push(stackedText);
 
-                        var wrappedCount = estimateWrappedLines(lines, colWidths[i] || 40);
-                        if (wrappedCount > maxLinesInRow) {
-                            maxLinesInRow = wrappedCount;
+                        var wrapped = countLinesWithWrap(lines, colWidths[i] || 38);
+                        if (wrapped > rowObj.maxLines) {
+                            rowObj.maxLines = wrapped;
                         }
                     }
 
-                    aoa.push(rowCells);
-                    rowLineCounts.push(maxLinesInRow);
+                    rowsData.push(rowObj);
                 });
 
-                var ws = XLSX.utils.aoa_to_sheet(aoa);
+                var colsXml = "<cols>";
+                colWidths.forEach(function (w, idx) {
+                    colsXml += '<col min="' + (idx + 1) + '" max="' + (idx + 1) + '" width="' + w + '" customWidth="1"/>';
+                });
+                colsXml += "</cols>";
 
-                ws["!cols"] = colWidths.map(function (wch) {
-                    return { wch: wch };
+                var sheetDataXml = "<sheetData>";
+
+                sheetDataXml += '<row r="1" ht="26" customHeight="1">';
+                headers.forEach(function (hText, cIdx) {
+                    var ref = colIndexToLetter(cIdx) + "1";
+                    sheetDataXml += '<c r="' + ref + '" s="1" t="inlineStr"><is><t xml:space="preserve">' + xmlEscape(hText) + '</t></is></c>';
+                });
+                sheetDataXml += "</row>";
+
+                rowsData.forEach(function (rObj, rIdx) {
+                    var excelRowNum = rIdx + 2;
+                    var rowHeightPt = Math.max(22, rObj.maxLines * 17.5 + 6);
+                    sheetDataXml += '<row r="' + excelRowNum + '" ht="' + rowHeightPt.toFixed(1) + '" customHeight="1">';
+                    rObj.cells.forEach(function (cellVal, cIdx) {
+                        var ref = colIndexToLetter(cIdx) + excelRowNum;
+                        sheetDataXml += '<c r="' + ref + '" s="2" t="inlineStr"><is><t xml:space="preserve">' + xmlEscape(cellVal) + '</t></is></c>';
+                    });
+                    sheetDataXml += "</row>";
                 });
 
-                ws["!rows"] = rowLineCounts.map(function (lineCnt, idx) {
-                    if (idx === 0) {
-                        return { hpt: 30, hidden: false };
-                    }
-                    var pt = Math.max(26, lineCnt * 19 + 8);
-                    return { hpt: pt, hidden: false };
+                sheetDataXml += "</sheetData>";
+
+                var worksheetXml =
+                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+                    '<sheetViews><sheetView workbookViewId="0"/></sheetViews>' +
+                    '<sheetFormatPr defaultRowHeight="20"/>' +
+                    colsXml +
+                    sheetDataXml +
+                    '</worksheet>';
+
+                var stylesXml =
+                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+                    '<fonts count="2">' +
+                        '<font><sz val="11"/><name val="Noto Sans Bengali"/><color rgb="FF0F172A"/></font>' +
+                        '<font><b/><sz val="11"/><name val="Noto Sans Bengali"/><color rgb="FFFFFFFF"/></font>' +
+                    '</fonts>' +
+                    '<fills count="3">' +
+                        '<fill><patternFill patternType="none"/></fill>' +
+                        '<fill><patternFill patternType="gray125"/></fill>' +
+                        '<fill><patternFill patternType="solid"><fgColor rgb="FF0F294A"/></patternFill></fill>' +
+                    '</fills>' +
+                    '<borders count="2">' +
+                        '<border><left/><right/><top/><bottom/></border>' +
+                        '<border>' +
+                            '<left style="thin"><color rgb="FFCBD5E1"/></left>' +
+                            '<right style="thin"><color rgb="FFCBD5E1"/></right>' +
+                            '<top style="thin"><color rgb="FFCBD5E1"/></top>' +
+                            '<bottom style="thin"><color rgb="FFCBD5E1"/></bottom>' +
+                        '</border>' +
+                    '</borders>' +
+                    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+                    '<cellXfs count="3">' +
+                        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+                        '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+                        '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
+                    '</cellXfs>' +
+                    '</styleSheet>';
+
+                var workbookXml =
+                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+                    '<sheets><sheet name="Shareholders" sheetId="1" r:id="rId1"/></sheets>' +
+                    '</workbook>';
+
+                var workbookRelsXml =
+                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+                    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+                    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+                    '</Relationships>';
+
+                var rootRelsXml =
+                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+                    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+                    '</Relationships>';
+
+                var contentTypesXml =
+                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/types">' +
+                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+                    '<Default Extension="xml" ContentType="application/xml"/>' +
+                    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+                    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+                    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+                    '</Types>';
+
+                var zipBytes = buildZipUint8Array([
+                    { name: "[Content_Types].xml", data: contentTypesXml },
+                    { name: "_rels/.rels", data: rootRelsXml },
+                    { name: "xl/workbook.xml", data: workbookXml },
+                    { name: "xl/_rels/workbook.xml.rels", data: workbookRelsXml },
+                    { name: "xl/styles.xml", data: stylesXml },
+                    { name: "xl/worksheets/sheet1.xml", data: worksheetXml }
+                ]);
+
+                var blob = new Blob([zipBytes], {
+                    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                 });
-
-                var range = XLSX.utils.decode_range(ws["!ref"] || "A1:A1");
-                for (var r = range.s.r; r <= range.e.r; r++) {
-                    for (var c = range.s.c; c <= range.e.c; c++) {
-                        var addr = XLSX.utils.encode_cell({ r: r, c: c });
-                        var cellObj = ws[addr];
-                        if (!cellObj) continue;
-                        cellObj.t = "s";
-                        var isHeader = (r === 0);
-                        cellObj.s = {
-                            font: {
-                                name: "Noto Sans Bengali",
-                                sz: 11,
-                                bold: isHeader,
-                                color: { rgb: isHeader ? "FFFFFF" : "0F172A" }
-                            },
-                            fill: isHeader
-                                ? { patternType: "solid", fgColor: { rgb: "0F294A" } }
-                                : (r % 2 === 0 ? { patternType: "solid", fgColor: { rgb: "F8FAFC" } } : undefined),
-                            alignment: {
-                                horizontal: "left",
-                                vertical: isHeader ? "center" : "top",
-                                wrapText: true
-                            },
-                            border: {
-                                top: { style: "thin", color: { rgb: "CBD5E1" } },
-                                bottom: { style: "thin", color: { rgb: "CBD5E1" } },
-                                left: { style: "thin", color: { rgb: "CBD5E1" } },
-                                right: { style: "thin", color: { rgb: "CBD5E1" } }
-                            }
-                        };
-                    }
-                }
-
-                var wb = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(wb, ws, "Shareholders");
-
-                XLSX.writeFile(wb, "ELTRON_Shareholders_Sheet.xlsx", {
-                    bookType: "xlsx",
-                    compression: true
-                });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement("a");
+                a.href = url;
+                a.download = "ELTRON_Shareholders_Sheet.xlsx";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
             });
         })();
 
