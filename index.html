@@ -4241,8 +4241,9 @@
             });
 
             var rowsData = [headers];
+            var rowHeights = [{ hpt: 28 }];
             var colWidths = headers.map(function (h) {
-                return { wch: Math.max(24, Math.min(54, h.length + 10)) };
+                return { wch: Math.max(26, Math.min(56, h.length + 12)) };
             });
 
             table.querySelectorAll("tbody tr").forEach(function (tr) {
@@ -4250,6 +4251,8 @@
                 if (cells.length <= 1) return;
 
                 var rowArr = [];
+                var maxLinesInRow = 1;
+
                 for (var i = 0; i < cells.length - 1; i++) {
                     var cell = cells[i];
                     var lineRows = cell.querySelectorAll(".sheet-line-row");
@@ -4266,20 +4269,35 @@
                     }
                     rowArr.push(textVal);
 
-                    var maxLineLen = textVal.split("\n").reduce(function (m, ln) {
-                        return Math.max(m, ln.length);
-                    }, 0);
+                    var splitLines = textVal.split("\n");
+                    var totalVisualLines = 0;
+                    var maxLineLen = 0;
+                    var targetWidthCh = colWidths[i] ? colWidths[i].wch : 36;
+
+                    splitLines.forEach(function (ln) {
+                        if (ln.length > maxLineLen) maxLineLen = ln.length;
+                        var wrappedCount = Math.max(1, Math.ceil(ln.length / Math.max(18, targetWidthCh - 4)));
+                        totalVisualLines += wrappedCount;
+                    });
+
+                    if (totalVisualLines > maxLinesInRow) {
+                        maxLinesInRow = totalVisualLines;
+                    }
+
                     if (colWidths[i] && maxLineLen + 6 > colWidths[i].wch) {
-                        colWidths[i].wch = Math.min(68, maxLineLen + 6);
+                        colWidths[i].wch = Math.min(72, maxLineLen + 6);
                     }
                 }
+
                 rowsData.push(rowArr);
+                rowHeights.push({ hpt: Math.max(24, maxLinesInRow * 18 + 8) });
             });
 
             if (typeof XLSX !== "undefined") {
                 var wb = XLSX.utils.book_new();
                 var ws = XLSX.utils.aoa_to_sheet(rowsData);
                 ws["!cols"] = colWidths;
+                ws["!rows"] = rowHeights;
 
                 var range = XLSX.utils.decode_range(ws["!ref"]);
                 for (var r = range.s.r; r <= range.e.r; r++) {
