@@ -1237,7 +1237,6 @@
             margin: 4mm 4mm 4mm 4mm;
         }
 
-        /* Balanced single-page print layout: fills page without overflowing signature to page 2 */
         @media print {
             html, body {
                 width: 100% !important;
@@ -4230,10 +4229,13 @@
             win.document.close();
         });
 
-        /* Official multi-line Excel/SpreadsheetML export matching the web sheet line-by-line without extra manual setup */
+        /* True .xlsx (OpenXML) generator with wrapText, column widths, and row heights */
         document.getElementById("exportCsvBtn").addEventListener("click", function () {
             var table = document.getElementById("shareholderTable");
-            if (!table) return;
+            if (!table || typeof XLSX === "undefined") {
+                alert("Excel লাইব্রেরি লোড হয়নি। পেজটি রিলোড করে আবার চেষ্টা করুন।");
+                return;
+            }
 
             var headers = [];
             table.querySelectorAll("thead th").forEach(function (th, idx, arr) {
@@ -4242,35 +4244,28 @@
                 }
             });
 
-            var colWidthsPt = headers.map(function (h) {
-                if (h.indexOf("ঠিকানা") !== -1 || h.indexOf("Address") !== -1) return 260;
-                if (h.indexOf("তথ্য") !== -1 || h.indexOf("ফোলিও") !== -1) return 215;
-                if (h.indexOf("ক্রমিক") !== -1) return 85;
-                return 190;
+            var colWidthsCh = headers.map(function (h) {
+                if (h.indexOf("ঠিকানা") !== -1 || h.indexOf("Address") !== -1) return 52;
+                if (h.indexOf("তথ্য") !== -1 || h.indexOf("ফোলিও") !== -1) return 42;
+                if (h.indexOf("ক্রমিক") !== -1) return 14;
+                return 36;
             });
 
-            var rowsXml = [];
-
-            var headerCellsXml = headers.map(function (h, cIdx) {
-                return (
-                    '<Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' +
-                    escapeHtml(h) +
-                    '</Data></Cell>'
-                );
-            }).join("");
-            rowsXml.push('<Row ss:Height="28">' + headerCellsXml + '</Row>');
+            var aoa = [headers];
+            var rowHeightsPt = [28];
 
             table.querySelectorAll("tbody tr").forEach(function (tr) {
                 var cells = tr.querySelectorAll("td");
                 if (cells.length <= 1) return;
 
-                var rowLinesPerCol = [];
-                var maxLines = 1;
+                var rowCells = [];
+                var maxWrappedLines = 1;
 
                 for (var i = 0; i < cells.length - 1; i++) {
                     var cell = cells[i];
                     var lineRows = cell.querySelectorAll(".sheet-line-row");
                     var lines = [];
+
                     if (lineRows.length > 0) {
                         lineRows.forEach(function (lr) {
                             var cleanLine = lr.textContent.replace(/\s+/g, " ").trim();
@@ -4280,90 +4275,57 @@
                         var txt = cell.textContent.replace(/\s+/g, " ").trim();
                         if (txt) lines.push(txt);
                     }
-                    if (lines.length === 0) lines.push("-");
-                    rowLinesPerCol.push(lines);
 
-                    var estLines = 0;
-                    var colWidthCh = Math.max(18, Math.floor((colWidthsPt[i] || 190) / 6.5));
+                    if (lines.length === 0) lines.push("-");
+                    rowCells.push(lines.join("\n"));
+
+                    var usableWidth = Math.max(12, (colWidthsCh[i] || 36) - 4);
+                    var totalLinesForCell = 0;
                     lines.forEach(function (ln) {
-                        estLines += Math.max(1, Math.ceil(ln.length / colWidthCh));
+                        totalLinesForCell += Math.max(1, Math.ceil(ln.length / usableWidth));
                     });
-                    if (estLines > maxLines) maxLines = estLines;
+                    if (totalLinesForCell > maxWrappedLines) {
+                        maxWrappedLines = totalLinesForCell;
+                    }
                 }
 
-                var heightPt = Math.max(24, maxLines * 18 + 8);
-                var cellsXml = rowLinesPerCol.map(function (lines) {
-                    var joined = lines.join("\n");
-                    var xmlText = String(joined)
-                        .replace(/&/g, "&amp;")
-                        .replace(/</g, "&lt;")
-                        .replace(/>/g, "&gt;")
-                        .replace(/"/g, "&quot;")
-                        .replace(/\n/g, "&#10;");
-                    return '<Cell ss:StyleID="BodyWrapStyle"><Data ss:Type="String">' + xmlText + '</Data></Cell>';
-                }).join("");
-
-                rowsXml.push('<Row ss:Height="' + heightPt + '">' + cellsXml + '</Row>');
+                aoa.push(rowCells);
+                rowHeightsPt.push(Math.max(26, maxWrappedLines * 18 + 8));
             });
 
-            var colsXml = colWidthsPt.map(function (wPt) {
-                return '<Column ss:AutoFitWidth="0" ss:Width="' + wPt + '"/>';
-            }).join("");
+            var ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws["!cols"] = colWidthsCh.map(function (wch) {
+                return { wch: wch };
+            });
+            ws["!rows"] = rowHeightsPt.map(function (hpt) {
+                return { hpt: hpt, hpx: Math.round(hpt * 1.33) };
+            });
 
-            var workbookXml =
-                '<?xml version="1.0" encoding="UTF-8"?>' +
-                '<?mso-application progid="Excel.Sheet"?>' +
-                '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" ' +
-                'xmlns:o="urn:schemas-microsoft-com:office:office" ' +
-                'xmlns:x="urn:schemas-microsoft-com:office:excel" ' +
-                'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
-                '<Styles>' +
-                    '<Style ss:ID="Default" ss:Name="Normal">' +
-                        '<Alignment ss:Vertical="Top" ss:WrapText="1"/>' +
-                        '<Font ss:FontName="Noto Sans Bengali" ss:Size="11" ss:Color="#0F172A"/>' +
-                    '</Style>' +
-                    '<Style ss:ID="HeaderStyle">' +
-                        '<Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>' +
-                        '<Font ss:FontName="Noto Sans Bengali" ss:Size="11.5" ss:Bold="1" ss:Color="#FFFFFF"/>' +
-                        '<Interior ss:Color="#0F294A" ss:Pattern="Solid"/>' +
-                        '<Borders>' +
-                            '<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
-                            '<Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
-                            '<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
-                            '<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
-                        '</Borders>' +
-                    '</Style>' +
-                    '<Style ss:ID="BodyWrapStyle">' +
-                        '<Alignment ss:Horizontal="Left" ss:Vertical="Top" ss:WrapText="1"/>' +
-                        '<Font ss:FontName="Noto Sans Bengali" ss:Size="11" ss:Color="#0F172A"/>' +
-                        '<Borders>' +
-                            '<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
-                            '<Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
-                            '<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
-                            '<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>' +
-                        '</Borders>' +
-                    '</Style>' +
-                '</Styles>' +
-                '<Worksheet ss:Name="Shareholders">' +
-                    '<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">' +
-                        '<ProtectObjects>False</ProtectObjects>' +
-                        '<ProtectScenarios>False</ProtectScenarios>' +
-                        '<PageSetup><Layout x:Orientation="Landscape"/></PageSetup>' +
-                    '</WorksheetOptions>' +
-                    '<Table>' +
-                        colsXml +
-                        rowsXml.join("") +
-                    '</Table>' +
-                '</Worksheet>' +
-                '</Workbook>';
+            var range = XLSX.utils.decode_range(ws["!ref"] || "A1:A1");
+            for (var r = range.s.r; r <= range.e.r; r++) {
+                for (var c = range.s.c; c <= range.e.c; c++) {
+                    var addr = XLSX.utils.encode_cell({ r: r, c: c });
+                    if (ws[addr]) {
+                        ws[addr].t = "s";
+                        ws[addr].s = {
+                            alignment: {
+                                wrapText: true,
+                                vertical: r === 0 ? "center" : "top",
+                                horizontal: "left"
+                            },
+                            font: {
+                                name: "Noto Sans Bengali",
+                                sz: 11,
+                                bold: r === 0
+                            }
+                        };
+                    }
+                }
+            }
 
-            var blob = new Blob(["\uFEFF" + workbookXml], { type: "application/vnd.ms-excel;charset=utf-8;" });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement("a");
-            a.href = url;
-            a.download = "ELTRON_Shareholders_Sheet.xls";
-            a.click();
-            URL.revokeObjectURL(url);
+            var wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Shareholders");
+            XLSX.writeFile(wb, "ELTRON_Shareholders_Sheet.xlsx", { bookType: "xlsx", type: "binary" });
         });
 
         function setActiveNavTab(btnId) {
