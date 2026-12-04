@@ -2125,6 +2125,9 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 
+    <!-- SheetJS (.xlsx) Library -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
     <script>
         var firebaseConfig = {
             apiKey: "AIzaSyA7AG1ZNA6kJy-DGsn2F-8PZyPjJhg",
@@ -4228,61 +4231,88 @@
 
         document.getElementById("exportCsvBtn").addEventListener("click", function () {
             var table = document.getElementById("shareholderTable");
-            var clonedTable = table.cloneNode(true);
-            var rows = clonedTable.querySelectorAll("tr");
+            if (!table) return;
 
-            rows.forEach(function (tr, rIdx) {
-                var cells = tr.querySelectorAll("th, td");
-                if (cells.length > 1) {
-                    cells[cells.length - 1].remove();
+            var headers = [];
+            table.querySelectorAll("thead th").forEach(function (th, idx, arr) {
+                if (idx < arr.length - 1) {
+                    headers.push(th.textContent.trim());
                 }
-
-                tr.querySelectorAll("th, td").forEach(function (cell) {
-                    if (cell.tagName === "TH") {
-                        cell.setAttribute("style", "background-color:#0f294a;color:#ffffff;font-weight:bold;border:1px solid #94a3b8;padding:8px 10px;text-align:left;vertical-align:middle;white-space:nowrap;");
-                    } else {
-                        var bg = (rIdx % 2 === 0) ? "#f8fafc" : "#ffffff";
-                        cell.setAttribute("style", "background-color:" + bg + ";color:#0f172a;border:1px solid #cbd5e1;padding:8px 10px;text-align:left;vertical-align:top;mso-number-format:'\\@';");
-                        var lineRows = cell.querySelectorAll(".sheet-line-row");
-                        if (lineRows.length > 0) {
-                            var formattedLines = [];
-                            lineRows.forEach(function (lr) {
-                                var lblEl = lr.querySelector(".sheet-line-label");
-                                if (lblEl) {
-                                    var lblTxt = escapeHtml(lblEl.textContent.trim());
-                                    var fullTxt = lr.textContent.trim();
-                                    var valTxt = escapeHtml(fullTxt.slice(lblEl.textContent.trim().length).trim());
-                                    formattedLines.push('<strong style="color:#0f294a;">' + lblTxt + '</strong> ' + valTxt);
-                                } else {
-                                    formattedLines.push(escapeHtml(lr.textContent.trim()));
-                                }
-                            });
-                            cell.innerHTML = formattedLines.join("<br style='mso-data-placement:same-cell;'>");
-                        }
-                    }
-                });
             });
 
-            var excelHtml =
-                '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
-                '<head><meta charset="UTF-8">' +
-                '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>' +
-                '<x:Name>Shareholders</x:Name>' +
-                '<x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>' +
-                '</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
-                '<style>body,table,th,td{font-family:"Noto Sans Bengali","Segoe UI",Arial,sans-serif;font-size:11pt;}</style>' +
-                '</head><body>' +
-                '<div style="font-size:15pt;font-weight:bold;color:#0f294a;margin-bottom:8px;">ELTRON PRIVATE LIMITED - শেয়ারহোল্ডার সিট</div>' +
-                clonedTable.outerHTML +
-                '</body></html>';
+            var rowsData = [headers];
+            var colWidths = headers.map(function (h) {
+                return { wch: Math.max(24, Math.min(54, h.length + 10)) };
+            });
 
-            var blob = new Blob(["\uFEFF" + excelHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement("a");
-            a.href = url;
-            a.download = "ELTRON_Shareholders_Sheet.xls";
-            a.click();
-            URL.revokeObjectURL(url);
+            table.querySelectorAll("tbody tr").forEach(function (tr) {
+                var cells = tr.querySelectorAll("td");
+                if (cells.length <= 1) return;
+
+                var rowArr = [];
+                for (var i = 0; i < cells.length - 1; i++) {
+                    var cell = cells[i];
+                    var lineRows = cell.querySelectorAll(".sheet-line-row");
+                    var textVal = "";
+                    if (lineRows.length > 0) {
+                        var lines = [];
+                        lineRows.forEach(function (lr) {
+                            var cleanLine = lr.textContent.replace(/\s+/g, " ").trim();
+                            if (cleanLine) lines.push(cleanLine);
+                        });
+                        textVal = lines.join("\n");
+                    } else {
+                        textVal = cell.textContent.replace(/\s+/g, " ").trim();
+                    }
+                    rowArr.push(textVal);
+
+                    var maxLineLen = textVal.split("\n").reduce(function (m, ln) {
+                        return Math.max(m, ln.length);
+                    }, 0);
+                    if (colWidths[i] && maxLineLen + 6 > colWidths[i].wch) {
+                        colWidths[i].wch = Math.min(68, maxLineLen + 6);
+                    }
+                }
+                rowsData.push(rowArr);
+            });
+
+            if (typeof XLSX !== "undefined") {
+                var wb = XLSX.utils.book_new();
+                var ws = XLSX.utils.aoa_to_sheet(rowsData);
+                ws["!cols"] = colWidths;
+
+                var range = XLSX.utils.decode_range(ws["!ref"]);
+                for (var r = range.s.r; r <= range.e.r; r++) {
+                    for (var c = range.s.c; c <= range.e.c; c++) {
+                        var addr = XLSX.utils.encode_cell({ r: r, c: c });
+                        if (!ws[addr]) continue;
+                        ws[addr].z = "@";
+                        if (!ws[addr].s) ws[addr].s = {};
+                        ws[addr].s.alignment = { wrapText: true, vertical: "top", horizontal: "left" };
+                        if (r === 0) {
+                            ws[addr].s.font = { bold: true, color: { rgb: "FFFFFF" } };
+                            ws[addr].s.fill = { fgColor: { rgb: "0F294A" } };
+                        }
+                    }
+                }
+
+                XLSX.utils.book_append_sheet(wb, ws, "Shareholders");
+                XLSX.writeFile(wb, "ELTRON_Shareholders_Sheet.xlsx");
+            } else {
+                var tsvLines = rowsData.map(function (r) {
+                    return r.map(function (val) {
+                        var s = String(val || "").replace(/"/g, '""');
+                        return '"' + s + '"';
+                    }).join("\t");
+                });
+                var blob = new Blob(["\uFEFF" + tsvLines.join("\r\n")], { type: "text/tab-separated-values;charset=utf-8;" });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement("a");
+                a.href = url;
+                a.download = "ELTRON_Shareholders_Sheet.xlsx";
+                a.click();
+                URL.revokeObjectURL(url);
+            }
         });
 
         function setActiveNavTab(btnId) {
