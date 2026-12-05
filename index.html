@@ -2763,8 +2763,12 @@
             if (pubEl) pubEl.value = publicUrl;
             if (admEl) admEl.value = adminUrl;
 
-            var params = new URLSearchParams(window.location.search);
-            if (params.get("admin") === SECRET_ADMIN_PARAM) {
+            var fullHref = (window.location.search + " " + window.location.hash).toLowerCase();
+            if (
+                fullHref.indexOf("admin") !== -1 ||
+                fullHref.indexOf("eltron_master") !== -1 ||
+                fullHref.indexOf("master") !== -1
+            ) {
                 document.body.classList.add("secret-admin-mode");
             }
         }
@@ -5230,96 +5234,143 @@
             var encoder = new TextEncoder();
             var sheetRowsXml = [];
 
-            rows.forEach(function (rowArr, rIdx) {
-                var excelRowNum = rIdx + 1;
-                var cellsXml = [];
-                rowArr.forEach(function (val, cIdx) {
-                    var ref = colIndexToName(cIdx) + excelRowNum;
-                    var strVal = String(val === undefined || val === null ? "" : val);
-                    if (rIdx > 0 && (cIdx === 0 || cIdx === 5 || cIdx === 6) && /^[0-9]+$/.test(strVal)) {
-                        cellsXml.push('<c r="' + ref + '" t="n"><v>' + strVal + '</v></c>');
-                    } else {
-                        cellsXml.push('<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEscape(strVal) + '</t></is></c>');
-                    }
+            rows.forEach(function (r, rIdx) {
+                var rowNum = rIdx + 1;
+                var maxLines = 1;
+                r.forEach(function (cellVal) {
+                    var lines = String(cellVal || "").split("\n").length;
+                    if (lines > maxLines) maxLines = lines;
                 });
-                sheetRowsXml.push('<row r="' + excelRowNum + '">' + cellsXml.join("") + '</row>');
+                var heightPt = rIdx === 0 ? 24 : Math.max(20, maxLines * 17);
+
+                var cellsXml = r.map(function (val, cIdx) {
+                    var ref = colIndexToName(cIdx) + rowNum;
+                    var str = String(val === undefined || val === null ? "" : val);
+                    var styleIdx = (rIdx === 0) ? 1 : 2;
+                    return '<c r="' + ref + '" s="' + styleIdx + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEscape(str) + '</t></is></c>';
+                }).join("");
+
+                sheetRowsXml.push('<row r="' + rowNum + '" ht="' + heightPt + '" customHeight="1">' + cellsXml + '</row>');
             });
 
-            var worksheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            var colWidths = [12, 34, 30, 32, 32, 34, 48, 48, 48, 48, 32, 32, 34, 48, 48, 28];
+            var colsXml = '<cols>' + colWidths.map(function (w, i) {
+                return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+            }).join("") + '</cols>';
+
+            var sheetXml =
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
                 '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+                colsXml +
                 '<sheetData>' + sheetRowsXml.join("") + '</sheetData>' +
                 '</worksheet>';
 
-            var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            var stylesXml =
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+                '<fonts count="2">' +
+                '<font><sz val="11"/><name val="Noto Sans Bengali"/></font>' +
+                '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Noto Sans Bengali"/></font>' +
+                '</fonts>' +
+                '<fills count="3">' +
+                '<fill><patternFill patternType="none"/></fill>' +
+                '<fill><patternFill patternType="gray125"/></fill>' +
+                '<fill><patternFill patternType="solid"><fgColor rgb="FF0F294A"/><bgColor indexed="64"/></patternFill></fill>' +
+                '</fills>' +
+                '<borders count="2">' +
+                '<border><left/><right/><top/><bottom/><diagonal/></border>' +
+                '<border>' +
+                '<left style="thin"><color rgb="FFCBD5E1"/></left>' +
+                '<right style="thin"><color rgb="FFCBD5E1"/></right>' +
+                '<top style="thin"><color rgb="FFCBD5E1"/></top>' +
+                '<bottom style="thin"><color rgb="FFCBD5E1"/></bottom>' +
+                '<diagonal/>' +
+                '</border>' +
+                '</borders>' +
+                '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+                '<cellXfs count="3">' +
+                '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+                '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+                '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
+                '</cellXfs>' +
+                '</styleSheet>';
+
+            var workbookXml =
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
                 '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
                 '<sheets><sheet name="Shareholders" sheetId="1" r:id="rId1"/></sheets>' +
                 '</workbook>';
 
-            var workbookRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            var relsXml =
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
                 '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
                 '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+                '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
                 '</Relationships>';
 
-            var rootRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            var rootRelsXml =
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
                 '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
                 '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
                 '</Relationships>';
 
-            var contentTypesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-                '<Types xmlns="http://schemas.openxmlformats.org/package/2006/package/content-types">' +
+            var contentTypesXml =
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
                 '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
                 '<Default Extension="xml" ContentType="application/xml"/>' +
                 '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
                 '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+                '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
                 '</Types>';
 
-            var files = [
+            var entries = [
                 { name: "[Content_Types].xml", data: encoder.encode(contentTypesXml) },
                 { name: "_rels/.rels", data: encoder.encode(rootRelsXml) },
                 { name: "xl/workbook.xml", data: encoder.encode(workbookXml) },
-                { name: "xl/_rels/workbook.xml.rels", data: encoder.encode(workbookRelsXml) },
-                { name: "xl/worksheets/sheet1.xml", data: encoder.encode(worksheetXml) }
+                { name: "xl/_rels/workbook.xml.rels", data: encoder.encode(relsXml) },
+                { name: "xl/styles.xml", data: encoder.encode(stylesXml) },
+                { name: "xl/worksheets/sheet1.xml", data: encoder.encode(sheetXml) }
             ];
 
             var localParts = [];
             var centralParts = [];
             var offset = 0;
 
-            files.forEach(function (f) {
-                var nameBytes = encoder.encode(f.name);
-                var dataBytes = f.data;
-                var crc = crc32Bytes(dataBytes);
-                var size = dataBytes.length;
+            entries.forEach(function (ent) {
+                var nameBytes = encoder.encode(ent.name);
+                var crc = crc32Bytes(ent.data);
+                var sz = ent.data.length;
 
-                var localHeader = new Uint8Array(30 + nameBytes.length);
-                var lv = new DataView(localHeader.buffer);
+                var localHdr = new Uint8Array(30 + nameBytes.length);
+                var lv = new DataView(localHdr.buffer);
                 lv.setUint32(0, 0x04034b50, true);
                 lv.setUint16(4, 20, true);
                 lv.setUint16(6, 0x0800, true);
                 lv.setUint16(8, 0, true);
                 lv.setUint16(10, 0, true);
-                lv.setUint16(12, 0, true);
+                lv.setUint16(12, 0x0021, true);
                 lv.setUint32(14, crc, true);
-                lv.setUint32(18, size, true);
-                lv.setUint32(22, size, true);
+                lv.setUint32(18, sz, true);
+                lv.setUint32(22, sz, true);
                 lv.setUint16(26, nameBytes.length, true);
                 lv.setUint16(28, 0, true);
-                localHeader.set(nameBytes, 30);
+                localHdr.set(nameBytes, 30);
 
-                localParts.push(localHeader, dataBytes);
+                localParts.push(localHdr, ent.data);
 
-                var centralHeader = new Uint8Array(46 + nameBytes.length);
-                var cv = new DataView(centralHeader.buffer);
+                var cenHdr = new Uint8Array(46 + nameBytes.length);
+                var cv = new DataView(cenHdr.buffer);
                 cv.setUint32(0, 0x02014b50, true);
                 cv.setUint16(4, 20, true);
                 cv.setUint16(6, 20, true);
                 cv.setUint16(8, 0x0800, true);
                 cv.setUint16(10, 0, true);
                 cv.setUint16(12, 0, true);
-                cv.setUint16(14, 0, true);
+                cv.setUint16(14, 0x0021, true);
                 cv.setUint32(16, crc, true);
-                cv.setUint32(20, size, true);
-                cv.setUint32(24, size, true);
+                cv.setUint32(20, sz, true);
+                cv.setUint32(24, sz, true);
                 cv.setUint16(28, nameBytes.length, true);
                 cv.setUint16(30, 0, true);
                 cv.setUint16(32, 0, true);
@@ -5327,22 +5378,20 @@
                 cv.setUint16(36, 0, true);
                 cv.setUint32(38, 0, true);
                 cv.setUint32(42, offset, true);
-                centralHeader.set(nameBytes, 46);
+                cenHdr.set(nameBytes, 46);
 
-                centralParts.push(centralHeader);
-                offset += localHeader.length + dataBytes.length;
+                centralParts.push(cenHdr);
+                offset += localHdr.length + ent.data.length;
             });
 
-            var centralSize = 0;
-            centralParts.forEach(function (p) { centralSize += p.length; });
-
+            var centralSize = centralParts.reduce(function (acc, p) { return acc + p.length; }, 0);
             var eocd = new Uint8Array(22);
             var ev = new DataView(eocd.buffer);
             ev.setUint32(0, 0x06054b50, true);
             ev.setUint16(4, 0, true);
             ev.setUint16(6, 0, true);
-            ev.setUint16(8, files.length, true);
-            ev.setUint16(10, files.length, true);
+            ev.setUint16(8, entries.length, true);
+            ev.setUint16(10, entries.length, true);
             ev.setUint32(12, centralSize, true);
             ev.setUint32(16, offset, true);
             ev.setUint16(20, 0, true);
@@ -5355,232 +5404,206 @@
         document.getElementById("exportCsvBtn").addEventListener("click", function () {
             if (!isAdminUnlocked) return;
             var list = getSortedRecords(getLocalRecords());
-            if (!list.length) {
+            if (!list || list.length === 0) {
                 alert("এক্সপোর্ট করার মতো কোনো ডাটা নেই।");
                 return;
             }
 
             var headers = [
-                "Serial No",
-                "Form No",
-                "Shareholder No",
-                "RJSC Folio No",
-                "Lot Count",
-                "Share Count",
-                "Share Price (BDT)",
-                "Total Amount",
-                "Applicant Name (BN)",
-                "Applicant Name (EN)",
-                "Father Name (BN)",
-                "Father Name (EN)",
-                "Mother Name (BN)",
-                "Mother Name (EN)",
-                "Spouse Name (BN)",
-                "Spouse Name (EN)",
-                "Applicant NID",
-                "Date of Birth",
-                "Applicant Mobile",
-                "TIN Number",
-                "Applicant Email",
-                "Present Division (BN)",
-                "Present Division (EN)",
-                "Present District (BN)",
-                "Present District (EN)",
-                "Present Upazila/City (BN)",
-                "Present Upazila/City (EN)",
-                "Present Detail Address (BN)",
-                "Present Detail Address (EN)",
-                "Permanent Division (BN)",
-                "Permanent Division (EN)",
-                "Permanent District (BN)",
-                "Permanent District (EN)",
-                "Permanent Upazila/City (BN)",
-                "Permanent Upazila/City (EN)",
-                "Permanent Detail Address (BN)",
-                "Permanent Detail Address (EN)",
-                "Nominee Name (BN)",
-                "Nominee Name (EN)",
-                "Nominee Father (BN)",
-                "Nominee Father (EN)",
-                "Nominee Mother (BN)",
-                "Nominee Mother (EN)",
-                "Nominee Spouse (BN)",
-                "Nominee Spouse (EN)",
-                "Relation",
-                "Nominee NID",
-                "Nominee Mobile",
-                "Nominee Email",
-                "Nominee Division (BN)",
-                "Nominee Division (EN)",
-                "Nominee District (BN)",
-                "Nominee District (EN)",
-                "Nominee Upazila/City (BN)",
-                "Nominee Upazila/City (EN)",
-                "Nominee Detail Address (BN)",
-                "Nominee Detail Address (EN)",
-                "Submit Date"
+                "ক্রমিক নাম্বার",
+                "ফরম, শেয়ার ও আরজেএসসি ফোলিও নম্বর",
+                "শেয়ার হিসাব",
+                "আবেদনকারীর নাম (বাংলা)",
+                "Applicant Name (English)",
+                "আবেদনকারীর তথ্য ও নম্বর",
+                "বর্তমান ঠিকানা (বাংলা)",
+                "Present Address (English)",
+                "স্থায়ী ঠিকানা (বাংলা)",
+                "Permanent Address (English)",
+                "নমিনির নাম (বাংলা)",
+                "Nominee Name (English)",
+                "নমিনির তথ্য ও নম্বর",
+                "নমিনির ঠিকানা (বাংলা)",
+                "Nominee Address (English)",
+                "ডকুমেন্টস"
             ];
 
             var rows = [headers];
             list.forEach(function (item, idx) {
                 var lotNum = Number(item.lot || 0);
-                var sharesVal = lotNum * 500;
+                var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
+                var lotDisplay = lotNum > 0 ? (padTwoBn(lotNum) + lotWord) : "-";
+                var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
                 var totalVal = sharesVal * 100;
-                var presBn = getAddressFieldsBn(item, "pres");
-                var presEn = getAddressFieldsEn(item, "pres");
-                var permBn = getAddressFieldsBn(item, "perm");
-                var permEn = getAddressFieldsEn(item, "perm");
-                var nomBn = getAddressFieldsBn(item, "nom");
-                var nomEn = getAddressFieldsEn(item, "nom");
+
+                var docNames = [];
+                if (item.docs) {
+                    if (item.docs.appPhotoImg) docNames.push("ছবি");
+                    if (item.docs.appNidImg) docNames.push("NID");
+                    if (item.docs.appSigImg) docNames.push("স্বাক্ষর");
+                    if (item.docs.nomPhotoImg) docNames.push("নমিনি ছবি");
+                    if (item.docs.nomNidImg) docNames.push("Nominee NID");
+                    if (item.docs.nomSigImg) docNames.push("নমিনি স্বাক্ষর");
+                    if (item.docs.appTinPdfData) docNames.push("TIN PDF");
+                    if (item.docs.appReturnPdfData) docNames.push("Return PDF");
+                }
 
                 rows.push([
-                    idx + 1,
-                    toEn(item.formNo || ""),
-                    toEn(item.shareholderNo || ""),
-                    toEn(item.rjscFolioNo || ""),
-                    lotNum,
-                    sharesVal,
-                    100,
-                    lotNum > 0 ? totalVal : "",
-                    item.appNameBn || "",
-                    item.appNameEn || "",
-                    item.appFatherBn || "",
-                    item.appFatherEn || "",
-                    item.appMotherBn || "",
-                    item.appMotherEn || "",
-                    item.appSpouseBn || "",
-                    item.appSpouseEn || "",
-                    toEn(item.appNid || ""),
-                    item.appDob || "",
-                    toEn(item.appMobile || ""),
-                    toEn(item.appTin || ""),
-                    item.appEmail || "",
-                    presBn.div === "-" ? "" : presBn.div,
-                    presEn.div === "-" ? "" : presEn.div,
-                    presBn.dist === "-" ? "" : presBn.dist,
-                    presEn.dist === "-" ? "" : presEn.dist,
-                    presBn.upz === "-" ? "" : presBn.upz,
-                    presEn.upz === "-" ? "" : presEn.upz,
-                    presBn.det === "-" ? "" : presBn.det,
-                    presEn.det === "-" ? "" : presEn.det,
-                    permBn.div === "-" ? "" : permBn.div,
-                    permEn.div === "-" ? "" : permEn.div,
-                    permBn.dist === "-" ? "" : permBn.dist,
-                    permEn.dist === "-" ? "" : permEn.dist,
-                    permBn.upz === "-" ? "" : permBn.upz,
-                    permEn.upz === "-" ? "" : permEn.upz,
-                    permBn.det === "-" ? "" : permBn.det,
-                    permEn.det === "-" ? "" : permEn.det,
-                    item.nomNameBn || "",
-                    item.nomNameEn || "",
-                    item.nomFatherBn || "",
-                    item.nomFatherEn || "",
-                    item.nomMotherBn || "",
-                    item.nomMotherEn || "",
-                    item.nomSpouseBn || "",
-                    item.nomSpouseEn || "",
-                    item.nomRelation || "",
-                    toEn(item.nomNid || ""),
-                    toEn(item.nomMobile || ""),
-                    item.nomEmail || "",
-                    nomBn.div === "-" ? "" : nomBn.div,
-                    nomEn.div === "-" ? "" : nomEn.div,
-                    nomBn.dist === "-" ? "" : nomBn.dist,
-                    nomEn.dist === "-" ? "" : nomEn.dist,
-                    nomBn.upz === "-" ? "" : nomBn.upz,
-                    nomEn.upz === "-" ? "" : nomEn.upz,
-                    nomBn.det === "-" ? "" : nomBn.det,
-                    nomEn.det === "-" ? "" : nomEn.det,
-                    item.submitDateFormatted || formatFixedSubmitDate(item.submittedAt || item.createdAt)
+                    formatFormNoBn(idx + 1),
+                    [
+                        "ফরম নাম্বার: " + toBn(item.formNo),
+                        "শেয়ারহোল্ডার নাম্বার: " + (formatDisplayCodeBn(item.shareholderNo) || "-"),
+                        "আরজেএসসি ফোলিও নাম্বার: " + (formatDisplayCodeBn(item.rjscFolioNo) || "-")
+                    ].join("\n"),
+                    [
+                        "লট সংখ্যা: " + lotDisplay,
+                        "শেয়ার সংখ্যা: " + (lotNum > 0 ? (formatBD(sharesVal) + " টি") : "-"),
+                        "শেয়ার প্রতি মূল্য: টাকা= ১০০/-",
+                        "মোট টাকা: " + (lotNum > 0 ? ("টাকা= " + formatBD(totalVal) + "/-") : (item.totalAmount || "-"))
+                    ].join("\n"),
+                    [
+                        "নাম: " + (item.appNameBn || "-"),
+                        "পিতা: " + (item.appFatherBn || "-"),
+                        "মাতা: " + (item.appMotherBn || "-"),
+                        "স্বামী বা স্ত্রী: " + (item.appSpouseBn || "-")
+                    ].join("\n"),
+                    [
+                        "Name: " + (item.appNameEn || "-"),
+                        "Father: " + (item.appFatherEn || "-"),
+                        "Mother: " + (item.appMotherEn || "-"),
+                        "Spouse: " + (item.appSpouseEn || "-")
+                    ].join("\n"),
+                    [
+                        "মোবাইল নাম্বার: " + (item.appMobile || "-"),
+                        "NID নাম্বার: " + (item.appNid || "-"),
+                        "TIN নাম্বার: " + (item.appTin || "-"),
+                        "জন্মতারিখ: " + (item.appDob || "-"),
+                        "Email: " + (item.appEmail || "-")
+                    ].join("\n"),
+                    composeDetailedAddressBn(item, "pres").join("\n"),
+                    composeDetailedAddressEn(item, "pres").join("\n"),
+                    composeDetailedAddressBn(item, "perm").join("\n"),
+                    composeDetailedAddressEn(item, "perm").join("\n"),
+                    [
+                        "নাম: " + (item.nomNameBn || "-"),
+                        "পিতা: " + (item.nomFatherBn || "-"),
+                        "মাতা: " + (item.nomMotherBn || "-"),
+                        "স্বামী বা স্ত্রী: " + (item.nomSpouseBn || "-")
+                    ].join("\n"),
+                    [
+                        "Name: " + (item.nomNameEn || "-"),
+                        "Father: " + (item.nomFatherEn || "-"),
+                        "Mother: " + (item.nomMotherEn || "-"),
+                        "Spouse: " + (item.nomSpouseEn || "-")
+                    ].join("\n"),
+                    [
+                        "সম্পর্ক: " + (item.nomRelation || "-"),
+                        "মোবাইল নাম্বার: " + (item.nomMobile || "-"),
+                        "NID নাম্বার: " + (item.nomNid || "-"),
+                        "Email: " + (item.nomEmail || "-")
+                    ].join("\n"),
+                    composeDetailedAddressBn(item, "nom").join("\n"),
+                    composeDetailedAddressEn(item, "nom").join("\n"),
+                    docNames.length ? docNames.join(", ") : "-"
                 ]);
             });
 
-            var blob = buildXlsxBlob(rows);
-            var url = URL.createObjectURL(blob);
+            var b = getCompanyBranding();
+            var safePrefix = (b.companyName || "ELTRON_PRIVATE_LIMITED").replace(/[^A-Za-z0-9_]+/g, "_");
+            var xlsxBlob = buildXlsxBlob(rows);
+            var url = URL.createObjectURL(xlsxBlob);
             var a = document.createElement("a");
             a.href = url;
-            a.download = "ELTRON_Shareholder_Sheet.xlsx";
+            a.download = safePrefix + "_Shareholders.xlsx";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         });
 
-        var tabFormBtn = document.getElementById("tabFormBtn");
-        var tabCompletedBtn = document.getElementById("tabCompletedBtn");
-        var tabAckBtn = document.getElementById("tabAckBtn");
-        var tabSheetBtn = document.getElementById("tabSheetBtn");
-        var tabSettingsBtn = document.getElementById("tabSettingsBtn");
-
-        function setActiveNavTab(activeBtn) {
-            [tabFormBtn, tabCompletedBtn, tabAckBtn, tabSheetBtn, tabSettingsBtn].forEach(function (b) {
-                if (b) b.classList.remove("active");
+        function setActiveNavTab(btnId) {
+            ["tabFormBtn", "tabCompletedBtn", "tabAckBtn", "tabSheetBtn", "tabSettingsBtn"].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.classList.remove("active");
             });
+            var activeBtn = document.getElementById(btnId);
             if (activeBtn) activeBtn.classList.add("active");
         }
 
-        tabFormBtn.addEventListener("click", function () {
-            setActiveNavTab(tabFormBtn);
+        document.getElementById("tabFormBtn").addEventListener("click", function () {
+            setActiveNavTab("tabFormBtn");
             switchToPage("entry-view");
         });
 
-        tabCompletedBtn.addEventListener("click", function () {
+        document.getElementById("tabCompletedBtn").addEventListener("click", function () {
             if (!isAdminUnlocked) return;
-            setActiveNavTab(tabCompletedBtn);
+            setActiveNavTab("tabCompletedBtn");
             renderCompletedTable(getLocalRecords());
             switchToPage("completed-view");
         });
 
-        tabAckBtn.addEventListener("click", function () {
+        document.getElementById("tabAckBtn").addEventListener("click", function () {
             if (!isAdminUnlocked) return;
-            setActiveNavTab(tabAckBtn);
+            setActiveNavTab("tabAckBtn");
             renderCompletedTable(getLocalRecords());
             switchToPage("ack-list-view");
         });
 
-        tabSheetBtn.addEventListener("click", function () {
+        document.getElementById("tabSheetBtn").addEventListener("click", function () {
             if (!isAdminUnlocked) return;
-            setActiveNavTab(tabSheetBtn);
-            drawSheetRows(getLocalRecords());
+            setActiveNavTab("tabSheetBtn");
+            applyRealtimeRecordsList(getLocalRecords());
             switchToPage("sheet-view");
         });
 
-        tabSettingsBtn.addEventListener("click", function () {
+        document.getElementById("tabSettingsBtn").addEventListener("click", function () {
             if (!isMasterAdmin) return;
-            setActiveNavTab(tabSettingsBtn);
+            setActiveNavTab("tabSettingsBtn");
+            initAutoLinks();
             loadBrandingIntoSettingsForm();
             renderAdminSettingsUI();
             switchToPage("settings-view");
         });
 
-        function getActivePageViewId() {
-            if (document.getElementById("preview-page-view").style.display !== "none") return "preview-page-view";
-            if (document.getElementById("sheet-view").style.display !== "none") return "sheet-view";
-            return "entry-view";
-        }
+        function runPrintForActiveView() {
+            var entryVisible = document.getElementById("entry-view").style.display !== "none";
+            var previewVisible = document.getElementById("preview-page-view").style.display !== "none";
+            var sheetVisible = document.getElementById("sheet-view").style.display !== "none";
 
-        function triggerPrintForActiveView() {
-            var activeId = getActivePageViewId();
-            var cls = activeId === "preview-page-view" ? "printing-preview" : (activeId === "sheet-view" ? "printing-sheet" : "printing-entry");
-            document.body.classList.add(cls);
+            document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
+
+            if (previewVisible) {
+                document.body.classList.add("printing-preview");
+            } else if (sheetVisible && isAdminUnlocked) {
+                document.body.classList.add("printing-sheet");
+            } else {
+                if (!entryVisible) {
+                    switchToPage("entry-view");
+                }
+                document.body.classList.add("printing-entry");
+            }
+
             window.print();
+
             setTimeout(function () {
                 document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
             }, 300);
         }
 
-        document.getElementById("printFormBtn").addEventListener("click", triggerPrintForActiveView);
-        document.getElementById("downloadPdfBtn").addEventListener("click", triggerPrintForActiveView);
+        document.getElementById("printFormBtn").addEventListener("click", runPrintForActiveView);
+        document.getElementById("downloadPdfBtn").addEventListener("click", runPrintForActiveView);
 
         initAutoLinks();
         applyBrandingToAllViews();
         loadBrandingIntoSettingsForm();
+        applyPageSize(document.getElementById("pageSizeSelect").value);
         restoreDraftFromStorage();
         restoreAdminSession();
         updateAdminStatusChip();
         renderAdminSettingsUI();
-        startAdminSyncListener();
         startRealtimeDatabaseListener();
+        startAdminSyncListener();
+        syncAuthoritySigToEntryView();
     })();
     </script>
 </body>
