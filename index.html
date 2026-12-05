@@ -41,6 +41,10 @@
             display: none !important;
         }
 
+        body:not(.master-admin-mode) .master-only {
+            display: none !important;
+        }
+
         .admin-center-strip {
             width: 216mm;
             max-width: 100%;
@@ -234,18 +238,54 @@
         .header-center {
             flex: 1;
             text-align: center;
-            padding-top: 8px;
+            padding-top: 6px;
+        }
+
+        .company-brand-block {
+            display: inline-block;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 3px;
+            text-align: center;
         }
 
         .company-name {
-            display: inline-block;
+            display: block;
             font-size: 21px;
             font-weight: 700;
             color: var(--primary);
             text-transform: uppercase;
             line-height: 1.2;
-            padding-bottom: 2px;
-            border-bottom: 2px solid var(--primary);
+        }
+
+        .company-sublines-wrap {
+            margin-top: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+        }
+
+        .company-subline-item {
+            display: block;
+            color: #1e293b;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        .ack-banner-spacer {
+            height: 24px;
+        }
+
+        .ack-title-box {
+            display: inline-block;
+            border: 1.5px solid var(--primary);
+            background: #f8fafc;
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 700;
+            padding: 5px 18px;
+            border-radius: 5px;
+            margin: 4px auto 8px auto;
         }
 
         .header-photos-box {
@@ -617,6 +657,10 @@
             align-items: flex-end;
             margin-top: 16px;
             gap: 10px;
+        }
+
+        .signature-row.ack-sig-row {
+            justify-content: flex-end;
         }
 
         .sig-item {
@@ -998,17 +1042,6 @@
             cursor: pointer;
         }
 
-        .btn-warn-sm {
-            padding: 4px 9px;
-            background: #d97706;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
         .link-copy-row {
             display: flex;
             gap: 8px;
@@ -1026,6 +1059,18 @@
             font-size: 12.5px;
             background: #fff;
             color: #0f172a;
+        }
+
+        .subline-editor-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 6px;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            padding: 6px 8px;
+            border-radius: 5px;
         }
 
         #shareholderTable {
@@ -1296,6 +1341,29 @@
             color: #047857;
         }
 
+        .ack-sheet-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            margin-bottom: 8px;
+            font-size: 12.5px;
+        }
+
+        .ack-sheet-table th,
+        .ack-sheet-table td {
+            border: 1px solid #94a3b8;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .ack-sheet-table th {
+            background: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+            width: 135px;
+        }
+
         @page {
             size: auto portrait;
             margin: 4mm 4mm 4mm 4mm;
@@ -1311,7 +1379,7 @@
                 font-size: 11.4px !important;
                 line-height: 1.28 !important;
             }
-            .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print, #completed-view {
+            .admin-center-strip, .nav-bar, .entry-ok-wrap, .preview-top-bar, .preview-submit-wrap, .addr-middle-divider, .quick-sh-box, .admin-tools-card, .modal, .no-print, #completed-view, #ack-list-view, #settings-view {
                 display: none !important;
             }
 
@@ -1367,11 +1435,21 @@
             .header-center {
                 padding-top: 3px !important;
             }
+            .company-brand-block {
+                border-bottom: 2px solid #000000 !important;
+            }
             .company-name {
-                display: inline-block !important;
+                display: block !important;
                 font-size: 18.5px !important;
                 color: #000000 !important;
-                border-bottom: 2px solid #000000 !important;
+            }
+            .company-subline-item {
+                color: #000000 !important;
+            }
+            .ack-title-box {
+                border-color: #000000 !important;
+                color: #000000 !important;
+                background: #f8fafc !important;
             }
             .photo-slot {
                 width: 62px !important;
@@ -1411,7 +1489,9 @@
             .psf-field-label,
             .psf-field-box,
             .psf-calc-box,
-            .agreement-box {
+            .agreement-box,
+            .ack-sheet-table th,
+            .ack-sheet-table td {
                 font-size: 11.3px !important;
                 line-height: 1.25 !important;
                 color: #000000 !important;
@@ -1470,7 +1550,9 @@
         <div class="nav-buttons">
             <button type="button" class="btn-tab active" id="tabFormBtn">শেয়ার আবেদন ফরম</button>
             <button type="button" class="completed-forms-btn" id="tabCompletedBtn">কমপ্লিটেড ফরম: ০</button>
+            <button type="button" class="completed-forms-btn" id="tabAckBtn">একনলেজমেন্ট: ০</button>
             <button type="button" class="btn-tab" id="tabSheetBtn">শেয়ারহোল্ডার সিট</button>
+            <button type="button" class="btn-tab master-only" id="tabSettingsBtn">সেটিংস</button>
         </div>
         <div class="print-controls">
             <select id="langModeSelect" class="ctrl-select">
@@ -1490,9 +1572,7 @@
     <div id="entry-view" class="sheet-page-container">
         <div class="form-top-header">
             <div class="header-side-spacer"></div>
-            <div class="header-center">
-                <div class="company-name">ELTRON PRIVATE LIMITED</div>
-            </div>
+            <div class="header-center" id="entryCompanyHeaderHost"></div>
             <div class="header-photos-box">
                 <div class="photo-slot">
                     <span id="lblEntryAppPhoto">Applicant Photo</span>
@@ -1864,7 +1944,9 @@
                     <div class="sig-line-label">নমিনির স্বাক্ষর</div>
                 </div>
                 <div class="sig-item">
-                    <div class="sig-img-wrap"></div>
+                    <div class="sig-img-wrap">
+                        <img id="entryAuthSigImg" alt="Authority Signature">
+                    </div>
                     <div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div>
                 </div>
             </div>
@@ -1914,73 +1996,51 @@
         </div>
     </div>
 
+    <div id="ack-list-view" class="completed-view-box admin-only no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 style="color:var(--primary); font-size:18px;">শেয়ারহোল্ডার একনলেজমেন্ট লিস্ট</h2>
+            <span id="ackCountLabel" style="font-weight:700; color:#1e4b85;">মোট একনলেজমেন্ট: ০</span>
+        </div>
+        <div class="completed-scroll-wrap">
+            <table class="completed-list-table">
+                <thead>
+                    <tr>
+                        <th>ক্রমিক নাম্বার</th>
+                        <th>ফরম নাম্বার</th>
+                        <th>নাম</th>
+                        <th>সাবমিট ডেট</th>
+                        <th>অ্যাকশন</th>
+                    </tr>
+                </thead>
+                <tbody id="ackListBody">
+                    <tr><td colspan="5" style="text-align:center;">কোনো একনলেজমেন্ট নেই।</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
     <div id="sheet-view" class="sheet-container admin-only">
         <div class="sheet-header">
             <div>
                 <h2 style="color: var(--primary);">ELTRON PRIVATE LIMITED - শেয়ারহোল্ডার সিট</h2>
-                <p style="font-size: 13.5px; color: #64748b;">এখানে শেয়ারহোল্ডার নাম্বার ও আরজেএসসি ফোলিও নাম্বার ইম্পোর্ট/বসালে সিট ও ফরম উভয় জায়গায় আপডেট হবে</p>
+                <p style="font-size: 13.5px; color: #64748b;">এখানে শেয়ারহোল্ডার নাম্বার ও আরজেএসসি ফোলিও নাম্বার ইম্পোর্ট/বসালে সিট, ফরম ও একনলেজমেন্ট সব জায়গায় আপডেট হবে</p>
             </div>
             <button type="button" class="btn-print" id="exportCsvBtn">Excel ডাউনলোড</button>
         </div>
 
         <div class="admin-tools-card no-print">
-            <strong style="color:var(--primary); font-size:14px;">স্বয়ংক্রিয় লিংকসমূহ (কপি করে ব্যবহার করুন)</strong>
-            <div class="link-copy-row">
-                <span style="font-size:13px; font-weight:700; min-width:130px;">শেয়ারহোল্ডার লিংক:</span>
-                <input type="text" id="publicFormLinkInput" class="link-readonly-input" readonly>
-                <button type="button" id="copyPublicLinkBtn" class="btn-open-completed">কপি করুন</button>
-            </div>
-            <div class="link-copy-row">
-                <span style="font-size:13px; font-weight:700; min-width:130px;">গোপন অ্যাডমিন লিংক:</span>
-                <input type="text" id="secretAdminLinkInput" class="link-readonly-input" readonly>
-                <button type="button" id="copyAdminLinkBtn" class="btn-open-completed">কপি করুন</button>
-            </div>
-
-            <div class="admin-settings-panel">
-                <strong style="color:var(--primary); font-size:14px;">অ্যাডমিন সেটিংস (সেকেন্ডারি অ্যাডমিন যোগ, পাসওয়ার্ড পরিবর্তন ও বাদ দেওয়া)</strong>
-                <p style="font-size:12px; color:#475569; margin-top:2px;">
-                    এখানে যুক্ত করা অ্যাডমিনদের ইউজারনেম ও পাসওয়ার্ড দিলে তারা নিজেদের মোবাইল, পিসি বা ল্যাপটপ থেকে লগইন করে কাজ করতে পারবেন।
-                </p>
-
-                <div class="link-copy-row" style="margin-top:8px;">
-                    <input type="text" id="addStaffUserInput" placeholder="নতুন সেকেন্ডারি ইউজারনেম" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:170px;">
-                    <input type="password" id="addStaffPinInput" placeholder="নতুন পাসওয়ার্ড / পিন" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:160px;">
-                    <button type="button" id="addStaffAdminBtn" class="btn-print" style="padding:6px 12px;">অ্যাডমিন যোগ করুন</button>
-                    <span id="staffAdminListNote" style="font-size:13px; font-weight:700; color:#0369a1;"></span>
-                </div>
-
-                <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:10px;">
-                    <strong style="color:var(--primary); font-size:13px;">নিজের বা যেকোনো অ্যাডমিনের পাসওয়ার্ড পরিবর্তন করুন</strong>
-                    <div class="link-copy-row">
-                        <select id="changePassTargetUser" class="ctrl-select" style="min-width:175px;"></select>
-                        <input type="password" id="newAdminPasswordInput" placeholder="নতুন পাসওয়ার্ড / পিন লিখুন" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:180px;">
-                        <button type="button" id="updateAdminPasswordBtn" class="btn-draft-save" style="padding:6px 12px;">পাসওয়ার্ড আপডেট</button>
-                    </div>
-                </div>
-
-                <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:10px;">
-                    <strong style="color:var(--primary); font-size:13px;">মাস্টার রিকভারি কী (ভুলে গেলে পাসওয়ার্ড/ইউজারনেম রিকভারির জন্য)</strong>
-                    <div class="link-copy-row">
-                        <input type="text" id="masterRecoveryKeyInput" placeholder="আপনার গোপন রিকভারি কী লিখুন" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:210px;">
-                        <button type="button" id="saveRecoveryKeyBtn" class="btn-open-completed" style="padding:6px 12px;">রিকভারি কী সেভ করুন</button>
-                    </div>
-                </div>
-
-                <div class="completed-scroll-wrap">
-                    <table class="admin-accounts-table">
-                        <thead>
-                            <tr>
-                                <th>ক্রমিক</th>
-                                <th>ইউজারনেম</th>
-                                <th>ধরন</th>
-                                <th>অ্যাকশন</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminAccountsTableBody">
-                            <tr><td colspan="4" style="text-align:center;">অ্যাডমিন তালিকা লোড হচ্ছে...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+            <strong style="color:var(--primary); font-size:14px;">কর্তৃপক্ষের স্বাক্ষর আপলোড (ফরম নাম্বার অনুযায়ী)</strong>
+            <p style="font-size:12px; color:#475569; margin-top:2px;">
+                ফরম নাম্বার ও স্বাক্ষরের ছবি সিলেক্ট করে আপলোড করলে ওই একই ফরম নাম্বারের ফরম ও একনলেজমেন্ট কপিতে কর্তৃপক্ষের স্বাক্ষর বসে যাবে। (সব ফরমে কমন রাখতে চাইলে 'সব ফরম (কমন)' নির্বাচন করুন)
+            </p>
+            <div class="link-copy-row" style="margin-top:8px;">
+                <select id="authSigTargetFormSelect" class="ctrl-select" style="min-width:170px;">
+                    <option value="ALL">সব ফরম (কমন)</option>
+                </select>
+                <input type="file" id="authSigUploadFile" accept="image/*" style="font-size:12px;">
+                <button type="button" id="saveAuthoritySigBtn" class="btn-print" style="padding:6px 12px;">স্বাক্ষর আপলোড ও সেভ</button>
+                <button type="button" id="clearAuthoritySigBtn" class="btn-danger-sm" style="padding:6px 10px;">স্বাক্ষর মুছুন</button>
+                <span id="authSigStatusNote" style="font-size:12.5px; font-weight:700; color:#047857;"></span>
             </div>
         </div>
 
@@ -2020,6 +2080,93 @@
                 <tr><td colspan="16" style="text-align:center;">ডাটা লোড হচ্ছে...</td></tr>
             </tbody>
         </table>
+    </div>
+
+    <div id="settings-view" class="completed-view-box admin-only master-only no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 style="color:var(--primary); font-size:18px;">মাস্টার অ্যাডমিন সেটিংস</h2>
+            <span style="font-size:12.5px; font-weight:700; color:#047857;">শুধু মাস্টার অ্যাডমিন দেখতে পাবেন</span>
+        </div>
+
+        <div class="admin-settings-panel">
+            <strong style="color:var(--primary); font-size:14px;">কোম্পানি হেডার ও সাব-লাইন সেটিংস (কোড পরিবর্তন ছাড়াই ফরম ও একনলেজমেন্টে একসাথে আপডেট হবে)</strong>
+            <p style="font-size:12px; color:#475569; margin-top:2px;">
+                কোম্পানির নাম বদলালে বা নিচে ঠিকানা, ইমেইল, মোবাইল/ফোন নম্বর যুক্ত করলে আন্ডারলাইন স্বয়ংক্রিয়ভাবে সব লাইনের নিচে চলে যাবে এবং Firebase-এ সিঙ্ক হবে।
+            </p>
+            <div class="link-copy-row" style="margin-top:8px;">
+                <input type="text" id="companyHeadlineInput" placeholder="কোম্পানির নাম (যেমন: ELTRON PRIVATE LIMITED)" style="flex:1; min-width:220px; padding:6px 9px; border:1px solid #64748b; border-radius:4px;">
+                <label style="font-size:12.5px; font-weight:700;">হেডার ফন্ট সাইজ (px):</label>
+                <input type="number" id="companyHeadlineFontSize" value="21" min="14" max="36" style="width:72px; padding:6px 8px; border:1px solid #64748b; border-radius:4px;">
+                <button type="button" id="addCompanySublineBtn" class="btn-open-completed" style="padding:6px 12px;">+ নিচে লাইন যোগ করুন</button>
+            </div>
+            <div id="companySublinesEditorList"></div>
+            <div class="link-copy-row" style="margin-top:10px;">
+                <button type="button" id="saveCompanyBrandingBtn" class="btn-print" style="padding:7px 16px;">কোম্পানি হেডার ও সাব-লাইন সেভ করুন</button>
+                <span id="companyBrandingStatus" style="font-size:12.5px; font-weight:700; color:#047857;"></span>
+            </div>
+        </div>
+
+        <div class="admin-settings-panel">
+            <strong style="color:var(--primary); font-size:14px;">স্বয়ংক্রিয় লিংকসমূহ (কপি করে ব্যবহার করুন)</strong>
+            <div class="link-copy-row">
+                <span style="font-size:13px; font-weight:700; min-width:130px;">শেয়ারহোল্ডার লিংক:</span>
+                <input type="text" id="publicFormLinkInput" class="link-readonly-input" readonly>
+                <button type="button" id="copyPublicLinkBtn" class="btn-open-completed">কপি করুন</button>
+            </div>
+            <div class="link-copy-row">
+                <span style="font-size:13px; font-weight:700; min-width:130px;">গোপন অ্যাডমিন লিংক:</span>
+                <input type="text" id="secretAdminLinkInput" class="link-readonly-input" readonly>
+                <button type="button" id="copyAdminLinkBtn" class="btn-open-completed">কপি করুন</button>
+            </div>
+        </div>
+
+        <div class="admin-settings-panel">
+            <strong style="color:var(--primary); font-size:14px;">অ্যাডমিন ম্যানেজমেন্ট (নতুন অ্যাডমিন যোগ, নাম/পাসওয়ার্ড পরিবর্তন ও বাদ দেওয়া)</strong>
+            <p style="font-size:12px; color:#475569; margin-top:2px;">
+                সেকেন্ডারি অ্যাডমিনদের গোপন অ্যাডমিন লিংক ও লগইন তথ্য দিলে তারা নিজেদের মোবাইল, পিসি বা ল্যাপটপ থেকে কাজ করতে পারবেন; তবে তারা এই সেটিংস অপশন পাবেন না।
+            </p>
+
+            <div class="link-copy-row" style="margin-top:8px;">
+                <input type="text" id="addStaffUserInput" placeholder="নতুন সেকেন্ডারি ইউজারনেম" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:170px;">
+                <input type="password" id="addStaffPinInput" placeholder="নতুন পাসওয়ার্ড / পিন" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:160px;">
+                <button type="button" id="addStaffAdminBtn" class="btn-print" style="padding:6px 12px;">অ্যাডমিন যোগ করুন</button>
+                <span id="staffAdminListNote" style="font-size:13px; font-weight:700; color:#0369a1;"></span>
+            </div>
+
+            <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:10px;">
+                <strong style="color:var(--primary); font-size:13px;">অ্যাডমিনের ইউজারনেম / পাসওয়ার্ড পরিবর্তন করুন</strong>
+                <div class="link-copy-row">
+                    <select id="changePassTargetUser" class="ctrl-select" style="min-width:175px;"></select>
+                    <input type="text" id="editAdminUsernameInput" placeholder="নতুন ইউজারনেম (ঐচ্ছিক)" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:165px;">
+                    <input type="password" id="newAdminPasswordInput" placeholder="নতুন পাসওয়ার্ড / পিন (ঐচ্ছিক)" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:180px;">
+                    <button type="button" id="updateAdminPasswordBtn" class="btn-draft-save" style="padding:6px 12px;">আপডেট সেভ করুন</button>
+                </div>
+            </div>
+
+            <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:10px;">
+                <strong style="color:var(--primary); font-size:13px;">মাস্টার রিকভারি কী (ভুলে গেলে পাসওয়ার্ড/ইউজারনেম রিকভারির জন্য)</strong>
+                <div class="link-copy-row">
+                    <input type="text" id="masterRecoveryKeyInput" placeholder="আপনার গোপন রিকভারি কী লিখুন" style="padding:6px 9px; border:1px solid #64748b; border-radius:4px; min-width:210px;">
+                    <button type="button" id="saveRecoveryKeyBtn" class="btn-open-completed" style="padding:6px 12px;">রিকভারি কী সেভ করুন</button>
+                </div>
+            </div>
+
+            <div class="completed-scroll-wrap">
+                <table class="admin-accounts-table">
+                    <thead>
+                        <tr>
+                            <th>ক্রমিক</th>
+                            <th>ইউজারনেম</th>
+                            <th>ধরন</th>
+                            <th>অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminAccountsTableBody">
+                        <tr><td colspan="4" style="text-align:center;">অ্যাডমিন তালিকা লোড হচ্ছে...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
     <div id="adminAuthModal" class="modal">
@@ -2276,6 +2423,8 @@
         var RTDB_COUNTER_PATH = RTDB_ROOT + "/meta/lastSeq";
         var RTDB_ADMINS_PATH = RTDB_ROOT + "/admins/accounts";
         var RTDB_RECOVERY_PATH = RTDB_ROOT + "/admins/recoveryHash";
+        var RTDB_BRANDING_PATH = RTDB_ROOT + "/meta/branding";
+        var RTDB_AUTHSIG_PATH = RTDB_ROOT + "/meta/authoritySigs";
 
         if (useRealtimeDb && typeof firebase !== "undefined") {
             try {
@@ -2291,8 +2440,12 @@
         var ADMIN_USERS_KEY = "eltron_admin_accounts_v2";
         var ADMIN_RECOVERY_KEY = "eltron_admin_recovery_v1";
         var ADMIN_SESSION_KEY = "eltron_admin_session_v1";
+        var BRANDING_STORAGE_KEY = "eltron_company_branding_v1";
+        var AUTHSIG_STORAGE_KEY = "eltron_authority_sigs_v1";
         var SECRET_ADMIN_PARAM = "eltron_master";
+
         var isAdminUnlocked = false;
+        var isMasterAdmin = false;
         var currentLoggedInAdmin = "";
 
         var MAX_IMAGE_BYTES = 200 * 1024;
@@ -2313,20 +2466,265 @@
             return "h_" + h1.toString(16) + "_" + h2.toString(16);
         }
 
-        function setAdminSessionState(active, userName) {
+        function getDefaultBranding() {
+            return {
+                companyName: "ELTRON PRIVATE LIMITED",
+                headlineFontSize: 21,
+                sublines: []
+            };
+        }
+
+        function getCompanyBranding() {
+            try {
+                var raw = JSON.parse(localStorage.getItem(BRANDING_STORAGE_KEY) || "null");
+                if (!raw || typeof raw !== "object") return getDefaultBranding();
+                return {
+                    companyName: String(raw.companyName || "ELTRON PRIVATE LIMITED").trim() || "ELTRON PRIVATE LIMITED",
+                    headlineFontSize: Number(raw.headlineFontSize) || 21,
+                    sublines: Array.isArray(raw.sublines) ? raw.sublines.map(function (s) {
+                        return {
+                            text: String((s && s.text) || ""),
+                            fontSize: Number((s && s.fontSize) || 11.5)
+                        };
+                    }) : []
+                };
+            } catch (e) {
+                return getDefaultBranding();
+            }
+        }
+
+        function saveCompanyBranding(brandingObj, syncCloud) {
+            var clean = {
+                companyName: String(brandingObj.companyName || "ELTRON PRIVATE LIMITED").trim() || "ELTRON PRIVATE LIMITED",
+                headlineFontSize: Math.max(12, Math.min(40, Number(brandingObj.headlineFontSize) || 21)),
+                sublines: (brandingObj.sublines || []).map(function (s) {
+                    return {
+                        text: String(s.text || "").trim(),
+                        fontSize: Math.max(8, Math.min(24, Number(s.fontSize) || 11.5))
+                    };
+                }).filter(function (s) { return s.text !== ""; })
+            };
+            localStorage.setItem(BRANDING_STORAGE_KEY, JSON.stringify(clean));
+            applyBrandingToAllViews();
+            if (syncCloud !== false && useRealtimeDb && rtdb) {
+                rtdb.ref(RTDB_BRANDING_PATH).set(clean).catch(function () {});
+            }
+        }
+
+        function buildCompanyHeaderHtml(isAckMode) {
+            var b = getCompanyBranding();
+            var subHtml = "";
+            if (b.sublines && b.sublines.length > 0) {
+                subHtml = '<div class="company-sublines-wrap">' + b.sublines.map(function (s) {
+                    return '<span class="company-subline-item" style="font-size:' + Number(s.fontSize || 11.5) + 'px;">' + escapeHtml(s.text) + '</span>';
+                }).join("") + '</div>';
+            }
+            var ackExtra = isAckMode
+                ? '<div class="ack-banner-spacer"></div><div class="ack-title-box">শেয়ারহোল্ডার একনলেজমেন্ট</div>'
+                : "";
+
+            return (
+                '<div class="company-brand-block">' +
+                    '<div class="company-name" style="font-size:' + Number(b.headlineFontSize || 21) + 'px;">' + escapeHtml(b.companyName) + '</div>' +
+                    subHtml +
+                '</div>' +
+                ackExtra
+            );
+        }
+
+        function applyBrandingToAllViews() {
+            var entryHost = document.getElementById("entryCompanyHeaderHost");
+            if (entryHost) entryHost.innerHTML = buildCompanyHeaderHtml(false);
+            if (document.getElementById("preview-page-view").style.display !== "none") {
+                var prevBody = document.getElementById("previewPrintViewBody");
+                if (prevBody) prevBody.innerHTML = buildPrintStyleFormHtml(collectCurrentFormRecord(), true);
+            }
+            if (currentOpenedCompletedItem && !isEditingCompletedForm) {
+                var scBody = document.getElementById("singleCompletedBody");
+                if (scBody) scBody.innerHTML = buildPrintStyleFormHtml(currentOpenedCompletedItem, false);
+            }
+            if (currentOpenedAckItem) {
+                var ackBody = document.getElementById("singleCompletedBody");
+                if (ackBody) ackBody.innerHTML = buildAcknowledgementHtml(currentOpenedAckItem);
+            }
+        }
+
+        var draftSublines = [];
+
+        function renderSublinesEditor() {
+            var host = document.getElementById("companySublinesEditorList");
+            if (!host) return;
+            host.innerHTML = "";
+            if (!draftSublines.length) {
+                host.innerHTML = '<div style="font-size:12px; color:#64748b; margin-top:6px;">নিচে কোনো অতিরিক্ত লাইন যুক্ত করা হয়নি। চাইলে "+ নিচে লাইন যোগ করুন" চাপুন।</div>';
+                return;
+            }
+            draftSublines.forEach(function (sub, idx) {
+                var row = document.createElement("div");
+                row.className = "subline-editor-row";
+                row.innerHTML =
+                    '<span style="font-size:12px; font-weight:700;">লাইন ' + toBn(idx + 1) + ':</span>' +
+                    '<input type="text" class="sub-txt-inp" value="' + escapeHtml(sub.text) + '" placeholder="যেমন: ঠিকানা / ইমেইল / মোবাইল / ফোন" style="flex:1; min-width:180px; padding:5px 8px; border:1px solid #64748b; border-radius:4px;">' +
+                    '<label style="font-size:12px; font-weight:700;">ফন্ট (px):</label>' +
+                    '<input type="number" class="sub-sz-inp" value="' + Number(sub.fontSize || 11.5) + '" min="8" max="24" style="width:66px; padding:5px 6px; border:1px solid #64748b; border-radius:4px;">' +
+                    '<button type="button" class="btn-danger-sm">মুছুন</button>';
+
+                row.querySelector(".sub-txt-inp").addEventListener("input", function () {
+                    draftSublines[idx].text = this.value;
+                });
+                row.querySelector(".sub-sz-inp").addEventListener("input", function () {
+                    draftSublines[idx].fontSize = Number(this.value) || 11.5;
+                });
+                row.querySelector(".btn-danger-sm").addEventListener("click", function () {
+                    draftSublines.splice(idx, 1);
+                    renderSublinesEditor();
+                });
+                host.appendChild(row);
+            });
+        }
+
+        function loadBrandingIntoSettingsForm() {
+            var b = getCompanyBranding();
+            var nameInp = document.getElementById("companyHeadlineInput");
+            var szInp = document.getElementById("companyHeadlineFontSize");
+            if (nameInp) nameInp.value = b.companyName;
+            if (szInp) szInp.value = b.headlineFontSize;
+            draftSublines = b.sublines.map(function (s) {
+                return { text: s.text, fontSize: s.fontSize };
+            });
+            renderSublinesEditor();
+        }
+
+        document.getElementById("addCompanySublineBtn").addEventListener("click", function () {
+            draftSublines.push({ text: "", fontSize: 11.5 });
+            renderSublinesEditor();
+        });
+
+        document.getElementById("saveCompanyBrandingBtn").addEventListener("click", function () {
+            if (!isMasterAdmin) return;
+            var nameVal = document.getElementById("companyHeadlineInput").value.trim();
+            var fontVal = Number(document.getElementById("companyHeadlineFontSize").value) || 21;
+            saveCompanyBranding({
+                companyName: nameVal || "ELTRON PRIVATE LIMITED",
+                headlineFontSize: fontVal,
+                sublines: draftSublines
+            }, true);
+            loadBrandingIntoSettingsForm();
+            var st = document.getElementById("companyBrandingStatus");
+            if (st) st.innerText = "✓ কোম্পানি হেডার ও সাব-লাইন সেভ হয়েছে!";
+        });
+
+        function getAuthoritySigsMap() {
+            try {
+                var raw = JSON.parse(localStorage.getItem(AUTHSIG_STORAGE_KEY) || "{}");
+                return (raw && typeof raw === "object") ? raw : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveAuthoritySigsMap(mapObj, syncCloud) {
+            localStorage.setItem(AUTHSIG_STORAGE_KEY, JSON.stringify(mapObj || {}));
+            syncAuthoritySigToEntryView();
+            if (syncCloud !== false && useRealtimeDb && rtdb) {
+                rtdb.ref(RTDB_AUTHSIG_PATH).set(mapObj || {}).catch(function () {});
+            }
+        }
+
+        function getAuthoritySigForForm(formNoVal) {
+            var map = getAuthoritySigsMap();
+            var num = parseInt(toEn(formNoVal || ""), 10);
+            if (num && map["form_" + num]) return map["form_" + num];
+            return map.ALL || "";
+        }
+
+        function syncAuthoritySigToEntryView() {
+            var nextFormNo = v("formNo");
+            var sigUrl = getAuthoritySigForForm(nextFormNo);
+            setImgDisplay("entryAuthSigImg", null, sigUrl);
+        }
+
+        function refreshAuthoritySigFormDropdown(list) {
+            var sel = document.getElementById("authSigTargetFormSelect");
+            if (!sel) return;
+            var prev = sel.value || "ALL";
+            var sorted = getSortedRecords(list || getLocalRecords());
+            sel.innerHTML = '<option value="ALL">সব ফরম (কমন)</option>';
+            sorted.forEach(function (item, idx) {
+                var num = parseInt(toEn(item.formNo || ""), 10) || Number(item.serialOrder) || (idx + 1);
+                var bnNo = padTwoBn(num);
+                var opt = document.createElement("option");
+                opt.value = "form_" + num;
+                opt.textContent = "ফরম নাম্বার: " + bnNo + (item.appNameBn ? (" (" + item.appNameBn + ")") : "");
+                sel.appendChild(opt);
+            });
+            if (prev) sel.value = prev;
+        }
+
+        var pendingAuthSigDataUrl = "";
+
+        document.getElementById("authSigUploadFile").addEventListener("change", function () {
+            var f = this.files[0];
+            if (!f) {
+                pendingAuthSigDataUrl = "";
+                return;
+            }
+            var self = this;
+            processFreeImageFile(f, "কর্তৃপক্ষের স্বাক্ষর", function (dataUrl) {
+                pendingAuthSigDataUrl = dataUrl;
+                document.getElementById("authSigStatusNote").innerText = "স্বাক্ষর নির্বাচন হয়েছে — 'স্বাক্ষর আপলোড ও সেভ' চাপুন।";
+            }, function () {
+                self.value = "";
+                pendingAuthSigDataUrl = "";
+            });
+        });
+
+        document.getElementById("saveAuthoritySigBtn").addEventListener("click", function () {
+            if (!isAdminUnlocked) return;
+            if (!pendingAuthSigDataUrl) {
+                alert("আগে কর্তৃপক্ষের স্বাক্ষরের ছবি নির্বাচন করুন।");
+                return;
+            }
+            var targetKey = document.getElementById("authSigTargetFormSelect").value || "ALL";
+            var map = getAuthoritySigsMap();
+            map[targetKey] = pendingAuthSigDataUrl;
+            saveAuthoritySigsMap(map, true);
+            document.getElementById("authSigStatusNote").innerText = "✓ কর্তৃপক্ষের স্বাক্ষর সেভ ও সিঙ্ক হয়েছে!";
+        });
+
+        document.getElementById("clearAuthoritySigBtn").addEventListener("click", function () {
+            if (!isAdminUnlocked) return;
+            var targetKey = document.getElementById("authSigTargetFormSelect").value || "ALL";
+            var map = getAuthoritySigsMap();
+            delete map[targetKey];
+            saveAuthoritySigsMap(map, true);
+            pendingAuthSigDataUrl = "";
+            document.getElementById("authSigUploadFile").value = "";
+            document.getElementById("authSigStatusNote").innerText = "✓ কর্তৃপক্ষের স্বাক্ষর মুছে ফেলা হয়েছে।";
+        });
+
+        function setAdminSessionState(active, userName, role) {
             isAdminUnlocked = !!active;
+            isMasterAdmin = !!(active && role === "master");
             currentLoggedInAdmin = active ? (userName || "") : "";
+
             if (active) {
                 document.body.classList.add("admin-unlocked");
+                if (isMasterAdmin) {
+                    document.body.classList.add("master-admin-mode");
+                } else {
+                    document.body.classList.remove("master-admin-mode");
+                }
                 try {
                     localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
                         loggedIn: true,
                         user: currentLoggedInAdmin,
+                        role: isMasterAdmin ? "master" : "secondary",
                         at: new Date().toISOString()
                     }));
                 } catch (e) {}
             } else {
-                document.body.classList.remove("admin-unlocked", "lang-bn", "lang-en");
+                document.body.classList.remove("admin-unlocked", "master-admin-mode", "lang-bn", "lang-en");
                 var langSel = document.getElementById("langModeSelect");
                 if (langSel) langSel.value = "both";
                 try {
@@ -2348,7 +2746,9 @@
                 var sess = JSON.parse(raw);
                 var accounts = getAdminAccounts();
                 if (sess && sess.loggedIn && accounts.length > 0) {
-                    setAdminSessionState(true, sess.user || accounts[0].username || "");
+                    var matched = accounts.find(function (a) { return a.username === sess.user; });
+                    var roleVal = matched ? matched.role : (sess.role || "secondary");
+                    setAdminSessionState(true, sess.user || accounts[0].username || "", roleVal);
                 }
             } catch (e) {}
         }
@@ -2455,12 +2855,11 @@
 
         function saveAdminAccounts(list, syncCloud) {
             var normalized = (list || []).map(function (acc) {
-                var obj = {
+                return {
                     username: String(acc.username || "").trim(),
                     role: acc.role === "master" ? "master" : "secondary",
                     passHash: acc.passHash || (acc.pin ? hashSecretSync(acc.pin) : "")
                 };
-                return obj;
             }).filter(function (a) { return !!a.username && !!a.passHash; });
 
             localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(normalized));
@@ -2505,6 +2904,23 @@
                     localStorage.setItem(ADMIN_RECOVERY_KEY, recHash);
                 }
             });
+
+            rtdb.ref(RTDB_BRANDING_PATH).on("value", function (snap) {
+                var bVal = snap.val();
+                if (bVal && typeof bVal === "object") {
+                    localStorage.setItem(BRANDING_STORAGE_KEY, JSON.stringify(bVal));
+                    applyBrandingToAllViews();
+                    loadBrandingIntoSettingsForm();
+                }
+            });
+
+            rtdb.ref(RTDB_AUTHSIG_PATH).on("value", function (snap) {
+                var sVal = snap.val();
+                if (sVal && typeof sVal === "object") {
+                    localStorage.setItem(AUTHSIG_STORAGE_KEY, JSON.stringify(sVal));
+                    syncAuthoritySigToEntryView();
+                }
+            });
         }
 
         function renderAdminSettingsUI() {
@@ -2528,7 +2944,9 @@
                     opt.textContent = acc.username + (acc.role === "master" ? " (মাস্টার)" : " (সেকেন্ডারি)");
                     selectEl.appendChild(opt);
                 });
-                if (prevVal) selectEl.value = prevVal;
+                if (prevVal && Array.from(selectEl.options).some(function (o) { return o.value === prevVal; })) {
+                    selectEl.value = prevVal;
+                }
             }
 
             if (!tbody) return;
@@ -2555,7 +2973,7 @@
 
                 if (canDelete) {
                     tr.querySelector(".btn-danger-sm").addEventListener("click", function () {
-                        if (!isAdminUnlocked) return;
+                        if (!isMasterAdmin) return;
                         if (!confirm("আপনি কি '" + acc.username + "' অ্যাডমিনকে বাদ দিতে চান?")) return;
                         var filtered = getAdminAccounts().filter(function (item) {
                             return item.username !== acc.username;
@@ -2589,6 +3007,7 @@
 
             if (shInput) shInput.value = foundSh;
             if (folioInput) folioInput.value = foundFolio;
+            syncAuthoritySigToEntryView();
         }
 
         function cleanLotNumber(val) {
@@ -2636,7 +3055,8 @@
             var accounts = getAdminAccounts();
             var dbState = useRealtimeDb ? "RTDB Live" : "Local Mode";
             if (isAdminUnlocked) {
-                chip.innerText = "অ্যাডমিন সক্রিয়: " + (currentLoggedInAdmin || "Admin") + " (" + dbState + ")";
+                var roleBn = isMasterAdmin ? "মাস্টার" : "সেকেন্ডারি";
+                chip.innerText = "অ্যাডমিন সক্রিয়: " + (currentLoggedInAdmin || "Admin") + " [" + roleBn + "] (" + dbState + ")";
             } else if (accounts.length > 0) {
                 chip.innerText = "অ্যাডমিন লকড (" + dbState + ")";
             } else {
@@ -2691,7 +3111,7 @@
         });
 
         document.getElementById("adminLogoutBtn").addEventListener("click", function () {
-            setAdminSessionState(false, "");
+            setAdminSessionState(false, "", "");
             switchToPage("entry-view");
         });
 
@@ -2748,7 +3168,7 @@
             }
 
             if (matchedAcc) {
-                setAdminSessionState(true, matchedAcc.username);
+                setAdminSessionState(true, matchedAcc.username, matchedAcc.role);
                 document.getElementById("adminAuthModal").style.display = "none";
                 applyRealtimeRecordsList(getLocalRecords());
             } else {
@@ -2826,7 +3246,7 @@
         });
 
         document.getElementById("addStaffAdminBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
+            if (!isMasterAdmin) return;
             var u = document.getElementById("addStaffUserInput").value.trim();
             var p = document.getElementById("addStaffPinInput").value.trim();
             if (!u || !p) {
@@ -2853,27 +3273,50 @@
         });
 
         document.getElementById("updateAdminPasswordBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
+            if (!isMasterAdmin) return;
             var targetUser = document.getElementById("changePassTargetUser").value;
+            var newUserName = document.getElementById("editAdminUsernameInput").value.trim();
             var newPass = document.getElementById("newAdminPasswordInput").value.trim();
-            if (!targetUser || !newPass) {
-                alert("অ্যাডমিন নির্বাচন করে নতুন পাসওয়ার্ড লিখুন।");
+
+            if (!targetUser) {
+                alert("অ্যাডমিন নির্বাচন করুন।");
+                return;
+            }
+            if (!newUserName && !newPass) {
+                alert("নতুন ইউজারনেম অথবা নতুন পাসওয়ার্ড—অন্তত একটি লিখুন।");
                 return;
             }
 
-            var updated = getAdminAccounts().map(function (acc) {
+            var accounts = getAdminAccounts();
+            if (newUserName && newUserName !== targetUser && accounts.some(function (a) { return a.username === newUserName; })) {
+                alert("এই নতুন ইউজারনেমটি ইতিমধ্যে ব্যবহৃত হচ্ছে।");
+                return;
+            }
+
+            var finalUser = newUserName || targetUser;
+            var updated = accounts.map(function (acc) {
                 if (acc.username === targetUser) {
-                    return Object.assign({}, acc, { passHash: hashSecretSync(newPass) });
+                    return {
+                        username: finalUser,
+                        role: acc.role,
+                        passHash: newPass ? hashSecretSync(newPass) : acc.passHash
+                    };
                 }
                 return acc;
             });
+
             saveAdminAccounts(updated, true);
+            if (currentLoggedInAdmin === targetUser) {
+                currentLoggedInAdmin = finalUser;
+                setAdminSessionState(true, finalUser, isMasterAdmin ? "master" : "secondary");
+            }
+            document.getElementById("editAdminUsernameInput").value = "";
             document.getElementById("newAdminPasswordInput").value = "";
-            alert("'" + targetUser + "' এর পাসওয়ার্ড আপডেট হয়েছে।");
+            alert("অ্যাডমিন তথ্য সফলভাবে আপডেট হয়েছে।");
         });
 
         document.getElementById("saveRecoveryKeyBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
+            if (!isMasterAdmin) return;
             var newKey = document.getElementById("masterRecoveryKeyInput").value.trim();
             if (!newKey) {
                 alert("নতুন রিকভারি কী লিখুন।");
@@ -2900,6 +3343,10 @@
             if (currentOpenedCompletedItem && !isEditingCompletedForm) {
                 var bodyEl = document.getElementById("singleCompletedBody");
                 if (bodyEl) bodyEl.innerHTML = buildPrintStyleFormHtml(currentOpenedCompletedItem, false);
+            }
+            if (currentOpenedAckItem) {
+                var ackBodyEl = document.getElementById("singleCompletedBody");
+                if (ackBodyEl) ackBodyEl.innerHTML = buildAcknowledgementHtml(currentOpenedAckItem);
             }
         });
 
@@ -3443,6 +3890,11 @@
             if (btn) btn.innerText = "কমপ্লিটেড ফরম: " + toBn(Number(count) || 0);
             var lbl = document.getElementById("completedCountLabel");
             if (lbl) lbl.innerText = "মোট জমা: " + toBn(Number(count) || 0);
+
+            var ackBtn = document.getElementById("tabAckBtn");
+            if (ackBtn) ackBtn.innerText = "একনলেজমেন্ট: " + toBn(Number(count) || 0);
+            var ackLbl = document.getElementById("ackCountLabel");
+            if (ackLbl) ackLbl.innerText = "মোট একনলেজমেন্ট: " + toBn(Number(count) || 0);
         }
 
         function getSortedRecords(list) {
@@ -3457,24 +3909,30 @@
             var sorted = getSortedRecords(list);
             updateCompletedButtonCount(sorted.length);
             var tbody = document.getElementById("completedListBody");
+            var ackBody = document.getElementById("ackListBody");
+
             if (!tbody) return;
 
             if (sorted.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">কোনো কমপ্লিটেড ফরম নেই।</td></tr>';
+                if (ackBody) ackBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">কোনো একনলেজমেন্ট নেই।</td></tr>';
                 return;
             }
 
             tbody.innerHTML = "";
+            if (ackBody) ackBody.innerHTML = "";
+
             sorted.forEach(function (item, idx) {
                 var serialBn = formatFormNoBn(idx + 1);
                 var formNoBn = toBn(item.formNo || serialBn);
                 var fixedSubmitDate = item.submitDateFormatted || formatFixedSubmitDate(item.submittedAt || item.createdAt);
+                var displayName = item.appNameBn || item.appNameEn || "-";
 
                 var tr = document.createElement("tr");
                 tr.innerHTML =
                     "<td><strong>" + escapeHtml(serialBn) + "</strong></td>" +
                     "<td><strong>" + escapeHtml(formNoBn) + "</strong></td>" +
-                    "<td>" + escapeHtml(item.appNameBn || item.appNameEn || "-") + "</td>" +
+                    "<td>" + escapeHtml(displayName) + "</td>" +
                     "<td>" + escapeHtml(fixedSubmitDate) + "</td>" +
                     '<td><button type="button" class="btn-open-completed">ওপেন</button></td>';
 
@@ -3482,6 +3940,21 @@
                     openCompletedFormModal(item, serialBn, fixedSubmitDate);
                 });
                 tbody.appendChild(tr);
+
+                if (ackBody) {
+                    var ackTr = document.createElement("tr");
+                    ackTr.innerHTML =
+                        "<td><strong>" + escapeHtml(serialBn) + "</strong></td>" +
+                        "<td><strong>" + escapeHtml(formNoBn) + "</strong></td>" +
+                        "<td>" + escapeHtml(displayName) + "</td>" +
+                        "<td>" + escapeHtml(fixedSubmitDate) + "</td>" +
+                        '<td><button type="button" class="btn-open-completed">ওপেন</button></td>';
+
+                    ackTr.querySelector(".btn-open-completed").addEventListener("click", function () {
+                        openAcknowledgementModal(item, serialBn, fixedSubmitDate);
+                    });
+                    ackBody.appendChild(ackTr);
+                }
             });
         }
 
@@ -3490,6 +3963,7 @@
             saveLocalRecords(sorted);
             renderCompletedTable(sorted);
             drawSheetRows(sorted);
+            refreshAuthoritySigFormDropdown(sorted);
             var formNoEl = document.getElementById("formNo");
             var nextNo = formatFormNoBn(sorted.length + 1);
             if (formNoEl) formNoEl.value = nextNo;
@@ -3506,6 +3980,7 @@
                 var nextSeq = Math.max(seqVal, localCount) + 1;
                 var formNoEl = document.getElementById("formNo");
                 if (formNoEl) formNoEl.value = formatFormNoBn(nextSeq);
+                syncAuthoritySigToEntryView();
             });
 
             rtdb.ref(RTDB_RECORDS_PATH).on("value", function (snap) {
@@ -3527,6 +4002,7 @@
         }
 
         var currentOpenedCompletedItem = null;
+        var currentOpenedAckItem = null;
         var isEditingCompletedForm = false;
 
         function resolvePresAddrBn(item) {
@@ -3587,6 +4063,10 @@
             var nomSig = (item.docs && item.docs.nomSigImg)
                 ? '<img src="' + item.docs.nomSigImg + '" style="display:block;max-height:32px;max-width:145px;object-fit:contain;">'
                 : '';
+            var authSigUrl = getAuthoritySigForForm(item.formNo);
+            var authSig = authSigUrl
+                ? '<img src="' + authSigUrl + '" style="display:block;max-height:32px;max-width:145px;object-fit:contain;">'
+                : '';
 
             var presBn = getAddressFieldsBn(item, "pres");
             var presEn = getAddressFieldsEn(item, "pres");
@@ -3602,7 +4082,7 @@
             return (
                 '<div class="form-top-header">' +
                     '<div class="header-side-spacer"></div>' +
-                    '<div class="header-center"><div class="company-name">ELTRON PRIVATE LIMITED</div></div>' +
+                    '<div class="header-center">' + buildCompanyHeaderHtml(false) + '</div>' +
                     '<div class="header-photos-box">' +
                         '<div class="photo-slot">' + appPhoto + '</div>' +
                         '<div class="photo-slot">' + nomPhoto + '</div>' +
@@ -3723,7 +4203,72 @@
                 '<div class="signature-row">' +
                     '<div class="sig-item"><div class="sig-img-wrap">' + appSig + '</div><div class="sig-line-label">আবেদনকারীর স্বাক্ষর</div></div>' +
                     '<div class="sig-item"><div class="sig-img-wrap">' + nomSig + '</div><div class="sig-line-label">নমিনির স্বাক্ষর</div></div>' +
-                    '<div class="sig-item"><div class="sig-img-wrap"></div><div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div></div>' +
+                    '<div class="sig-item"><div class="sig-img-wrap">' + authSig + '</div><div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div></div>' +
+                '</div>'
+            );
+        }
+
+        function buildAcknowledgementHtml(item) {
+            var lotNum = Number(item.lot || 0);
+            var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
+            var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
+            var totalVal = sharesVal * 100;
+            var authSigUrl = getAuthoritySigForForm(item.formNo);
+            var authSig = authSigUrl
+                ? '<img src="' + authSigUrl + '" style="display:block;max-height:32px;max-width:145px;object-fit:contain;">'
+                : '';
+
+            function dualRow(labelBn, valBn, labelEn, valEn) {
+                return (
+                    '<div class="two-col-rows">' +
+                        psfBoxRow(labelBn, valBn, false, "only-bn-field") +
+                        psfBoxRow(labelEn, valEn, false, "only-en-field") +
+                    '</div>'
+                );
+            }
+
+            return (
+                '<div style="text-align:center; margin-bottom:6px;">' +
+                    buildCompanyHeaderHtml(true) +
+                '</div>' +
+
+                '<div class="num-serial-line">' +
+                    '<div class="inline-num-group form-no-group">' +
+                        '<label>ফরম নাম্বার:</label>' +
+                        '<div class="form-no-auto">' + escapeHtml(toBn(item.formNo)) + '</div>' +
+                    '</div>' +
+                    '<div class="inline-num-group sh-mid-group">' +
+                        '<label>শেয়ারহোল্ডার নাম্বার:</label>' +
+                        '<div class="sh-number-auto-display">' + escapeHtml(formatDisplayCodeBn(item.shareholderNo) || "-") + '</div>' +
+                    '</div>' +
+                    '<div class="inline-num-group folio-right-group">' +
+                        '<label>আরজেএসসি ফোলিও নাম্বার:</label>' +
+                        '<div class="sh-number-auto-display">' + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo) || "-") + '</div>' +
+                    '</div>' +
+                '</div>' +
+
+                '<div class="share-calc-strip keep-two-col">' +
+                    '<div class="psf-calc-box">লট সংখ্যা : ' + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum) + lotWord) : "-") + '</div>' +
+                    '<div class="psf-calc-box">শেয়ার সংখ্যা : ' + (sharesVal > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + '</div>' +
+                    '<div class="psf-calc-box">টাকা= ১০০/-</div>' +
+                    '<div class="psf-calc-box">টাকা= ' + (lotNum > 0 ? escapeHtml(formatBD(totalVal) + "/-") : "-") + '</div>' +
+                '</div>' +
+
+                '<div class="section-title">শেয়ারহোল্ডার একনলেজমেন্ট তথ্য</div>' +
+                dualRow("আবেদনকারীর নাম", item.appNameBn, "Applicant Name", item.appNameEn) +
+                dualRow("পিতার নাম", item.appFatherBn, "Father's Name", item.appFatherEn) +
+                dualRow("মাতার নাম", item.appMotherBn, "Mother's Name", item.appMotherEn) +
+                dualRow("স্বামী বা স্ত্রীর নাম", item.appSpouseBn, "Spouse Name", item.appSpouseEn) +
+
+                '<div class="two-col-rows" style="margin-top:4px;">' +
+                    psfBoxRow("NID Number", item.appNid, false, "") +
+                    psfBoxRow("Mobile Number", item.appMobile, false, "") +
+                    psfBoxRow("Email", item.appEmail, false, "") +
+                    psfBoxRow("সাবমিট ডেট", item.submitDateFormatted || formatFixedSubmitDate(item.submittedAt || item.createdAt), false, "") +
+                '</div>' +
+
+                '<div class="signature-row ack-sig-row" style="margin-top:24px;">' +
+                    '<div class="sig-item"><div class="sig-img-wrap">' + authSig + '</div><div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div></div>' +
                 '</div>'
             );
         }
@@ -4061,11 +4606,11 @@
             }
         }
 
-        function buildStandalonePrintableDocument(item) {
+        function buildStandalonePrintableDocument(item, isAckDoc) {
             var langMode = document.getElementById("langModeSelect").value || "both";
             var sz = document.getElementById("pageSizeSelect").value === "a4" ? "A4" : "legal";
             var bodyClass = langMode === "bn" ? "lang-bn" : (langMode === "en" ? "lang-en" : "");
-            var innerFormHtml = buildPrintStyleFormHtml(item, false);
+            var innerFormHtml = isAckDoc ? buildAcknowledgementHtml(item) : buildPrintStyleFormHtml(item, false);
 
             return (
                 "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>ELTRON_Form_" + escapeHtml(toBn(item.formNo)) + "</title>" +
@@ -4078,7 +4623,12 @@
                 ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;padding-top:0;margin-bottom:4px;gap:8px;}" +
                 ".header-side-spacer{width:132px;flex-shrink:0;}" +
                 ".header-center{flex:1;text-align:center;padding-top:3px;}" +
-                ".company-name{display:inline-block;font-size:18.5px;font-weight:700;color:#000000;border-bottom:2px solid #000000;padding-bottom:1px;}" +
+                ".company-brand-block{display:inline-block;border-bottom:2px solid #000000;padding-bottom:2px;text-align:center;}" +
+                ".company-name{display:block;font-size:18.5px;font-weight:700;color:#000000;}" +
+                ".company-sublines-wrap{margin-top:2px;display:flex;flex-direction:column;align-items:center;gap:1px;}" +
+                ".company-subline-item{display:block;color:#000000;font-weight:600;}" +
+                ".ack-banner-spacer{height:22px;}" +
+                ".ack-title-box{display:inline-block;border:1.5px solid #000000;background:#f8fafc;color:#000000;font-size:14.5px;font-weight:700;padding:4px 16px;border-radius:4px;margin:4px auto 6px auto;}" +
                 ".header-photos-box{display:flex;gap:6px;flex-shrink:0;}" +
                 ".photo-slot{width:62px;height:76px;border:1.5px solid #000000;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;overflow:hidden;text-align:center;}" +
                 ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.5px solid #000000;padding:4px 8px;border-radius:4px;margin-bottom:4px;gap:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
@@ -4098,6 +4648,7 @@
                 ".psf-field-box.multiline{min-height:30px;}" +
                 ".agreement-box{background:#fffbeb;border:1px solid #334155;padding:4.5px 8px;border-radius:3px;font-weight:700;margin-top:5px;color:#000000;}" +
                 ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-bottom:2px;page-break-inside:avoid;break-inside:avoid;}" +
+                ".signature-row.ack-sig-row{justify-content:flex-end;}" +
                 ".sig-item{display:flex;flex-direction:column;align-items:center;min-width:145px;}" +
                 ".sig-img-wrap{height:32px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
                 ".sig-img-wrap img{max-height:30px;max-width:145px;object-fit:contain;}" +
@@ -4111,13 +4662,35 @@
 
         function openCompletedFormModal(item, serialBn, submitDateStr) {
             currentOpenedCompletedItem = item;
+            currentOpenedAckItem = null;
             isEditingCompletedForm = false;
             var editToggleBtn = document.getElementById("singleFormEditToggleBtn");
-            if (editToggleBtn) editToggleBtn.innerText = "এডিট করুন";
+            if (editToggleBtn) {
+                editToggleBtn.style.display = isAdminUnlocked ? "inline-block" : "none";
+                editToggleBtn.innerText = "এডিট করুন";
+            }
             document.getElementById("singleCompletedTitle").innerText =
                 "ক্রমিক: " + serialBn + " | ফরম নাম্বার: " + toBn(item.formNo) + " | সাবমিট ডেট: " + submitDateStr;
 
             document.getElementById("singleCompletedBody").innerHTML = buildPrintStyleFormHtml(item, false);
+            var modal = document.getElementById("singleCompletedModal");
+            modal.style.display = "block";
+            modal.scrollTop = 0;
+            modal.scrollLeft = 0;
+        }
+
+        function openAcknowledgementModal(item, serialBn, submitDateStr) {
+            if (!isAdminUnlocked) return;
+            currentOpenedAckItem = item;
+            currentOpenedCompletedItem = null;
+            isEditingCompletedForm = false;
+            var editToggleBtn = document.getElementById("singleFormEditToggleBtn");
+            if (editToggleBtn) editToggleBtn.style.display = "none";
+
+            document.getElementById("singleCompletedTitle").innerText =
+                "একনলেজমেন্ট | ক্রমিক: " + serialBn + " | ফরম নাম্বার: " + toBn(item.formNo) + " | সাবমিট ডেট: " + submitDateStr;
+
+            document.getElementById("singleCompletedBody").innerHTML = buildAcknowledgementHtml(item);
             var modal = document.getElementById("singleCompletedModal");
             modal.style.display = "block";
             modal.scrollTop = 0;
@@ -4141,13 +4714,16 @@
 
         document.getElementById("singleFormBackBtn").addEventListener("click", function () {
             currentOpenedCompletedItem = null;
+            currentOpenedAckItem = null;
             isEditingCompletedForm = false;
             document.getElementById("singleCompletedModal").style.display = "none";
         });
 
         document.getElementById("singleFormPrintBtn").addEventListener("click", function () {
-            if (!currentOpenedCompletedItem) return;
-            var htmlStr = buildStandalonePrintableDocument(currentOpenedCompletedItem)
+            var targetItem = currentOpenedAckItem || currentOpenedCompletedItem;
+            if (!targetItem) return;
+            var isAck = !!currentOpenedAckItem;
+            var htmlStr = buildStandalonePrintableDocument(targetItem, isAck)
                 .replace("</body></html>", "<script>window.onload=function(){window.print();window.close();};<\/script></body></html>");
             var win = window.open("", "_blank");
             win.document.write(htmlStr);
@@ -4155,8 +4731,10 @@
         });
 
         document.getElementById("singleFormDownloadBtn").addEventListener("click", function () {
-            if (!currentOpenedCompletedItem) return;
-            var htmlStr = buildStandalonePrintableDocument(currentOpenedCompletedItem)
+            var targetItem = currentOpenedAckItem || currentOpenedCompletedItem;
+            if (!targetItem) return;
+            var isAck = !!currentOpenedAckItem;
+            var htmlStr = buildStandalonePrintableDocument(targetItem, isAck)
                 .replace("</body></html>", "<script>window.onload=function(){window.print();};<\/script></body></html>");
             var win = window.open("", "_blank");
             win.document.write(htmlStr);
@@ -4250,7 +4828,7 @@
                 if (newFolioNo !== "") patchData.rjscFolioNo = cleanFolio;
 
                 rtdb.ref(RTDB_RECORDS_PATH + "/" + formKey).update(patchData).then(function () {
-                    if (callback) callback(true, "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য Realtime Database ও সিটে আপডেট হয়েছে।");
+                    if (callback) callback(true, "ফরম নাম্বার " + padTwoBn(targetNum) + "-এর তথ্য Realtime Database, সিট ও একনলেজমেন্টে আপডেট হয়েছে।");
                 }).catch(function () {
                     if (callback) callback(matched, matched ? "লোকাল ডাটা আপডেট হয়েছে।" : "এই ফরম নাম্বারটি পাওয়া যায়নি।");
                 });
@@ -4273,11 +4851,14 @@
         });
 
         function switchToPage(targetId) {
-            document.getElementById("entry-view").style.display = "none";
-            document.getElementById("preview-page-view").style.display = "none";
-            document.getElementById("completed-view").style.display = "none";
-            document.getElementById("sheet-view").style.display = "none";
-            document.getElementById(targetId).style.display = (targetId === "entry-view" || targetId === "preview-page-view") ? "flex" : "block";
+            ["entry-view", "preview-page-view", "completed-view", "ack-list-view", "sheet-view", "settings-view"].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.style.display = "none";
+            });
+            var activeEl = document.getElementById(targetId);
+            if (activeEl) {
+                activeEl.style.display = (targetId === "entry-view" || targetId === "preview-page-view") ? "flex" : "block";
+            }
             window.scrollTo({ top: 0, behavior: "instant" });
         }
 
@@ -4589,393 +5170,418 @@
             var title = document.getElementById("modalTitle").innerText;
             var imgSrc = document.getElementById("modalImg").src;
             var sz = document.getElementById("pageSizeSelect").value === "a4" ? "A4" : "legal";
+            var b = getCompanyBranding();
             var win = window.open("", "_blank");
             win.document.write(
                 "<!DOCTYPE html><html><head><title>" + title + "</title>" +
                 "<style>@page{size:" + sz + " portrait;margin:8mm;}body{font-family:'Noto Sans Bengali',sans-serif;text-align:center;margin:0;}" +
                 "h2{display:inline-block;margin-bottom:4px;color:#0f294a;border-bottom:2px solid #0f294a;}h4{margin-top:4px;color:#334155;}" +
                 "img{max-width:100%;max-height:240mm;border:1px solid #cbd5e1;margin-top:8px;}</style></head><body>" +
-                "<div><h2>ELTRON PRIVATE LIMITED</h2></div><h4>" + title + "</h4>" +
+                "<div><h2>" + escapeHtml(b.companyName) + "</h2></div><h4>" + title + "</h4>" +
                 '<img src="' + imgSrc + '" alt="Document">' +
                 "<script>window.onload=function(){window.print();window.close();};<\/script></body></html>"
             );
             win.document.close();
         });
 
-        /* Clean, reliable OpenXML (.xlsx) generator with line-by-line stacked rows (\n) and exact row height */
-        (function () {
-            function xmlEscape(str) {
-                return String(str === undefined || str === null ? "" : str)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&apos;");
-            }
-
-            function colIndexToLetter(colIdx) {
-                var letter = "";
-                var n = colIdx + 1;
-                while (n > 0) {
-                    var rem = (n - 1) % 26;
-                    letter = String.fromCharCode(65 + rem) + letter;
-                    n = Math.floor((n - 1) / 26);
+        /* Clean, reliable OpenXML (.xlsx) generator with line-by-line cells */
+        function crc32Table() {
+            var tbl = new Uint32Array(256);
+            for (var n = 0; n < 256; n++) {
+                var c = n;
+                for (var k = 0; k < 8; k++) {
+                    c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
                 }
-                return letter;
+                tbl[n] = c >>> 0;
             }
+            return tbl;
+        }
+        var CRC_TABLE = crc32Table();
 
-            function crc32(bytes) {
-                var table = crc32.table;
-                if (!table) {
-                    table = new Uint32Array(256);
-                    for (var i = 0; i < 256; i++) {
-                        var c = i;
-                        for (var k = 0; k < 8; k++) {
-                            c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-                        }
-                        table[i] = c >>> 0;
-                    }
-                    crc32.table = table;
-                }
-                var crc = 0xffffffff;
-                for (var j = 0; j < bytes.length; j++) {
-                    crc = table[(crc ^ bytes[j]) & 0xff] ^ (crc >>> 8);
-                }
-                return (crc ^ 0xffffffff) >>> 0;
+        function crc32Bytes(bytes) {
+            var crc = 0xffffffff;
+            for (var i = 0; i < bytes.length; i++) {
+                crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
             }
+            return (crc ^ 0xffffffff) >>> 0;
+        }
 
-            function buildZipUint8Array(entries) {
-                var encoder = new TextEncoder();
-                var parts = [];
-                var centralParts = [];
-                var offset = 0;
+        function xmlEscape(s) {
+            return String(s === undefined || s === null ? "" : s)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&apos;");
+        }
 
-                entries.forEach(function (entry) {
-                    var nameBytes = encoder.encode(entry.name);
-                    var dataBytes = typeof entry.data === "string" ? encoder.encode(entry.data) : entry.data;
-                    var checksum = crc32(dataBytes);
-                    var size = dataBytes.length;
-
-                    var localHeader = new Uint8Array(30 + nameBytes.length);
-                    var lv = new DataView(localHeader.buffer);
-                    lv.setUint32(0, 0x04034b50, true);
-                    lv.setUint16(4, 20, true);
-                    lv.setUint16(6, 0x0800, true);
-                    lv.setUint16(8, 0, true);
-                    lv.setUint16(10, 0, true);
-                    lv.setUint16(12, 0, true);
-                    lv.setUint32(14, checksum, true);
-                    lv.setUint32(18, size, true);
-                    lv.setUint32(22, size, true);
-                    lv.setUint16(26, nameBytes.length, true);
-                    lv.setUint16(28, 0, true);
-                    localHeader.set(nameBytes, 30);
-
-                    parts.push(localHeader, dataBytes);
-
-                    var centralHeader = new Uint8Array(46 + nameBytes.length);
-                    var cv = new DataView(centralHeader.buffer);
-                    cv.setUint32(0, 0x02014b50, true);
-                    cv.setUint16(4, 20, true);
-                    cv.setUint16(6, 20, true);
-                    cv.setUint16(8, 0x0800, true);
-                    cv.setUint16(10, 0, true);
-                    cv.setUint16(12, 0, true);
-                    cv.setUint16(14, 0, true);
-                    cv.setUint32(16, checksum, true);
-                    cv.setUint32(20, size, true);
-                    cv.setUint32(24, size, true);
-                    cv.setUint16(28, nameBytes.length, true);
-                    cv.setUint16(30, 0, true);
-                    cv.setUint16(32, 0, true);
-                    cv.setUint16(34, 0, true);
-                    cv.setUint16(36, 0, true);
-                    cv.setUint32(38, 0, true);
-                    cv.setUint32(42, offset, true);
-                    centralHeader.set(nameBytes, 46);
-
-                    centralParts.push(centralHeader);
-                    offset += localHeader.length + size;
-                });
-
-                var centralSize = 0;
-                centralParts.forEach(function (ch) { centralSize += ch.length; });
-
-                var eocd = new Uint8Array(22);
-                var ev = new DataView(eocd.buffer);
-                ev.setUint32(0, 0x06054b50, true);
-                ev.setUint16(4, 0, true);
-                ev.setUint16(6, 0, true);
-                ev.setUint16(8, entries.length, true);
-                ev.setUint16(10, entries.length, true);
-                ev.setUint32(12, centralSize, true);
-                ev.setUint32(16, offset, true);
-                ev.setUint16(20, 0, true);
-
-                var totalLength = offset + centralSize + eocd.length;
-                var out = new Uint8Array(totalLength);
-                var pos = 0;
-                parts.forEach(function (p) { out.set(p, pos); pos += p.length; });
-                centralParts.forEach(function (c) { out.set(c, pos); pos += c.length; });
-                out.set(eocd, pos);
-                return out;
+        function colIndexToName(idx) {
+            var name = "";
+            var n = idx + 1;
+            while (n > 0) {
+                var rem = (n - 1) % 26;
+                name = String.fromCharCode(65 + rem) + name;
+                n = Math.floor((n - 1) / 26);
             }
+            return name;
+        }
 
-            function countLinesWithWrap(lines, colWidth) {
-                var maxCharsPerLine = Math.max(24, Math.floor((colWidth - 2) * 1.45));
-                var total = 0;
-                lines.forEach(function (line) {
-                    var txt = String(line || "");
-                    if (!txt) {
-                        total += 1;
+        function buildXlsxBlob(rows) {
+            var encoder = new TextEncoder();
+            var sheetRowsXml = [];
+
+            rows.forEach(function (rowArr, rIdx) {
+                var excelRowNum = rIdx + 1;
+                var cellsXml = [];
+                rowArr.forEach(function (val, cIdx) {
+                    var ref = colIndexToName(cIdx) + excelRowNum;
+                    var strVal = String(val === undefined || val === null ? "" : val);
+                    if (rIdx > 0 && (cIdx === 0 || cIdx === 5 || cIdx === 6) && /^[0-9]+$/.test(strVal)) {
+                        cellsXml.push('<c r="' + ref + '" t="n"><v>' + strVal + '</v></c>');
                     } else {
-                        total += Math.max(1, Math.ceil(txt.length / maxCharsPerLine));
+                        cellsXml.push('<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEscape(strVal) + '</t></is></c>');
                     }
                 });
-                return Math.max(1, total);
-            }
-
-            document.getElementById("exportCsvBtn").addEventListener("click", function () {
-                var table = document.getElementById("shareholderTable");
-                if (!table) return;
-
-                var headers = [];
-                table.querySelectorAll("thead th").forEach(function (th, idx, arr) {
-                    if (idx < arr.length - 1) {
-                        headers.push(th.textContent.replace(/\s+/g, " ").trim());
-                    }
-                });
-
-                var colWidths = headers.map(function (h) {
-                    if (h.indexOf("ঠিকানা") !== -1 || h.indexOf("Address") !== -1) return 62;
-                    if (h.indexOf("তথ্য") !== -1 || h.indexOf("ফোলিও") !== -1) return 46;
-                    if (h.indexOf("ক্রমিক") !== -1) return 14;
-                    return 38;
-                });
-
-                var rowsData = [];
-                table.querySelectorAll("tbody tr").forEach(function (tr) {
-                    var cells = tr.querySelectorAll("td");
-                    if (cells.length <= 1) return;
-
-                    var rowObj = {
-                        cells: [],
-                        maxLines: 1
-                    };
-
-                    for (var i = 0; i < cells.length - 1; i++) {
-                        var cell = cells[i];
-                        var lineEls = cell.querySelectorAll(".sheet-line-row");
-                        var lines = [];
-
-                        if (lineEls.length > 0) {
-                            lineEls.forEach(function (el) {
-                                var cleanLine = el.textContent.replace(/\s+/g, " ").trim();
-                                if (cleanLine) lines.push(cleanLine);
-                            });
-                        } else {
-                            var plain = cell.textContent.replace(/\s+/g, " ").trim();
-                            if (plain) lines.push(plain);
-                        }
-
-                        if (lines.length === 0) lines.push("-");
-                        var stackedText = lines.join("\n");
-                        rowObj.cells.push(stackedText);
-
-                        var wrapped = countLinesWithWrap(lines, colWidths[i] || 38);
-                        if (wrapped > rowObj.maxLines) {
-                            rowObj.maxLines = wrapped;
-                        }
-                    }
-
-                    rowsData.push(rowObj);
-                });
-
-                var colsXml = "<cols>";
-                colWidths.forEach(function (w, idx) {
-                    colsXml += '<col min="' + (idx + 1) + '" max="' + (idx + 1) + '" width="' + w + '" customWidth="1"/>';
-                });
-                colsXml += "</cols>";
-
-                var sheetDataXml = "<sheetData>";
-
-                sheetDataXml += '<row r="1" ht="26" customHeight="1">';
-                headers.forEach(function (hText, cIdx) {
-                    var ref = colIndexToLetter(cIdx) + "1";
-                    sheetDataXml += '<c r="' + ref + '" s="1" t="inlineStr"><is><t xml:space="preserve">' + xmlEscape(hText) + '</t></is></c>';
-                });
-                sheetDataXml += "</row>";
-
-                rowsData.forEach(function (rObj, rIdx) {
-                    var excelRowNum = rIdx + 2;
-                    var rowHeightPt = Math.max(22, rObj.maxLines * 17.5 + 6);
-                    sheetDataXml += '<row r="' + excelRowNum + '" ht="' + rowHeightPt.toFixed(1) + '" customHeight="1">';
-                    rObj.cells.forEach(function (cellVal, cIdx) {
-                        var ref = colIndexToLetter(cIdx) + excelRowNum;
-                        sheetDataXml += '<c r="' + ref + '" s="2" t="inlineStr"><is><t xml:space="preserve">' + xmlEscape(cellVal) + '</t></is></c>';
-                    });
-                    sheetDataXml += "</row>";
-                });
-
-                sheetDataXml += "</sheetData>";
-
-                var worksheetXml =
-                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-                    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-                    '<sheetViews><sheetView workbookViewId="0"/></sheetViews>' +
-                    '<sheetFormatPr defaultRowHeight="20"/>' +
-                    colsXml +
-                    sheetDataXml +
-                    '</worksheet>';
-
-                var stylesXml =
-                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-                    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-                    '<fonts count="2">' +
-                        '<font><sz val="11"/><name val="Noto Sans Bengali"/><color rgb="FF0F172A"/></font>' +
-                        '<font><b/><sz val="11"/><name val="Noto Sans Bengali"/><color rgb="FFFFFFFF"/></font>' +
-                    '</fonts>' +
-                    '<fills count="3">' +
-                        '<fill><patternFill patternType="none"/></fill>' +
-                        '<fill><patternFill patternType="gray125"/></fill>' +
-                        '<fill><patternFill patternType="solid"><fgColor rgb="FF0F294A"/></patternFill></fill>' +
-                    '</fills>' +
-                    '<borders count="2">' +
-                        '<border><left/><right/><top/><bottom/></border>' +
-                        '<border>' +
-                            '<left style="thin"><color rgb="FFCBD5E1"/></left>' +
-                            '<right style="thin"><color rgb="FFCBD5E1"/></right>' +
-                            '<top style="thin"><color rgb="FFCBD5E1"/></top>' +
-                            '<bottom style="thin"><color rgb="FFCBD5E1"/></bottom>' +
-                        '</border>' +
-                    '</borders>' +
-                    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-                    '<cellXfs count="3">' +
-                        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
-                        '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
-                        '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
-                    '</cellXfs>' +
-                    '</styleSheet>';
-
-                var workbookXml =
-                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-                    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
-                    '<sheets><sheet name="Shareholders" sheetId="1" r:id="rId1"/></sheets>' +
-                    '</workbook>';
-
-                var workbookRelsXml =
-                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-                    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-                    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
-                    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
-                    '</Relationships>';
-
-                var rootRelsXml =
-                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-                    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-                    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
-                    '</Relationships>';
-
-                var contentTypesXml =
-                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-                    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/types">' +
-                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
-                    '<Default Extension="xml" ContentType="application/xml"/>' +
-                    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
-                    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
-                    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
-                    '</Types>';
-
-                var zipBytes = buildZipUint8Array([
-                    { name: "[Content_Types].xml", data: contentTypesXml },
-                    { name: "_rels/.rels", data: rootRelsXml },
-                    { name: "xl/workbook.xml", data: workbookXml },
-                    { name: "xl/_rels/workbook.xml.rels", data: workbookRelsXml },
-                    { name: "xl/styles.xml", data: stylesXml },
-                    { name: "xl/worksheets/sheet1.xml", data: worksheetXml }
-                ]);
-
-                var blob = new Blob([zipBytes], {
-                    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                });
-                var url = URL.createObjectURL(blob);
-                var a = document.createElement("a");
-                a.href = url;
-                a.download = "ELTRON_Shareholders_Sheet.xlsx";
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                sheetRowsXml.push('<row r="' + excelRowNum + '">' + cellsXml.join("") + '</row>');
             });
-        })();
 
-        function setActiveNavTab(btnId) {
-            ["tabFormBtn", "tabCompletedBtn", "tabSheetBtn"].forEach(function (id) {
-                var el = document.getElementById(id);
-                if (el) {
-                    if (id === "tabCompletedBtn") {
-                        el.style.background = (id === btnId) ? "#0f294a" : "#eef2ff";
-                        el.style.color = (id === btnId) ? "#fff" : "#0f294a";
-                    } else {
-                        el.classList.toggle("active", id === btnId);
-                    }
-                }
+            var worksheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+                '<sheetData>' + sheetRowsXml.join("") + '</sheetData>' +
+                '</worksheet>';
+
+            var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+                '<sheets><sheet name="Shareholders" sheetId="1" r:id="rId1"/></sheets>' +
+                '</workbook>';
+
+            var workbookRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+                '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+                '</Relationships>';
+
+            var rootRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+                '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+                '</Relationships>';
+
+            var contentTypesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                '<Types xmlns="http://schemas.openxmlformats.org/package/2006/package/content-types">' +
+                '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+                '<Default Extension="xml" ContentType="application/xml"/>' +
+                '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+                '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+                '</Types>';
+
+            var files = [
+                { name: "[Content_Types].xml", data: encoder.encode(contentTypesXml) },
+                { name: "_rels/.rels", data: encoder.encode(rootRelsXml) },
+                { name: "xl/workbook.xml", data: encoder.encode(workbookXml) },
+                { name: "xl/_rels/workbook.xml.rels", data: encoder.encode(workbookRelsXml) },
+                { name: "xl/worksheets/sheet1.xml", data: encoder.encode(worksheetXml) }
+            ];
+
+            var localParts = [];
+            var centralParts = [];
+            var offset = 0;
+
+            files.forEach(function (f) {
+                var nameBytes = encoder.encode(f.name);
+                var dataBytes = f.data;
+                var crc = crc32Bytes(dataBytes);
+                var size = dataBytes.length;
+
+                var localHeader = new Uint8Array(30 + nameBytes.length);
+                var lv = new DataView(localHeader.buffer);
+                lv.setUint32(0, 0x04034b50, true);
+                lv.setUint16(4, 20, true);
+                lv.setUint16(6, 0x0800, true);
+                lv.setUint16(8, 0, true);
+                lv.setUint16(10, 0, true);
+                lv.setUint16(12, 0, true);
+                lv.setUint32(14, crc, true);
+                lv.setUint32(18, size, true);
+                lv.setUint32(22, size, true);
+                lv.setUint16(26, nameBytes.length, true);
+                lv.setUint16(28, 0, true);
+                localHeader.set(nameBytes, 30);
+
+                localParts.push(localHeader, dataBytes);
+
+                var centralHeader = new Uint8Array(46 + nameBytes.length);
+                var cv = new DataView(centralHeader.buffer);
+                cv.setUint32(0, 0x02014b50, true);
+                cv.setUint16(4, 20, true);
+                cv.setUint16(6, 20, true);
+                cv.setUint16(8, 0x0800, true);
+                cv.setUint16(10, 0, true);
+                cv.setUint16(12, 0, true);
+                cv.setUint16(14, 0, true);
+                cv.setUint32(16, crc, true);
+                cv.setUint32(20, size, true);
+                cv.setUint32(24, size, true);
+                cv.setUint16(28, nameBytes.length, true);
+                cv.setUint16(30, 0, true);
+                cv.setUint16(32, 0, true);
+                cv.setUint16(34, 0, true);
+                cv.setUint16(36, 0, true);
+                cv.setUint32(38, 0, true);
+                cv.setUint32(42, offset, true);
+                centralHeader.set(nameBytes, 46);
+
+                centralParts.push(centralHeader);
+                offset += localHeader.length + dataBytes.length;
+            });
+
+            var centralSize = 0;
+            centralParts.forEach(function (p) { centralSize += p.length; });
+
+            var eocd = new Uint8Array(22);
+            var ev = new DataView(eocd.buffer);
+            ev.setUint32(0, 0x06054b50, true);
+            ev.setUint16(4, 0, true);
+            ev.setUint16(6, 0, true);
+            ev.setUint16(8, files.length, true);
+            ev.setUint16(10, files.length, true);
+            ev.setUint32(12, centralSize, true);
+            ev.setUint32(16, offset, true);
+            ev.setUint16(20, 0, true);
+
+            return new Blob(localParts.concat(centralParts, [eocd]), {
+                type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             });
         }
 
-        document.getElementById("tabFormBtn").addEventListener("click", function () {
-            setActiveNavTab("tabFormBtn");
+        document.getElementById("exportCsvBtn").addEventListener("click", function () {
+            if (!isAdminUnlocked) return;
+            var list = getSortedRecords(getLocalRecords());
+            if (!list.length) {
+                alert("এক্সপোর্ট করার মতো কোনো ডাটা নেই।");
+                return;
+            }
+
+            var headers = [
+                "Serial No",
+                "Form No",
+                "Shareholder No",
+                "RJSC Folio No",
+                "Lot Count",
+                "Share Count",
+                "Share Price (BDT)",
+                "Total Amount",
+                "Applicant Name (BN)",
+                "Applicant Name (EN)",
+                "Father Name (BN)",
+                "Father Name (EN)",
+                "Mother Name (BN)",
+                "Mother Name (EN)",
+                "Spouse Name (BN)",
+                "Spouse Name (EN)",
+                "Applicant NID",
+                "Date of Birth",
+                "Applicant Mobile",
+                "TIN Number",
+                "Applicant Email",
+                "Present Division (BN)",
+                "Present Division (EN)",
+                "Present District (BN)",
+                "Present District (EN)",
+                "Present Upazila/City (BN)",
+                "Present Upazila/City (EN)",
+                "Present Detail Address (BN)",
+                "Present Detail Address (EN)",
+                "Permanent Division (BN)",
+                "Permanent Division (EN)",
+                "Permanent District (BN)",
+                "Permanent District (EN)",
+                "Permanent Upazila/City (BN)",
+                "Permanent Upazila/City (EN)",
+                "Permanent Detail Address (BN)",
+                "Permanent Detail Address (EN)",
+                "Nominee Name (BN)",
+                "Nominee Name (EN)",
+                "Nominee Father (BN)",
+                "Nominee Father (EN)",
+                "Nominee Mother (BN)",
+                "Nominee Mother (EN)",
+                "Nominee Spouse (BN)",
+                "Nominee Spouse (EN)",
+                "Relation",
+                "Nominee NID",
+                "Nominee Mobile",
+                "Nominee Email",
+                "Nominee Division (BN)",
+                "Nominee Division (EN)",
+                "Nominee District (BN)",
+                "Nominee District (EN)",
+                "Nominee Upazila/City (BN)",
+                "Nominee Upazila/City (EN)",
+                "Nominee Detail Address (BN)",
+                "Nominee Detail Address (EN)",
+                "Submit Date"
+            ];
+
+            var rows = [headers];
+            list.forEach(function (item, idx) {
+                var lotNum = Number(item.lot || 0);
+                var sharesVal = lotNum * 500;
+                var totalVal = sharesVal * 100;
+                var presBn = getAddressFieldsBn(item, "pres");
+                var presEn = getAddressFieldsEn(item, "pres");
+                var permBn = getAddressFieldsBn(item, "perm");
+                var permEn = getAddressFieldsEn(item, "perm");
+                var nomBn = getAddressFieldsBn(item, "nom");
+                var nomEn = getAddressFieldsEn(item, "nom");
+
+                rows.push([
+                    idx + 1,
+                    toEn(item.formNo || ""),
+                    toEn(item.shareholderNo || ""),
+                    toEn(item.rjscFolioNo || ""),
+                    lotNum,
+                    sharesVal,
+                    100,
+                    lotNum > 0 ? totalVal : "",
+                    item.appNameBn || "",
+                    item.appNameEn || "",
+                    item.appFatherBn || "",
+                    item.appFatherEn || "",
+                    item.appMotherBn || "",
+                    item.appMotherEn || "",
+                    item.appSpouseBn || "",
+                    item.appSpouseEn || "",
+                    toEn(item.appNid || ""),
+                    item.appDob || "",
+                    toEn(item.appMobile || ""),
+                    toEn(item.appTin || ""),
+                    item.appEmail || "",
+                    presBn.div === "-" ? "" : presBn.div,
+                    presEn.div === "-" ? "" : presEn.div,
+                    presBn.dist === "-" ? "" : presBn.dist,
+                    presEn.dist === "-" ? "" : presEn.dist,
+                    presBn.upz === "-" ? "" : presBn.upz,
+                    presEn.upz === "-" ? "" : presEn.upz,
+                    presBn.det === "-" ? "" : presBn.det,
+                    presEn.det === "-" ? "" : presEn.det,
+                    permBn.div === "-" ? "" : permBn.div,
+                    permEn.div === "-" ? "" : permEn.div,
+                    permBn.dist === "-" ? "" : permBn.dist,
+                    permEn.dist === "-" ? "" : permEn.dist,
+                    permBn.upz === "-" ? "" : permBn.upz,
+                    permEn.upz === "-" ? "" : permEn.upz,
+                    permBn.det === "-" ? "" : permBn.det,
+                    permEn.det === "-" ? "" : permEn.det,
+                    item.nomNameBn || "",
+                    item.nomNameEn || "",
+                    item.nomFatherBn || "",
+                    item.nomFatherEn || "",
+                    item.nomMotherBn || "",
+                    item.nomMotherEn || "",
+                    item.nomSpouseBn || "",
+                    item.nomSpouseEn || "",
+                    item.nomRelation || "",
+                    toEn(item.nomNid || ""),
+                    toEn(item.nomMobile || ""),
+                    item.nomEmail || "",
+                    nomBn.div === "-" ? "" : nomBn.div,
+                    nomEn.div === "-" ? "" : nomEn.div,
+                    nomBn.dist === "-" ? "" : nomBn.dist,
+                    nomEn.dist === "-" ? "" : nomEn.dist,
+                    nomBn.upz === "-" ? "" : nomBn.upz,
+                    nomEn.upz === "-" ? "" : nomEn.upz,
+                    nomBn.det === "-" ? "" : nomBn.det,
+                    nomEn.det === "-" ? "" : nomEn.det,
+                    item.submitDateFormatted || formatFixedSubmitDate(item.submittedAt || item.createdAt)
+                ]);
+            });
+
+            var blob = buildXlsxBlob(rows);
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "ELTRON_Shareholder_Sheet.xlsx";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+
+        var tabFormBtn = document.getElementById("tabFormBtn");
+        var tabCompletedBtn = document.getElementById("tabCompletedBtn");
+        var tabAckBtn = document.getElementById("tabAckBtn");
+        var tabSheetBtn = document.getElementById("tabSheetBtn");
+        var tabSettingsBtn = document.getElementById("tabSettingsBtn");
+
+        function setActiveNavTab(activeBtn) {
+            [tabFormBtn, tabCompletedBtn, tabAckBtn, tabSheetBtn, tabSettingsBtn].forEach(function (b) {
+                if (b) b.classList.remove("active");
+            });
+            if (activeBtn) activeBtn.classList.add("active");
+        }
+
+        tabFormBtn.addEventListener("click", function () {
+            setActiveNavTab(tabFormBtn);
             switchToPage("entry-view");
         });
 
-        document.getElementById("tabCompletedBtn").addEventListener("click", function () {
+        tabCompletedBtn.addEventListener("click", function () {
             if (!isAdminUnlocked) return;
-            setActiveNavTab("tabCompletedBtn");
-            switchToPage("completed-view");
+            setActiveNavTab(tabCompletedBtn);
             renderCompletedTable(getLocalRecords());
+            switchToPage("completed-view");
         });
 
-        document.getElementById("tabSheetBtn").addEventListener("click", function () {
+        tabAckBtn.addEventListener("click", function () {
             if (!isAdminUnlocked) return;
-            setActiveNavTab("tabSheetBtn");
-            switchToPage("sheet-view");
+            setActiveNavTab(tabAckBtn);
+            renderCompletedTable(getLocalRecords());
+            switchToPage("ack-list-view");
+        });
+
+        tabSheetBtn.addEventListener("click", function () {
+            if (!isAdminUnlocked) return;
+            setActiveNavTab(tabSheetBtn);
             drawSheetRows(getLocalRecords());
-            renderAdminSettingsUI();
+            switchToPage("sheet-view");
         });
 
-        document.getElementById("printFormBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            if (currentOpenedCompletedItem && !isEditingCompletedForm) {
-                document.getElementById("singleFormPrintBtn").click();
-                return;
-            }
-            document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
-            if (document.getElementById("preview-page-view").style.display !== "none") {
-                document.body.classList.add("printing-preview");
-            } else if (document.getElementById("sheet-view").style.display !== "none") {
-                document.body.classList.add("printing-sheet");
-            } else {
-                document.body.classList.add("printing-entry");
-            }
+        tabSettingsBtn.addEventListener("click", function () {
+            if (!isMasterAdmin) return;
+            setActiveNavTab(tabSettingsBtn);
+            loadBrandingIntoSettingsForm();
+            renderAdminSettingsUI();
+            switchToPage("settings-view");
+        });
+
+        function getActivePageViewId() {
+            if (document.getElementById("preview-page-view").style.display !== "none") return "preview-page-view";
+            if (document.getElementById("sheet-view").style.display !== "none") return "sheet-view";
+            return "entry-view";
+        }
+
+        function triggerPrintForActiveView() {
+            var activeId = getActivePageViewId();
+            var cls = activeId === "preview-page-view" ? "printing-preview" : (activeId === "sheet-view" ? "printing-sheet" : "printing-entry");
+            document.body.classList.add(cls);
             window.print();
             setTimeout(function () {
                 document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
             }, 300);
-        });
+        }
 
-        document.getElementById("downloadPdfBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            document.getElementById("printFormBtn").click();
-        });
+        document.getElementById("printFormBtn").addEventListener("click", triggerPrintForActiveView);
+        document.getElementById("downloadPdfBtn").addEventListener("click", triggerPrintForActiveView);
 
         initAutoLinks();
+        applyBrandingToAllViews();
+        loadBrandingIntoSettingsForm();
+        restoreDraftFromStorage();
         restoreAdminSession();
         updateAdminStatusChip();
         renderAdminSettingsUI();
-        switchToPage("entry-view");
-        restoreDraftFromStorage();
         startAdminSyncListener();
         startRealtimeDatabaseListener();
+    })();
     </script>
 </body>
 </html>
