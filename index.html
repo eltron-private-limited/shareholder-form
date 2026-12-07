@@ -26,7 +26,7 @@
         body {
             background-color: var(--bg-light);
             color: #0f172a;
-            padding: 10px 14px 28px 14px;
+            padding: 10px 12px 28px 12px;
             font-size: 14px;
             line-height: 1.38;
         }
@@ -37,7 +37,9 @@
 
         body:not(.admin-unlocked) .admin-only,
         body:not(.admin-unlocked) #singleFormEditToggleBtn,
-        body:not(.admin-unlocked) .admin-edit-only {
+        body:not(.admin-unlocked) .admin-edit-only,
+        body:not(.admin-unlocked) #tabAckBtn,
+        body:not(.admin-unlocked) #ack-list-view {
             display: none !important;
         }
 
@@ -218,6 +220,7 @@
 
         .sheet-page-container {
             width: 216mm;
+            max-width: 100%;
             min-height: 356mm;
             margin: 0 auto;
             background: #fff;
@@ -232,6 +235,7 @@
 
         .sheet-page-container.size-a4 {
             width: 210mm;
+            max-width: 100%;
             min-height: 297mm;
             padding: 6.5mm 8.5mm;
         }
@@ -254,6 +258,7 @@
             flex: 1;
             text-align: center;
             padding-top: 6px;
+            min-width: 0;
         }
 
         .company-brand-block {
@@ -261,6 +266,7 @@
             border-bottom: 2px solid var(--primary);
             padding-bottom: 3px;
             text-align: center;
+            max-width: 100%;
         }
 
         .company-name {
@@ -288,7 +294,7 @@
         }
 
         .ack-banner-spacer {
-            height: 24px;
+            height: 14px;
         }
 
         .ack-title-box {
@@ -296,11 +302,11 @@
             border: 1.5px solid var(--primary);
             background: #f8fafc;
             color: var(--primary);
-            font-size: 16px;
+            font-size: 15.5px;
             font-weight: 700;
-            padding: 5px 18px;
+            padding: 4px 16px;
             border-radius: 5px;
-            margin: 4px auto 8px auto;
+            margin: 2px auto 6px auto;
         }
 
         .header-photos-box {
@@ -352,6 +358,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            flex-wrap: wrap;
         }
 
         .inline-num-group.form-no-group {
@@ -430,6 +437,7 @@
             padding: 2px 6px;
             gap: 3px;
             min-height: 28px;
+            flex-wrap: wrap;
         }
 
         .lot-prefix-fixed {
@@ -628,6 +636,7 @@
             justify-content: flex-start;
             gap: 6px;
             min-width: 0;
+            flex-wrap: wrap;
         }
 
         .upload-inline label {
@@ -640,7 +649,7 @@
 
         .upload-inline input[type="file"] {
             flex: 1;
-            min-width: 0;
+            min-width: 140px;
             font-size: 11px;
         }
 
@@ -672,6 +681,7 @@
             align-items: flex-end;
             margin-top: 16px;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         .signature-row.ack-sig-row {
@@ -721,7 +731,7 @@
 
         .btn-ok {
             flex: 1;
-            min-width: 180px;
+            min-width: 160px;
             padding: 9px;
             background: var(--primary);
             color: #fff;
@@ -828,6 +838,17 @@
             flex-direction: column;
             justify-content: space-between;
             flex: 1;
+            background: #fff;
+            color: #0f172a;
+            width: 100%;
+        }
+
+        .ack-dynamic-wrap {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            height: auto;
+            min-height: 0;
             background: #fff;
             color: #0f172a;
             width: 100%;
@@ -952,7 +973,9 @@
 
         .sheet-container {
             display: none;
+            width: 216mm;
             max-width: 100%;
+            margin: 0 auto;
             background: #fff;
             padding: 16px;
             border-radius: 8px;
@@ -1067,7 +1090,7 @@
 
         .link-readonly-input {
             flex: 1;
-            min-width: 220px;
+            min-width: 200px;
             padding: 6px 9px;
             border: 1px solid #64748b;
             border-radius: 4px;
@@ -1283,6 +1306,7 @@
 
         .single-form-modal-shell {
             width: 216mm;
+            max-width: 100%;
             margin: 0 auto;
             text-align: left;
             background: #e2e8f0;
@@ -1301,6 +1325,13 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+        }
+
+        .single-form-paper.ack-dynamic-paper {
+            min-height: 0 !important;
+            height: auto !important;
+            justify-content: flex-start !important;
+            padding: 6mm 8.5mm !important;
         }
 
         .edit-form-grid {
@@ -1356,27 +1387,90 @@
             color: #047857;
         }
 
-        .ack-sheet-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 6px;
-            margin-bottom: 8px;
-            font-size: 12.5px;
-        }
-
-        .ack-sheet-table th,
-        .ack-sheet-table td {
-            border: 1px solid #94a3b8;
-            padding: 6px 8px;
-            text-align: left;
-            vertical-align: middle;
-        }
-
-        .ack-sheet-table th {
-            background: #f1f5f9;
-            color: var(--primary);
-            font-weight: 700;
-            width: 135px;
+        @media (max-width: 768px) {
+            body {
+                padding: 6px 6px 24px 6px;
+                font-size: 13px;
+            }
+            .sheet-page-container,
+            .sheet-page-container.size-a4 {
+                width: 100%;
+                min-height: 0;
+                padding: 10px;
+            }
+            .form-top-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .header-side-spacer {
+                display: none;
+            }
+            .header-center {
+                padding-top: 0;
+                width: 100%;
+            }
+            .company-name {
+                font-size: 18px !important;
+            }
+            .header-photos-box {
+                justify-content: center;
+            }
+            .inline-num-group.sh-mid-group,
+            .inline-num-group.folio-right-group {
+                justify-content: flex-start;
+                margin-left: 0;
+                width: 100%;
+            }
+            .share-calc-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .two-col-rows,
+            .address-dual-header,
+            .upload-grid,
+            .edit-form-grid {
+                grid-template-columns: 1fr;
+            }
+            .addr-col-head-right {
+                padding-left: 0;
+            }
+            .inline-field {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 3px;
+            }
+            .inline-field label,
+            .psf-field-label {
+                flex: none;
+                width: auto;
+            }
+            .psf-field-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 3px;
+            }
+            .upload-inline {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+            }
+            .upload-inline label {
+                flex: none;
+            }
+            .signature-row {
+                justify-content: space-around;
+                margin-top: 12px;
+            }
+            .sig-item {
+                min-width: 105px;
+            }
+            .single-form-modal-shell {
+                padding: 6px;
+            }
+            .single-form-paper {
+                min-height: 0;
+                padding: 10px;
+            }
         }
 
         @page {
@@ -1504,9 +1598,7 @@
             .psf-field-label,
             .psf-field-box,
             .psf-calc-box,
-            .agreement-box,
-            .ack-sheet-table th,
-            .ack-sheet-table td {
+            .agreement-box {
                 font-size: 11.3px !important;
                 line-height: 1.25 !important;
                 color: #000000 !important;
@@ -2018,7 +2110,7 @@
 
     <div id="ack-list-view" class="completed-view-box admin-only no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h2 style="color:var(--primary); font-size:18px;">শেয়ারহোল্ডার একনলেজমেন্ট লিস্ট</h2>
+            <h2 style="color:var(--primary); font-size:18px;">শেয়ারহোল্ডার একনলেজমেন্ট লিস্ট (শুধু অ্যাডমিন)</h2>
             <span id="ackCountLabel" style="font-weight:700; color:#1e4b85;">মোট একনলেজমেন্ট: ০</span>
         </div>
         <div class="completed-scroll-wrap">
@@ -2051,7 +2143,7 @@
         <div class="admin-tools-card no-print">
             <strong style="color:var(--primary); font-size:14px;">কর্তৃপক্ষের স্বাক্ষর আপলোড (ফরম নাম্বার অনুযায়ী)</strong>
             <p style="font-size:12px; color:#475569; margin-top:2px;">
-                ফরম নাম্বার ও স্বাক্ষরের ছবি সিলেক্ট করে আপলোড করলে ওই একই ফরম নাম্বারের ফরম ও একনলেজমেন্ট কপিতে কর্তৃপক্ষের স্বাক্ষর বসে যাবে। (সব ফরমে কমন রাখতে চাইলে 'সব ফরম (কমন)' নির্বাচন করুন)
+                ফরম নাম্বার ও স্বাক্ষরের ছবি সিলেক্ট করে আপলোড করলে ওই একই ফরম নাম্বারের একনলেজমেন্টে কর্তৃপক্ষের স্বাক্ষর বসে যাবে। (সব ফরমে কমন রাখতে চাইলে 'সব ফরম (কমন)' নির্বাচন করুন)
             </p>
             <div class="link-copy-row" style="margin-top:8px;">
                 <select id="authSigTargetFormSelect" class="ctrl-select" style="min-width:170px;">
@@ -2114,7 +2206,7 @@
                 কোম্পানির নাম বদলালে বা নিচে ঠিকানা, ইমেইল, মোবাইল/ফোন নম্বর যুক্ত করলে আন্ডারলাইন স্বয়ংক্রিয়ভাবে সব লাইনের নিচে চলে যাবে এবং Firebase-এ সিঙ্ক হবে।
             </p>
             <div class="link-copy-row" style="margin-top:8px;">
-                <input type="text" id="companyHeadlineInput" placeholder="কোম্পানির নাম (যেমন: ELTRON PRIVATE LIMITED)" style="flex:1; min-width:220px; padding:6px 9px; border:1px solid #64748b; border-radius:4px;">
+                <input type="text" id="companyHeadlineInput" placeholder="কোম্পানির নাম (যেমন: ELTRON PRIVATE LIMITED)" style="flex:1; min-width:200px; padding:6px 9px; border:1px solid #64748b; border-radius:4px;">
                 <label style="font-size:12.5px; font-weight:700;">হেডার ফন্ট সাইজ (px):</label>
                 <input type="number" id="companyHeadlineFontSize" value="21" min="14" max="36" style="width:72px; padding:6px 8px; border:1px solid #64748b; border-radius:4px;">
                 <button type="button" id="addCompanySublineBtn" class="btn-open-completed" style="padding:6px 12px;">+ নিচে লাইন যোগ করুন</button>
@@ -2567,7 +2659,7 @@
                 var scBody = document.getElementById("singleCompletedBody");
                 if (scBody) scBody.innerHTML = buildPrintStyleFormHtml(currentOpenedCompletedItem, false);
             }
-            if (currentOpenedAckItem) {
+            if (currentOpenedAckItem && isAdminUnlocked) {
                 var ackBody = document.getElementById("singleCompletedBody");
                 if (ackBody) ackBody.innerHTML = buildAcknowledgementHtml(currentOpenedAckItem);
             }
@@ -2658,6 +2750,7 @@
         }
 
         function getAuthoritySigForForm(formNoVal) {
+            if (!isAdminUnlocked) return "";
             var map = getAuthoritySigsMap();
             var num = parseInt(toEn(formNoVal || ""), 10);
             if (num && map["form_" + num]) return map["form_" + num];
@@ -2753,6 +2846,10 @@
                 document.body.classList.remove("admin-unlocked", "master-admin-mode", "lang-bn", "lang-en");
                 var langSel = document.getElementById("langModeSelect");
                 if (langSel) langSel.value = "both";
+                currentOpenedAckItem = null;
+                if (document.getElementById("ack-list-view").style.display !== "none" || document.getElementById("settings-view").style.display !== "none") {
+                    switchToPage("entry-view");
+                }
                 try {
                     localStorage.removeItem(ADMIN_SESSION_KEY);
                 } catch (e) {}
@@ -2761,6 +2858,7 @@
             var loginBtn = document.getElementById("adminSideLoginBtn");
             if (logoutBtn) logoutBtn.style.display = isAdminUnlocked ? "inline-block" : "none";
             if (loginBtn) loginBtn.style.display = isAdminUnlocked ? "none" : "inline-block";
+            syncAuthoritySigToEntryView();
             updateAdminStatusChip();
             renderAdminSettingsUI();
         }
@@ -3456,6 +3554,10 @@
         });
 
         document.getElementById("langModeSelect").addEventListener("change", function () {
+            if (!isAdminUnlocked) {
+                this.value = "both";
+                return;
+            }
             document.body.classList.remove("lang-bn", "lang-en");
             if (this.value === "bn") document.body.classList.add("lang-bn");
             if (this.value === "en") document.body.classList.add("lang-en");
@@ -3463,7 +3565,7 @@
                 var bodyEl = document.getElementById("singleCompletedBody");
                 if (bodyEl) bodyEl.innerHTML = buildPrintStyleFormHtml(currentOpenedCompletedItem, false);
             }
-            if (currentOpenedAckItem) {
+            if (currentOpenedAckItem && isAdminUnlocked) {
                 var ackBodyEl = document.getElementById("singleCompletedBody");
                 if (ackBodyEl) ackBodyEl.innerHTML = buildAcknowledgementHtml(currentOpenedAckItem);
             }
@@ -4127,7 +4229,6 @@
                 if (showStatusAlert) {
                     var chip = document.getElementById("adminCredentialStatus");
                     if (chip) {
-                        var oldTxt = chip.innerText;
                         chip.innerText = "✓ সর্বশেষ " + toBn(arr.length) + "টি ফরম আপডেট হয়েছে";
                         setTimeout(function () { updateAdminStatusChip(); }, 2500);
                     }
@@ -4370,6 +4471,7 @@
         }
 
         function buildAcknowledgementHtml(item) {
+            if (!isAdminUnlocked) return "";
             var lotNum = Number(item.lot || 0);
             var lotWord = lotNum > 0 && window.eltronLotWords ? " (" + window.eltronLotWords(lotNum) + ")" : "";
             var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
@@ -4389,47 +4491,49 @@
             }
 
             return (
-                '<div style="text-align:center; margin-bottom:6px;">' +
-                    buildCompanyHeaderHtml(true) +
-                '</div>' +
-
-                '<div class="num-serial-line">' +
-                    '<div class="inline-num-group form-no-group">' +
-                        '<label>ফরম নাম্বার:</label>' +
-                        '<div class="form-no-auto">' + escapeHtml(toBn(item.formNo)) + '</div>' +
+                '<div class="ack-dynamic-wrap">' +
+                    '<div style="text-align:center; margin-bottom:4px;">' +
+                        buildCompanyHeaderHtml(true) +
                     '</div>' +
-                    '<div class="inline-num-group sh-mid-group">' +
-                        '<label>শেয়ারহোল্ডার নাম্বার:</label>' +
-                        '<div class="sh-number-auto-display">' + escapeHtml(formatDisplayCodeBn(item.shareholderNo) || "-") + '</div>' +
+
+                    '<div class="num-serial-line">' +
+                        '<div class="inline-num-group form-no-group">' +
+                            '<label>ফরম নাম্বার:</label>' +
+                            '<div class="form-no-auto">' + escapeHtml(toBn(item.formNo)) + '</div>' +
+                        '</div>' +
+                        '<div class="inline-num-group sh-mid-group">' +
+                            '<label>শেয়ারহোল্ডার নাম্বার:</label>' +
+                            '<div class="sh-number-auto-display">' + escapeHtml(formatDisplayCodeBn(item.shareholderNo) || "-") + '</div>' +
+                        '</div>' +
+                        '<div class="inline-num-group folio-right-group">' +
+                            '<label>আরজেএসসি ফোলিও নাম্বার:</label>' +
+                            '<div class="sh-number-auto-display">' + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo) || "-") + '</div>' +
+                        '</div>' +
                     '</div>' +
-                    '<div class="inline-num-group folio-right-group">' +
-                        '<label>আরজেএসসি ফোলিও নাম্বার:</label>' +
-                        '<div class="sh-number-auto-display">' + escapeHtml(formatDisplayCodeBn(item.rjscFolioNo) || "-") + '</div>' +
+
+                    '<div class="share-calc-strip keep-two-col">' +
+                        '<div class="psf-calc-box">লট সংখ্যা : ' + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum) + lotWord) : "-") + '</div>' +
+                        '<div class="psf-calc-box">শেয়ার সংখ্যা : ' + (sharesVal > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + '</div>' +
+                        '<div class="psf-calc-box">টাকা= ১০০/-</div>' +
+                        '<div class="psf-calc-box">টাকা= ' + (lotNum > 0 ? escapeHtml(formatBD(totalVal) + "/-") : "-") + '</div>' +
                     '</div>' +
-                '</div>' +
 
-                '<div class="share-calc-strip keep-two-col">' +
-                    '<div class="psf-calc-box">লট সংখ্যা : ' + (lotNum > 0 ? escapeHtml(padTwoBn(lotNum) + lotWord) : "-") + '</div>' +
-                    '<div class="psf-calc-box">শেয়ার সংখ্যা : ' + (sharesVal > 0 ? escapeHtml(formatBD(sharesVal) + " টি") : "-") + '</div>' +
-                    '<div class="psf-calc-box">টাকা= ১০০/-</div>' +
-                    '<div class="psf-calc-box">টাকা= ' + (lotNum > 0 ? escapeHtml(formatBD(totalVal) + "/-") : "-") + '</div>' +
-                '</div>' +
+                    '<div class="section-title">শেয়ারহোল্ডার একনলেজমেন্ট তথ্য</div>' +
+                    dualRow("আবেদনকারীর নাম", item.appNameBn, "Applicant Name", item.appNameEn) +
+                    dualRow("পিতার নাম", item.appFatherBn, "Father's Name", item.appFatherEn) +
+                    dualRow("মাতার নাম", item.appMotherBn, "Mother's Name", item.appMotherEn) +
+                    dualRow("স্বামী বা স্ত্রীর নাম", item.appSpouseBn, "Spouse Name", item.appSpouseEn) +
 
-                '<div class="section-title">শেয়ারহোল্ডার একনলেজমেন্ট তথ্য</div>' +
-                dualRow("আবেদনকারীর নাম", item.appNameBn, "Applicant Name", item.appNameEn) +
-                dualRow("পিতার নাম", item.appFatherBn, "Father's Name", item.appFatherEn) +
-                dualRow("মাতার নাম", item.appMotherBn, "Mother's Name", item.appMotherEn) +
-                dualRow("স্বামী বা স্ত্রীর নাম", item.appSpouseBn, "Spouse Name", item.appSpouseEn) +
+                    '<div class="two-col-rows" style="margin-top:4px;">' +
+                        psfBoxRow("NID Number", item.appNid, false, "") +
+                        psfBoxRow("Mobile Number", item.appMobile, false, "") +
+                        psfBoxRow("Email", item.appEmail, false, "") +
+                        psfBoxRow("সাবমিট ডেট", item.submitDateFormatted || formatFixedSubmitDate(item.submittedAt || item.createdAt), false, "") +
+                    '</div>' +
 
-                '<div class="two-col-rows" style="margin-top:4px;">' +
-                    psfBoxRow("NID Number", item.appNid, false, "") +
-                    psfBoxRow("Mobile Number", item.appMobile, false, "") +
-                    psfBoxRow("Email", item.appEmail, false, "") +
-                    psfBoxRow("সাবমিট ডেট", item.submitDateFormatted || formatFixedSubmitDate(item.submittedAt || item.createdAt), false, "") +
-                '</div>' +
-
-                '<div class="signature-row ack-sig-row" style="margin-top:24px;">' +
-                    '<div class="sig-item"><div class="sig-img-wrap">' + authSig + '</div><div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div></div>' +
+                    '<div class="signature-row ack-sig-row" style="margin-top:16px;">' +
+                        '<div class="sig-item"><div class="sig-img-wrap">' + authSig + '</div><div class="sig-line-label">কর্তৃপক্ষের স্বাক্ষর</div></div>' +
+                    '</div>' +
                 '</div>'
             );
         }
@@ -4768,10 +4872,14 @@
         }
 
         function buildStandalonePrintableDocument(item, isAckDoc) {
-            var langMode = document.getElementById("langModeSelect").value || "both";
+            var langMode = isAdminUnlocked ? (document.getElementById("langModeSelect").value || "both") : "both";
             var sz = document.getElementById("pageSizeSelect").value === "a4" ? "A4" : "legal";
             var bodyClass = langMode === "bn" ? "lang-bn" : (langMode === "en" ? "lang-en" : "");
             var innerFormHtml = isAckDoc ? buildAcknowledgementHtml(item) : buildPrintStyleFormHtml(item, false);
+            var wrapClass = isAckDoc ? "ack-dynamic-wrap" : "print-style-form-wrap";
+            var wrapStyle = isAckDoc
+                ? "display:flex;flex-direction:column;justify-content:flex-start;height:auto;min-height:0;"
+                : "display:flex;flex-direction:column;justify-content:space-between;min-height:274mm;page-break-inside:avoid;break-inside:avoid;";
 
             return (
                 "<!DOCTYPE html><html lang='bn'><head><meta charset='UTF-8'><title>ELTRON_Form_" + escapeHtml(toBn(item.formNo)) + "</title>" +
@@ -4780,7 +4888,7 @@
                 "@page{size:" + sz + " portrait;margin:4mm 4mm 4mm 4mm;}" +
                 "*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Bengali','Inter',sans-serif;}" +
                 "html,body{background:#fff;color:#000000;font-size:11.4px;line-height:1.28;padding:1.5mm 2mm 1.5mm 2mm;}" +
-                ".print-style-form-wrap{display:flex;flex-direction:column;justify-content:space-between;min-height:274mm;page-break-inside:avoid;break-inside:avoid;}" +
+                "." + wrapClass + "{" + wrapStyle + "}" +
                 ".form-top-header{display:flex;justify-content:space-between;align-items:flex-start;padding-top:0;margin-bottom:4px;gap:8px;}" +
                 ".header-side-spacer{width:132px;flex-shrink:0;}" +
                 ".header-center{flex:1;text-align:center;padding-top:3px;}" +
@@ -4788,11 +4896,11 @@
                 ".company-name{display:block;font-size:18.5px;font-weight:700;color:#000000;}" +
                 ".company-sublines-wrap{margin-top:2px;display:flex;flex-direction:column;align-items:center;gap:1px;}" +
                 ".company-subline-item{display:block;color:#000000;font-weight:600;}" +
-                ".ack-banner-spacer{height:22px;}" +
-                ".ack-title-box{display:inline-block;border:1.5px solid #000000;background:#f8fafc;color:#000000;font-size:14.5px;font-weight:700;padding:4px 16px;border-radius:4px;margin:4px auto 6px auto;}" +
+                ".ack-banner-spacer{height:12px;}" +
+                ".ack-title-box{display:inline-block;border:1.5px solid #000000;background:#f8fafc;color:#000000;font-size:14.5px;font-weight:700;padding:4px 16px;border-radius:4px;margin:2px auto 6px auto;}" +
                 ".header-photos-box{display:flex;gap:6px;flex-shrink:0;}" +
                 ".photo-slot{width:62px;height:76px;border:1.5px solid #000000;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;overflow:hidden;text-align:center;}" +
-                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.5px solid #000000;padding:4px 8px;border-radius:4px;margin-bottom:4px;gap:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
+                ".num-serial-line{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border:1.5px solid #000000;padding:4px 8px;border-radius:4px;margin-bottom:4px;gap:8px;flex-wrap:wrap;-webkit-print-color-adjust:exact;print-color-adjust:exact;}" +
                 ".inline-num-group{display:flex;align-items:center;gap:5px;}" +
                 ".inline-num-group label{font-weight:700;color:#000000;white-space:nowrap;}" +
                 ".form-no-auto,.sh-number-auto-display{padding:2px 6px;font-weight:700;background:#e2e8f0;border:1px solid #334155;border-radius:3px;color:#000000;min-width:56px;text-align:center;}" +
@@ -4809,7 +4917,7 @@
                 ".psf-field-box.multiline{min-height:30px;}" +
                 ".agreement-box{background:#fffbeb;border:1px solid #334155;padding:4.5px 8px;border-radius:3px;font-weight:700;margin-top:5px;color:#000000;}" +
                 ".signature-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-bottom:2px;page-break-inside:avoid;break-inside:avoid;}" +
-                ".signature-row.ack-sig-row{justify-content:flex-end;}" +
+                ".signature-row.ack-sig-row{justify-content:flex-end;margin-top:14px;}" +
                 ".sig-item{display:flex;flex-direction:column;align-items:center;min-width:145px;}" +
                 ".sig-img-wrap{height:32px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px;}" +
                 ".sig-img-wrap img{max-height:30px;max-width:145px;object-fit:contain;}" +
@@ -4817,7 +4925,7 @@
                 "body.lang-bn .only-en-field,body.lang-bn .addr-col-head-right{display:none!important;}" +
                 "body.lang-en .only-bn-field,body.lang-en .addr-col-head-left{display:none!important;}" +
                 "body.lang-bn .two-col-rows,body.lang-en .two-col-rows,body.lang-bn .address-dual-header,body.lang-en .address-dual-header{grid-template-columns:1fr!important;}" +
-                "</style></head><body class='" + bodyClass + "'><div class='print-style-form-wrap'>" + innerFormHtml + "</div></body></html>"
+                "</style></head><body class='" + bodyClass + "'><div class='" + wrapClass + "'>" + innerFormHtml + "</div></body></html>"
             );
         }
 
@@ -4825,6 +4933,9 @@
             currentOpenedCompletedItem = item;
             currentOpenedAckItem = null;
             isEditingCompletedForm = false;
+            var paperEl = document.getElementById("singleCompletedBody");
+            if (paperEl) paperEl.classList.remove("ack-dynamic-paper");
+
             var editToggleBtn = document.getElementById("singleFormEditToggleBtn");
             if (editToggleBtn) {
                 editToggleBtn.style.display = isAdminUnlocked ? "inline-block" : "none";
@@ -4833,7 +4944,7 @@
             document.getElementById("singleCompletedTitle").innerText =
                 "ক্রমিক: " + serialBn + " | ফরম নাম্বার: " + toBn(item.formNo) + " | সাবমিট ডেট: " + submitDateStr;
 
-            document.getElementById("singleCompletedBody").innerHTML = buildPrintStyleFormHtml(item, false);
+            paperEl.innerHTML = buildPrintStyleFormHtml(item, false);
             var modal = document.getElementById("singleCompletedModal");
             modal.style.display = "block";
             modal.scrollTop = 0;
@@ -4845,13 +4956,16 @@
             currentOpenedAckItem = item;
             currentOpenedCompletedItem = null;
             isEditingCompletedForm = false;
+            var paperEl = document.getElementById("singleCompletedBody");
+            if (paperEl) paperEl.classList.add("ack-dynamic-paper");
+
             var editToggleBtn = document.getElementById("singleFormEditToggleBtn");
             if (editToggleBtn) editToggleBtn.style.display = "none";
 
             document.getElementById("singleCompletedTitle").innerText =
                 "একনলেজমেন্ট | ক্রমিক: " + serialBn + " | ফরম নাম্বার: " + toBn(item.formNo) + " | সাবমিট ডেট: " + submitDateStr;
 
-            document.getElementById("singleCompletedBody").innerHTML = buildAcknowledgementHtml(item);
+            paperEl.innerHTML = buildAcknowledgementHtml(item);
             var modal = document.getElementById("singleCompletedModal");
             modal.style.display = "block";
             modal.scrollTop = 0;
@@ -4877,13 +4991,16 @@
             currentOpenedCompletedItem = null;
             currentOpenedAckItem = null;
             isEditingCompletedForm = false;
+            var paperEl = document.getElementById("singleCompletedBody");
+            if (paperEl) paperEl.classList.remove("ack-dynamic-paper");
             document.getElementById("singleCompletedModal").style.display = "none";
         });
 
         document.getElementById("singleFormPrintBtn").addEventListener("click", function () {
-            var targetItem = currentOpenedAckItem || currentOpenedCompletedItem;
-            if (!targetItem) return;
             var isAck = !!currentOpenedAckItem;
+            if (isAck && !isAdminUnlocked) return;
+            var targetItem = isAck ? currentOpenedAckItem : currentOpenedCompletedItem;
+            if (!targetItem) return;
             var htmlStr = buildStandalonePrintableDocument(targetItem, isAck)
                 .replace("</body></html>", "<script>window.onload=function(){window.print();window.close();};<\/script></body></html>");
             var win = window.open("", "_blank");
@@ -4892,9 +5009,10 @@
         });
 
         document.getElementById("singleFormDownloadBtn").addEventListener("click", function () {
-            var targetItem = currentOpenedAckItem || currentOpenedCompletedItem;
-            if (!targetItem) return;
             var isAck = !!currentOpenedAckItem;
+            if (isAck && !isAdminUnlocked) return;
+            var targetItem = isAck ? currentOpenedAckItem : currentOpenedCompletedItem;
+            if (!targetItem) return;
             var htmlStr = buildStandalonePrintableDocument(targetItem, isAck)
                 .replace("</body></html>", "<script>window.onload=function(){window.print();};<\/script></body></html>");
             var win = window.open("", "_blank");
@@ -4932,7 +5050,7 @@
                     rtdb.ref(RTDB_RECORDS_PATH + "/" + formKey).set(record).then(function () {
                         localList.push(record);
                         saveLocalRecords(localList);
-                        onComplete(assignedFormNo);
+                        onComplete(assignedFormNo, record);
                     }).catch(function (err) {
                         if (onError) onError("ডাটাবেসে ফরম সেভ হয়নি (" + formKey + "): " + (err && err.message ? err.message : "Permission Denied বা নেটওয়ার্ক সমস্যা"));
                     });
@@ -4945,7 +5063,7 @@
                 record.rtdbKey = "form_" + nextSeq;
                 localList.push(record);
                 saveLocalRecords(localList);
-                onComplete(assignedNo);
+                onComplete(assignedNo, record);
             }
         }
 
@@ -5013,6 +5131,9 @@
         });
 
         function switchToPage(targetId) {
+            if (!isAdminUnlocked && (targetId === "completed-view" || targetId === "ack-list-view" || targetId === "sheet-view" || targetId === "settings-view")) {
+                targetId = "entry-view";
+            }
             ["entry-view", "preview-page-view", "completed-view", "ack-list-view", "sheet-view", "settings-view"].forEach(function (id) {
                 var el = document.getElementById(id);
                 if (el) el.style.display = "none";
@@ -5123,45 +5244,44 @@
                     { label: "নমিনি স্বাক্ষর", key: "nomSigImg", title: "নমিনির স্বাক্ষর - ফরম " + toBn(item.formNo) }
                 ];
 
-                var hasDoc = false;
                 imgDocDefs.forEach(function (d) {
-                    if (item.docs && hasValidDataUrl(item.docs[d.key])) {
-                        hasDoc = true;
-                        var btn = document.createElement("span");
+                    var src = item.docs ? item.docs[d.key] : "";
+                    if (hasValidDataUrl(src)) {
+                        var btn = document.createElement("button");
+                        btn.type = "button";
                         btn.className = "doc-link";
                         btn.innerText = d.label;
                         btn.addEventListener("click", function () {
-                            openDocModal(d.title, item.docs[d.key]);
+                            openDocModal(d.title, src);
                         });
                         docGrid.appendChild(btn);
                     }
                 });
 
                 if (item.docs && hasValidDataUrl(item.docs.appTinPdfData)) {
-                    hasDoc = true;
-                    var tinA = document.createElement("a");
-                    tinA.className = "doc-link";
-                    tinA.href = item.docs.appTinPdfData;
-                    tinA.download = item.docs.appTinPdfName || ("TIN_Certificate_" + toEn(item.formNo) + ".pdf");
-                    tinA.innerText = "TIN PDF";
-                    docGrid.appendChild(tinA);
+                    var tinLink = document.createElement("a");
+                    tinLink.className = "doc-link";
+                    tinLink.href = item.docs.appTinPdfData;
+                    tinLink.download = item.docs.appTinPdfName || ("TIN_Form_" + item.formNo + ".pdf");
+                    tinLink.innerText = "TIN PDF";
+                    docGrid.appendChild(tinLink);
                 }
 
                 if (item.docs && hasValidDataUrl(item.docs.appReturnPdfData)) {
-                    hasDoc = true;
-                    var retA = document.createElement("a");
-                    retA.className = "doc-link";
-                    retA.href = item.docs.appReturnPdfData;
-                    retA.download = item.docs.appReturnPdfName || ("Last_Return_Ack_" + toEn(item.formNo) + ".pdf");
-                    retA.innerText = "Return PDF";
-                    docGrid.appendChild(retA);
+                    var retLink = document.createElement("a");
+                    retLink.className = "doc-link";
+                    retLink.href = item.docs.appReturnPdfData;
+                    retLink.download = item.docs.appReturnPdfName || ("Return_Ack_Form_" + item.formNo + ".pdf");
+                    retLink.innerText = "রিটার্ন PDF";
+                    docGrid.appendChild(retLink);
                 }
 
-                if (hasDoc) {
-                    docCell.appendChild(docGrid);
-                } else {
+                if (!docGrid.children.length) {
                     docCell.innerText = "-";
+                } else {
+                    docCell.appendChild(docGrid);
                 }
+
                 frag.appendChild(tr);
             });
 
@@ -5169,71 +5289,134 @@
             tbody.appendChild(frag);
         }
 
-        function openDocModal(title, dataUrl) {
-            document.getElementById("modalTitle").innerText = title;
-            document.getElementById("modalImg").src = dataUrl;
-            var dlBtn = document.getElementById("downloadDocBtn");
-            dlBtn.href = dataUrl;
-            dlBtn.download = title.replace(/\s+/g, "_") + ".jpg";
-            document.getElementById("docModal").style.display = "flex";
+        var tabFormBtn = document.getElementById("tabFormBtn");
+        var tabCompletedBtn = document.getElementById("tabCompletedBtn");
+        var tabAckBtn = document.getElementById("tabAckBtn");
+        var tabSheetBtn = document.getElementById("tabSheetBtn");
+        var tabSettingsBtn = document.getElementById("tabSettingsBtn");
+
+        function setActiveNavButton(activeBtn) {
+            [tabFormBtn, tabCompletedBtn, tabAckBtn, tabSheetBtn, tabSettingsBtn].forEach(function (b) {
+                if (b) b.classList.remove("active");
+            });
+            if (activeBtn) activeBtn.classList.add("active");
         }
 
-        function collectCurrentFormRecord() {
-            var lotNum = cleanLotNumber(v("lotCount"));
-            var rawShares = lotNum * 500;
-            var shOnly = formatDisplayCodeBn(v("shareholderNoInput"));
-            var folioOnly = formatDisplayCodeBn(v("rjscFolioNoInput"));
+        tabFormBtn.addEventListener("click", function () {
+            setActiveNavButton(tabFormBtn);
+            switchToPage("entry-view");
+        });
 
-            var presAddrBn = composeSingleLangAddress(v("appPresDetBn"), v("appPresUpzBn"), v("appPresDistBn"), v("appPresDivBn"));
-            var presAddrEn = composeSingleLangAddress(v("appPresDetEn"), v("appPresUpzEn"), v("appPresDistEn"), v("appPresDivEn"));
-            var permAddrBn = composeSingleLangAddress(v("appPermDetBn"), v("appPermUpzBn"), v("appPermDistBn"), v("appPermDivBn"));
-            var permAddrEn = composeSingleLangAddress(v("appPermDetEn"), v("appPermUpzEn"), v("appPermDistEn"), v("appPermDivEn"));
-            var nomAddrBn = composeSingleLangAddress(v("nomDetBn"), v("nomUpzBn"), v("nomDistBn"), v("nomDivBn"));
-            var nomAddrEn = composeSingleLangAddress(v("nomDetEn"), v("nomUpzEn"), v("nomDistEn"), v("nomDivEn"));
+        tabCompletedBtn.addEventListener("click", function () {
+            if (!isAdminUnlocked) {
+                openAuthModal("login");
+                return;
+            }
+            setActiveNavButton(tabCompletedBtn);
+            switchToPage("completed-view");
+            fetchLatestRecordsFromRtdb(false);
+            renderCompletedTable(getLocalRecords());
+        });
+
+        tabAckBtn.addEventListener("click", function () {
+            if (!isAdminUnlocked) {
+                openAuthModal("login");
+                return;
+            }
+            setActiveNavButton(tabAckBtn);
+            switchToPage("ack-list-view");
+            fetchLatestRecordsFromRtdb(false);
+            renderCompletedTable(getLocalRecords());
+        });
+
+        tabSheetBtn.addEventListener("click", function () {
+            if (!isAdminUnlocked) {
+                openAuthModal("login");
+                return;
+            }
+            setActiveNavButton(tabSheetBtn);
+            switchToPage("sheet-view");
+            fetchLatestRecordsFromRtdb(false);
+            drawSheetRows(getLocalRecords());
+        });
+
+        tabSettingsBtn.addEventListener("click", function () {
+            if (!isAdminUnlocked || !isMasterAdmin) return;
+            setActiveNavButton(tabSettingsBtn);
+            switchToPage("settings-view");
+            loadBrandingIntoSettingsForm();
+            renderAdminSettingsUI();
+        });
+
+        document.getElementById("forceSyncRefreshBtn").addEventListener("click", function () {
+            if (!isAdminUnlocked) return;
+            fetchLatestRecordsFromRtdb(true);
+        });
+
+        function collectCurrentFormRecord() {
+            var lotVal = cleanLotNumber(v("lotCount"));
+            var sharesVal = lotVal * 500;
+            var totalAmountStr = v("totalAmount");
+
+            var presDivBn = v("appPresDivBn"), presDivEn = v("appPresDivEn");
+            var presDistBn = v("appPresDistBn"), presDistEn = v("appPresDistEn");
+            var presUpzBn = v("appPresUpzBn"), presUpzEn = v("appPresUpzEn");
+            var presDetBn = v("appPresDetBn"), presDetEn = v("appPresDetEn");
+
+            var permDivBn = v("appPermDivBn"), permDivEn = v("appPermDivEn");
+            var permDistBn = v("appPermDistBn"), permDistEn = v("appPermDistEn");
+            var permUpzBn = v("appPermUpzBn"), permUpzEn = v("appPermUpzEn");
+            var permDetBn = v("appPermDetBn"), permDetEn = v("appPermDetEn");
+
+            var nomDivBn = v("nomDivBn"), nomDivEn = v("nomDivEn");
+            var nomDistBn = v("nomDistBn"), nomDistEn = v("nomDistEn");
+            var nomUpzBn = v("nomUpzBn"), nomUpzEn = v("nomUpzEn");
+            var nomDetBn = v("nomDetBn"), nomDetEn = v("nomDetEn");
+
+            var presAddrBn = composeSingleLangAddress(presDetBn, presUpzBn, presDistBn, presDivBn);
+            var presAddrEn = composeSingleLangAddress(presDetEn, presUpzEn, presDistEn, presDivEn);
+            var permAddrBn = composeSingleLangAddress(permDetBn, permUpzBn, permDistBn, permDivBn);
+            var permAddrEn = composeSingleLangAddress(permDetEn, permUpzEn, permDistEn, permDivEn);
+            var nomAddrBn = composeSingleLangAddress(nomDetBn, nomUpzBn, nomDistBn, nomDivBn);
+            var nomAddrEn = composeSingleLangAddress(nomDetEn, nomUpzEn, nomDistEn, nomDivEn);
+
+            var existingSh = formatDisplayCodeBn(v("shareholderNoInput"));
+            var existingFolio = formatDisplayCodeBn(v("rjscFolioNoInput"));
 
             return {
+                id: Date.now(),
                 formNo: v("formNo"),
-                shareholderNo: shOnly,
-                rjscFolioNo: folioOnly,
-                lot: lotNum,
-                shares: rawShares,
-                totalAmount: v("totalAmount"),
+                shareholderNo: existingSh,
+                rjscFolioNo: existingFolio,
+                lot: lotVal,
+                shares: sharesVal,
+                totalAmount: totalAmountStr,
                 appNameBn: v("appNameBn"),
                 appNameEn: v("appNameEn"),
                 appFatherBn: v("appFatherBn"),
                 appFatherEn: v("appFatherEn"),
                 appMotherBn: v("appMotherBn"),
                 appMotherEn: v("appMotherEn"),
-                appSpouseBn: v("appSpouseBn") || "-",
-                appSpouseEn: v("appSpouseEn") || "-",
+                appSpouseBn: v("appSpouseBn"),
+                appSpouseEn: v("appSpouseEn"),
                 appNid: toEn(v("appNid")),
                 appDob: v("appDob"),
                 appMobile: toEn(v("appMobile")),
-                appTin: toEn(v("appTin")) || "-",
-                appEmail: v("appEmail") || "-",
+                appTin: toEn(v("appTin")),
+                appEmail: v("appEmail"),
 
-                appPresDivBn: v("appPresDivBn"),
-                appPresDivEn: v("appPresDivEn"),
-                appPresDistBn: v("appPresDistBn"),
-                appPresDistEn: v("appPresDistEn"),
-                appPresUpzBn: v("appPresUpzBn"),
-                appPresUpzEn: v("appPresUpzEn"),
-                appPresDetBn: v("appPresDetBn"),
-                appPresDetEn: v("appPresDetEn"),
-                appPresentAddressBn: presAddrBn,
-                appPresentAddressEn: presAddrEn,
+                appPresDivBn: presDivBn, appPresDivEn: presDivEn,
+                appPresDistBn: presDistBn, appPresDistEn: presDistEn,
+                appPresUpzBn: presUpzBn, appPresUpzEn: presUpzEn,
+                appPresDetBn: presDetBn, appPresDetEn: presDetEn,
+                appPresentAddressBn: presAddrBn, appPresentAddressEn: presAddrEn,
                 appPresentAddress: presAddrBn + " | " + presAddrEn,
 
-                appPermDivBn: v("appPermDivBn"),
-                appPermDivEn: v("appPermDivEn"),
-                appPermDistBn: v("appPermDistBn"),
-                appPermDistEn: v("appPermDistEn"),
-                appPermUpzBn: v("appPermUpzBn"),
-                appPermUpzEn: v("appPermUpzEn"),
-                appPermDetBn: v("appPermDetBn"),
-                appPermDetEn: v("appPermDetEn"),
-                appPermanentAddressBn: permAddrBn,
-                appPermanentAddressEn: permAddrEn,
+                appPermDivBn: permDivBn, appPermDivEn: permDivEn,
+                appPermDistBn: permDistBn, appPermDistEn: permDistEn,
+                appPermUpzBn: permUpzBn, appPermUpzEn: permUpzEn,
+                appPermDetBn: permDetBn, appPermDetEn: permDetEn,
+                appPermanentAddressBn: permAddrBn, appPermanentAddressEn: permAddrEn,
                 appPermanentAddress: permAddrBn + " | " + permAddrEn,
 
                 nomNameBn: v("nomNameBn"),
@@ -5242,132 +5425,65 @@
                 nomFatherEn: v("nomFatherEn"),
                 nomMotherBn: v("nomMotherBn"),
                 nomMotherEn: v("nomMotherEn"),
-                nomSpouseBn: v("nomSpouseBn") || "-",
-                nomSpouseEn: v("nomSpouseEn") || "-",
+                nomSpouseBn: v("nomSpouseBn"),
+                nomSpouseEn: v("nomSpouseEn"),
                 nomRelation: v("nomRelation"),
                 nomNid: toEn(v("nomNid")),
-                nomMobile: toEn(v("nomMobile")) || "-",
-                nomEmail: v("nomEmail") || "-",
+                nomMobile: toEn(v("nomMobile")),
+                nomEmail: v("nomEmail"),
 
-                nomDivBn: v("nomDivBn"),
-                nomDivEn: v("nomDivEn"),
-                nomDistBn: v("nomDistBn"),
-                nomDistEn: v("nomDistEn"),
-                nomUpzBn: v("nomUpzBn"),
-                nomUpzEn: v("nomUpzEn"),
-                nomDetBn: v("nomDetBn"),
-                nomDetEn: v("nomDetEn"),
-                nomAddressBn: nomAddrBn,
-                nomAddressEn: nomAddrEn,
+                nomDivBn: nomDivBn, nomDivEn: nomDivEn,
+                nomDistBn: nomDistBn, nomDistEn: nomDistEn,
+                nomUpzBn: nomUpzBn, nomUpzEn: nomUpzEn,
+                nomDetBn: nomDetBn, nomDetEn: nomDetEn,
+                nomAddressBn: nomAddrBn, nomAddressEn: nomAddrEn,
                 nomAddress: nomAddrBn + " | " + nomAddrEn,
 
-                docs: {
-                    appPhotoImg: uploadedDocs.appPhotoImg,
-                    appNidImg: uploadedDocs.appNidImg,
-                    appTinPdfData: uploadedDocs.appTinPdfData,
-                    appTinPdfName: uploadedDocs.appTinPdfName,
-                    appReturnPdfData: uploadedDocs.appReturnPdfData,
-                    appReturnPdfName: uploadedDocs.appReturnPdfName,
-                    appSigImg: uploadedDocs.appSigImg,
-                    nomPhotoImg: uploadedDocs.nomPhotoImg,
-                    nomNidImg: uploadedDocs.nomNidImg,
-                    nomSigImg: uploadedDocs.nomSigImg
-                },
+                docs: Object.assign({}, uploadedDocs),
                 createdAt: new Date().toISOString()
             };
         }
 
-        function renderPreviewPage() {
-            var previewRec = collectCurrentFormRecord();
-            document.getElementById("previewPrintViewBody").innerHTML = buildPrintStyleFormHtml(previewRec, true);
-        }
-
-        function setActiveNavTab(btnId) {
-            document.querySelectorAll(".nav-buttons button").forEach(function (b) {
-                b.classList.remove("active");
-            });
-            var el = document.getElementById(btnId);
-            if (el) el.classList.add("active");
-        }
-
-        document.getElementById("tabFormBtn").addEventListener("click", function () {
-            setActiveNavTab("tabFormBtn");
-            switchToPage("entry-view");
-        });
-
-        document.getElementById("tabCompletedBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            setActiveNavTab("tabCompletedBtn");
-            switchToPage("completed-view");
-            fetchLatestRecordsFromRtdb(false);
-        });
-
-        document.getElementById("tabAckBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            setActiveNavTab("tabAckBtn");
-            switchToPage("ack-list-view");
-            fetchLatestRecordsFromRtdb(false);
-        });
-
-        document.getElementById("tabSheetBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            setActiveNavTab("tabSheetBtn");
-            switchToPage("sheet-view");
-            fetchLatestRecordsFromRtdb(false);
-        });
-
-        document.getElementById("tabSettingsBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked || !isMasterAdmin) return;
-            setActiveNavTab("tabSettingsBtn");
-            renderAdminSettingsUI();
-            loadBrandingIntoSettingsForm();
-            switchToPage("settings-view");
-        });
-
-        document.getElementById("forceSyncRefreshBtn").addEventListener("click", function () {
-            if (!isAdminUnlocked) return;
-            fetchLatestRecordsFromRtdb(true);
-        });
-
-        function triggerActivePagePrint() {
-            var isPreviewVisible = document.getElementById("preview-page-view").style.display !== "none";
-            var isSheetVisible = document.getElementById("sheet-view").style.display !== "none";
-
-            document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
-            if (isPreviewVisible) {
-                document.body.classList.add("printing-preview");
-            } else if (isSheetVisible && isAdminUnlocked) {
-                document.body.classList.add("printing-sheet");
-            } else {
-                document.body.classList.add("printing-entry");
-            }
-            window.print();
-        }
-
-        window.addEventListener("afterprint", function () {
-            document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
-        });
-
-        document.getElementById("printFormBtn").addEventListener("click", triggerActivePagePrint);
-        document.getElementById("downloadPdfBtn").addEventListener("click", triggerActivePagePrint);
-
-        document.getElementById("okBtn").addEventListener("click", function () {
-            if (window.eltronDoCalc) window.eltronDoCalc();
-            var form = document.getElementById("shareApplicationForm");
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
+        function validateRequiredFields() {
+            var requiredIds = [
+                "lotCount",
+                "appNameBn", "appNameEn", "appFatherBn", "appFatherEn",
+                "appMotherBn", "appMotherEn", "appNid", "appDob", "appMobile",
+                "appPresDivBn", "appPresDivEn", "appPresDistBn", "appPresDistEn",
+                "appPresUpzBn", "appPresUpzEn", "appPresDetBn", "appPresDetEn",
+                "appPermDivBn", "appPermDivEn", "appPermDistBn", "appPermDistEn",
+                "appPermUpzBn", "appPermUpzEn", "appPermDetBn", "appPermDetEn",
+                "nomNameBn", "nomNameEn", "nomFatherBn", "nomFatherEn",
+                "nomMotherBn", "nomMotherEn", "nomRelation", "nomNid",
+                "nomDivBn", "nomDivEn", "nomDistBn", "nomDistEn",
+                "nomUpzBn", "nomUpzEn", "nomDetBn", "nomDetEn"
+            ];
+            for (var i = 0; i < requiredIds.length; i++) {
+                var id = requiredIds[i];
+                if (!v(id)) {
+                    var el = document.getElementById(id);
+                    alert("অনুগ্রহ করে আবশ্যক তথ্যগুলো পূরণ করুন।");
+                    if (el) el.focus();
+                    return false;
+                }
             }
             if (cleanLotNumber(v("lotCount")) <= 0) {
-                alert("দয়া করে লট সংখ্যা দিন।");
-                return;
+                alert("অনুগ্রহ করে বৈধ লট সংখ্যা (১ বা তার বেশি) লিখুন।");
+                document.getElementById("lotCount").focus();
+                return false;
             }
-            if (!uploadedDocs.appPhotoImg || !uploadedDocs.appNidImg || !uploadedDocs.appSigImg ||
-                !uploadedDocs.nomPhotoImg || !uploadedDocs.nomNidImg || !uploadedDocs.nomSigImg) {
-                alert("দয়া করে সবগুলো প্রয়োজনীয় ছবি ও স্বাক্ষর আপলোড করুন।");
-                return;
+            if (!document.getElementById("agreeCheck").checked) {
+                alert("অনুগ্রহ করে সম্মতি চেকবক্সে টিক দিন।");
+                document.getElementById("agreeCheck").focus();
+                return false;
             }
-            renderPreviewPage();
+            return true;
+        }
+
+        document.getElementById("okBtn").addEventListener("click", function () {
+            if (!validateRequiredFields()) return;
+            var rec = collectCurrentFormRecord();
+            document.getElementById("previewPrintViewBody").innerHTML = buildPrintStyleFormHtml(rec, true);
             switchToPage("preview-page-view");
         });
 
@@ -5375,98 +5491,140 @@
             switchToPage("entry-view");
         });
 
-        var isSubmitting = false;
-
         document.getElementById("finalSubmitBtn").addEventListener("click", function () {
-            if (isSubmitting) return;
-            if (window.eltronDoCalc) window.eltronDoCalc();
-
+            if (!validateRequiredFields()) return;
             var submitBtn = this;
-            var origText = submitBtn.innerText;
-            isSubmitting = true;
             submitBtn.disabled = true;
-            submitBtn.innerText = "সেভ হচ্ছে, অপেক্ষা করুন...";
+            submitBtn.innerText = "সাবমিট হচ্ছে...";
 
-            var record = collectCurrentFormRecord();
+            var rec = collectCurrentFormRecord();
 
-            allocateNextFormNoAndSaveToRtdb(record, function (assignedFormNo) {
-                isSubmitting = false;
+            allocateNextFormNoAndSaveToRtdb(rec, function (assignedFormNo, savedRec) {
                 submitBtn.disabled = false;
-                submitBtn.innerText = origText;
+                submitBtn.innerText = "Submit";
+
+                var nextSeq = Number(savedRec.serialOrder || 1) + 1;
+                var nextFormNoStr = formatFormNoBn(nextSeq);
 
                 document.getElementById("shareApplicationForm").reset();
                 document.querySelectorAll("textarea.auto-grow").forEach(function (ta) { ta.style.height = "28px"; });
                 sameAsPresentActive = false; sameBtn.classList.remove("active");
                 sameAsAppPresentActive = false; sameNomPresBtn.classList.remove("active");
                 sameAsAppPermanentActive = false; sameNomPermBtn.classList.remove("active");
-
                 Object.keys(uploadedDocs).forEach(function (k) { uploadedDocs[k] = ""; });
                 setImgDisplay("entryAppPhotoImg", "lblEntryAppPhoto", "");
                 setImgDisplay("entryNomPhotoImg", "lblEntryNomPhoto", "");
                 setImgDisplay("entryAppSigImg", null, "");
                 setImgDisplay("entryNomSigImg", null, "");
-
                 document.getElementById("lotCount").value = "";
                 if (window.eltronDoCalc) window.eltronDoCalc();
+
+                var formNoEl = document.getElementById("formNo");
+                if (formNoEl) formNoEl.value = nextFormNoStr;
+                syncFormAdminCodes(nextFormNoStr, getLocalRecords());
                 try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
-                document.getElementById("draftStatusNote").innerText = "";
 
-                alert("আবেদন সফলভাবে সম্পন্ন হয়েছে! আপনার বরাদ্দকৃত ফরম নাম্বার: " + assignedFormNo);
+                var allList = getLocalRecords();
+                renderCompletedTable(allList);
+                drawSheetRows(allList);
+                refreshAuthoritySigFormDropdown(allList);
 
-                setActiveNavTab("tabFormBtn");
                 switchToPage("entry-view");
-                fetchLatestRecordsFromRtdb(false);
+
+                var serialBn = formatFormNoBn(savedRec.serialOrder || allList.length);
+                var submitDateStr = savedRec.submitDateFormatted || formatFixedSubmitDate(savedRec.submittedAt);
+                openCompletedFormModal(savedRec, serialBn, submitDateStr);
+                alert("আপনার আবেদন সফলভাবে সাবমিট হয়েছে! ফরম নাম্বার: " + assignedFormNo + "। চাইলে এখান থেকে ফরমটি PDF/প্রিন্ট করে সংরক্ষণ করতে পারেন।");
             }, function (errMsg) {
-                isSubmitting = false;
                 submitBtn.disabled = false;
-                submitBtn.innerText = origText;
-                alert(errMsg || "ফরম সাবমিট হতে সমস্যা হয়েছে, অনুগ্রহ করে ইন্টারনেট সংযোগ ও Firebase Database Rules চেক করে আবার চেষ্টা করুন।");
+                submitBtn.innerText = "Submit";
+                alert(errMsg || "ফরম সাবমিট করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
             });
         });
+
+        function openDocModal(title, imgSrc) {
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("modalImg").src = imgSrc;
+            document.getElementById("downloadDocBtn").href = imgSrc;
+            document.getElementById("downloadDocBtn").download = title.replace(/[^a-zA-Z0-9\u0980-\u09FF_-]/g, "_") + ".jpg";
+            document.getElementById("docModal").style.display = "flex";
+        }
 
         document.getElementById("closeModalBtn").addEventListener("click", function () {
             document.getElementById("docModal").style.display = "none";
         });
 
-        document.getElementById("docModal").addEventListener("click", function (e) {
-            if (e.target === this) this.style.display = "none";
-        });
-
         document.getElementById("printModalDocBtn").addEventListener("click", function () {
+            var title = document.getElementById("modalTitle").innerText;
             var imgSrc = document.getElementById("modalImg").src;
             var win = window.open("", "_blank");
             win.document.write(
-                "<html><head><title>Print Document</title>" +
-                "<style>@page{margin:8mm;}body{margin:0;display:flex;justify-content:center;align-items:center;min-height:95vh;}img{max-width:100%;max-height:95vh;object-fit:contain;}</style>" +
-                "</head><body><img src='" + imgSrc + "' onload='window.print();window.close();'></body></html>"
+                "<!DOCTYPE html><html><head><title>" + escapeHtml(title) + "</title>" +
+                "<style>body{margin:0;padding:16px;text-align:center;font-family:sans-serif;}img{max-width:100%;max-height:92vh;border:1px solid #ccc;}</style>" +
+                "</head><body><h3>" + escapeHtml(title) + "</h3><img src='" + imgSrc + "'>" +
+                "<script>window.onload=function(){window.print();window.close();};<\/script></body></html>"
             );
             win.document.close();
+        });
+
+        function runPrintForTarget(targetClass) {
+            if (targetClass === "printing-sheet" && !isAdminUnlocked) return;
+            document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
+            document.body.classList.add(targetClass);
+            window.print();
+            setTimeout(function () {
+                document.body.classList.remove("printing-entry", "printing-preview", "printing-sheet");
+            }, 350);
+        }
+
+        document.getElementById("printFormBtn").addEventListener("click", function () {
+            var isPreviewVisible = document.getElementById("preview-page-view").style.display !== "none";
+            var isSheetVisible = document.getElementById("sheet-view").style.display !== "none";
+            if (isSheetVisible && isAdminUnlocked) {
+                runPrintForTarget("printing-sheet");
+            } else if (isPreviewVisible) {
+                runPrintForTarget("printing-preview");
+            } else {
+                runPrintForTarget("printing-entry");
+            }
+        });
+
+        document.getElementById("downloadPdfBtn").addEventListener("click", function () {
+            var isPreviewVisible = document.getElementById("preview-page-view").style.display !== "none";
+            var isSheetVisible = document.getElementById("sheet-view").style.display !== "none";
+            if (isSheetVisible && isAdminUnlocked) {
+                runPrintForTarget("printing-sheet");
+            } else if (isPreviewVisible) {
+                runPrintForTarget("printing-preview");
+            } else {
+                runPrintForTarget("printing-entry");
+            }
         });
 
         document.getElementById("exportCsvBtn").addEventListener("click", function () {
             if (!isAdminUnlocked) return;
             var list = getSortedRecords(getLocalRecords());
-            if (list.length === 0) {
-                alert("ডাউনলোড করার মতো কোনো ডাটা নেই।");
+            if (!list.length) {
+                alert("এক্সপোর্ট করার মতো কোনো ডাটা নেই।");
                 return;
             }
+
             var headers = [
-                "Serial No", "Form No", "Shareholder No", "RJSC Folio No",
-                "Lot", "Shares", "Share Price", "Total Amount",
-                "Applicant Name (BN)", "Applicant Name (EN)",
-                "Father (BN)", "Father (EN)", "Mother (BN)", "Mother (EN)",
-                "Spouse (BN)", "Spouse (EN)",
-                "NID", "DOB", "Mobile", "TIN", "Email",
-                "Present Division (BN)", "Present District (BN)", "Present Upazila/City (BN)", "Present Detail (BN)",
-                "Present Division (EN)", "Present District (EN)", "Present Upazila/City (EN)", "Present Detail (EN)",
-                "Permanent Division (BN)", "Permanent District (BN)", "Permanent Upazila/City (BN)", "Permanent Detail (BN)",
-                "Permanent Division (EN)", "Permanent District (EN)", "Permanent Upazila/City (EN)", "Permanent Detail (EN)",
-                "Nominee Name (BN)", "Nominee Name (EN)",
-                "Nominee Father (BN)", "Nominee Father (EN)", "Nominee Mother (BN)", "Nominee Mother (EN)",
-                "Nominee Spouse (BN)", "Nominee Spouse (EN)",
-                "Relation", "Nominee NID", "Nominee Mobile", "Nominee Email",
-                "Nominee Division (BN)", "Nominee District (BN)", "Nominee Upazila/City (BN)", "Nominee Detail (BN)",
-                "Nominee Division (EN)", "Nominee District (EN)", "Nominee Upazila/City (EN)", "Nominee Detail (EN)"
+                "ক্রমিক নাম্বার", "ফরম নাম্বার", "শেয়ারহোল্ডার নাম্বার", "আরজেএসসি ফোলিও নাম্বার",
+                "লট সংখ্যা", "শেয়ার সংখ্যা", "শেয়ার প্রতি মূল্য", "মোট টাকা",
+                "আবেদনকারীর নাম (বাংলা)", "Applicant Name (English)",
+                "পিতার নাম (বাংলা)", "Father's Name (English)",
+                "মাতার নাম (বাংলা)", "Mother's Name (English)",
+                "স্বামী বা স্ত্রীর নাম (বাংলা)", "Spouse Name (English)",
+                "NID Number", "Date of Birth", "Mobile Number", "TIN Number", "Email",
+                "বর্তমান ঠিকানা (বাংলা)", "Present Address (English)",
+                "স্থায়ী ঠিকানা (বাংলা)", "Permanent Address (English)",
+                "নমিনির নাম (বাংলা)", "Nominee Name (English)",
+                "নমিনির পিতার নাম (বাংলা)", "Nominee Father's Name (English)",
+                "নমিনির মাতার নাম (বাংলা)", "Nominee Mother's Name (English)",
+                "নমিনির স্বামী/স্ত্রী (বাংলা)", "Nominee Spouse Name (English)",
+                "Relation", "Nominee NID Number", "Nominee Mobile Number", "Nominee Email",
+                "নমিনির ঠিকানা (বাংলা)", "Nominee Address (English)", "সাবমিট ডেট"
             ];
 
             var rows = [headers];
@@ -5474,43 +5632,38 @@
                 var lotNum = Number(item.lot || 0);
                 var sharesVal = lotNum > 0 ? (lotNum * 500) : 0;
                 var totalVal = sharesVal * 100;
-                var pBn = getAddressFieldsBn(item, "pres");
-                var pEn = getAddressFieldsEn(item, "pres");
-                var pmBn = getAddressFieldsBn(item, "perm");
-                var pmEn = getAddressFieldsEn(item, "perm");
-                var nBn = getAddressFieldsBn(item, "nom");
-                var nEn = getAddressFieldsEn(item, "nom");
-
                 rows.push([
                     formatFormNoBn(idx + 1),
                     toBn(item.formNo),
                     formatDisplayCodeBn(item.shareholderNo) || "-",
                     formatDisplayCodeBn(item.rjscFolioNo) || "-",
-                    lotNum > 0 ? padTwoBn(lotNum) : "",
-                    sharesVal > 0 ? formatBD(sharesVal) : "",
-                    "100",
-                    lotNum > 0 ? formatBD(totalVal) : "",
-                    item.appNameBn, item.appNameEn,
-                    item.appFatherBn, item.appFatherEn, item.appMotherBn, item.appMotherEn,
-                    item.appSpouseBn, item.appSpouseEn,
-                    toEn(item.appNid), item.appDob, toEn(item.appMobile), toEn(item.appTin), item.appEmail,
-                    pBn.div, pBn.dist, pBn.upz, pBn.det,
-                    pEn.div, pEn.dist, pEn.upz, pEn.det,
-                    pmBn.div, pmBn.dist, pmBn.upz, pmBn.det,
-                    pmEn.div, pmEn.dist, pmEn.upz, pmEn.det,
-                    item.nomNameBn, item.nomNameEn,
-                    item.nomFatherBn, item.nomFatherEn, item.nomMotherBn, item.nomMotherEn,
-                    item.nomSpouseBn, item.nomSpouseEn,
-                    item.nomRelation, toEn(item.nomNid), toEn(item.nomMobile), item.nomEmail,
-                    nBn.div, nBn.dist, nBn.upz, nBn.det,
-                    nEn.div, nEn.dist, nEn.upz, nEn.det
+                    lotNum > 0 ? padTwoBn(lotNum) : "-",
+                    lotNum > 0 ? formatBD(sharesVal) : "-",
+                    "১০০/-",
+                    lotNum > 0 ? formatBD(totalVal) + "/-" : (item.totalAmount || "-"),
+                    item.appNameBn || "-", item.appNameEn || "-",
+                    item.appFatherBn || "-", item.appFatherEn || "-",
+                    item.appMotherBn || "-", item.appMotherEn || "-",
+                    item.appSpouseBn || "-", item.appSpouseEn || "-",
+                    item.appNid || "-", item.appDob || "-", item.appMobile || "-", item.appTin || "-", item.appEmail || "-",
+                    composeDetailedAddressBn(item, "pres").join(" | "),
+                    composeDetailedAddressEn(item, "pres").join(" | "),
+                    composeDetailedAddressBn(item, "perm").join(" | "),
+                    composeDetailedAddressEn(item, "perm").join(" | "),
+                    item.nomNameBn || "-", item.nomNameEn || "-",
+                    item.nomFatherBn || "-", item.nomFatherEn || "-",
+                    item.nomMotherBn || "-", item.nomMotherEn || "-",
+                    item.nomSpouseBn || "-", item.nomSpouseEn || "-",
+                    item.nomRelation || "-", item.nomNid || "-", item.nomMobile || "-", item.nomEmail || "-",
+                    composeDetailedAddressBn(item, "nom").join(" | "),
+                    composeDetailedAddressEn(item, "nom").join(" | "),
+                    item.submitDateFormatted || formatFixedSubmitDate(item.submittedAt || item.createdAt)
                 ]);
             });
 
             var csvContent = "\uFEFF" + rows.map(function (r) {
-                return r.map(function (cell) {
-                    var str = String(cell || "-").replace(/"/g, '""');
-                    return '"' + str + '"';
+                return r.map(function (c) {
+                    return '"' + String(c || "").replace(/"/g, '""') + '"';
                 }).join(",");
             }).join("\n");
 
@@ -5518,21 +5671,30 @@
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
             a.href = url;
-            a.download = "ELTRON_Shareholders_List.csv";
+            a.download = "ELTRON_PRIVATE_LIMITED_Shareholders.csv";
             a.click();
             URL.revokeObjectURL(url);
         });
 
-        applyBrandingToAllViews();
         initAutoLinks();
-        startAdminSyncListener();
+        applyPageSize(document.getElementById("pageSizeSelect").value);
         restoreAdminSession();
         updateAdminStatusChip();
         renderAdminSettingsUI();
-        applyPageSize(document.getElementById("pageSizeSelect").value);
+        applyBrandingToAllViews();
         restoreDraftFromStorage();
+        startAdminSyncListener();
         startRealtimeDatabaseListener();
-        fetchLatestRecordsFromRtdb(false);
+
+        var initialRecords = getLocalRecords();
+        renderCompletedTable(initialRecords);
+        drawSheetRows(initialRecords);
+        refreshAuthoritySigFormDropdown(initialRecords);
+        var initialFormNoEl = document.getElementById("formNo");
+        if (initialFormNoEl && !initialFormNoEl.value) {
+            initialFormNoEl.value = formatFormNoBn(initialRecords.length + 1);
+        }
+        syncFormAdminCodes(initialFormNoEl ? initialFormNoEl.value : "০১", initialRecords);
     </script>
 </body>
 </html>
